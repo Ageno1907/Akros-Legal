@@ -22,14 +22,14 @@ export function SiteMotionShell({ children }: SiteMotionShellProps) {
   const cursorX = useMotionValue(0)
   const cursorY = useMotionValue(0)
   const glowX = useSpring(cursorX, {
-    stiffness: 85,
-    damping: 26,
-    mass: 0.7,
+    stiffness: 450,
+    damping: 36,
+    mass: 0.1,
   })
   const glowY = useSpring(cursorY, {
-    stiffness: 85,
-    damping: 26,
-    mass: 0.7,
+    stiffness: 450,
+    damping: 36,
+    mass: 0.1,
   })
   const [isFinePointer, setIsFinePointer] = useState(false)
 

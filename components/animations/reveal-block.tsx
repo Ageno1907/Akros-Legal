@@ -9,7 +9,7 @@ type RevealTag = "div" | "section" | "article" | "span" | "li" | "ul" | "p"
 type RevealDirection = "up" | "down" | "left" | "right" | "scale"
 
 interface RevealBlockProps {
-  children: ReactNode
+  children?: ReactNode
   className?: string
   as?: RevealTag
   direction?: RevealDirection
@@ -22,7 +22,9 @@ interface RevealBlockProps {
   margin?: string
 }
 
-const motionElements = {
+// Map each HTML tag to its corresponding Framer Motion component
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const motionElements: Record<RevealTag, any> = {
   div: motion.div,
   section: motion.section,
   article: motion.article,
@@ -30,7 +32,7 @@ const motionElements = {
   li: motion.li,
   ul: motion.ul,
   p: motion.p,
-} satisfies Record<RevealTag, typeof motion.div>
+}
 
 export function RevealBlock({
   children,

@@ -25,7 +25,14 @@ export default function SmoothScroll({
       easing: (value) => 1 - Math.pow(1 - value, 3),
     })
 
+    if (typeof window !== "undefined") {
+      ;(window as unknown as { __lenis?: Lenis }).__lenis = lenis
+    }
+
     return () => {
+      if (typeof window !== "undefined") {
+        delete (window as unknown as { __lenis?: Lenis }).__lenis
+      }
       lenis.destroy()
     }
   }, [shouldReduceMotion])
