@@ -1,72 +1,75 @@
 "use client"
 
-import { Target, Users, TrendingUp, Award } from "lucide-react"
+import { Award, Target, TrendingUp, Users } from "lucide-react"
+import { RevealBlock } from "@/components/animations/reveal-block"
+import { RevealHeading } from "@/components/animations/reveal-heading"
 
 const benefits = [
   {
     icon: Target,
     title: "Challenging Work",
-    description: "Engage with complex legal matters across multiple practice areas",
+    description: "Work on disputes, advisory matters, and strategy-led briefs that accelerate real courtroom judgment.",
   },
   {
     icon: Users,
     title: "Mentorship",
-    description: "Learn directly from experienced partners and senior advocates",
+    description: "Collaborate closely with senior advocates who value rigorous thinking and careful drafting.",
   },
   {
     icon: TrendingUp,
     title: "Growth",
-    description: "Clear career progression paths and professional development",
+    description: "Build deep domain exposure across litigation, advisory, research, and client-facing responsibilities.",
   },
   {
     icon: Award,
     title: "Excellence",
-    description: "Be part of a team committed to the highest standards",
+    description: "Join a team that prizes preparation, integrity, and premium client service in every detail.",
   },
 ]
 
 export function CareerIntro() {
   return (
-    <section className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
+    <section className="section-shell py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
-              Join Our Team
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-6">
-              Build Your Legal Career with Us
-            </h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
+            <RevealBlock>
+              <span className="text-primary text-sm font-semibold tracking-[0.28em] uppercase">Join Our Team</span>
+            </RevealBlock>
+            <RevealHeading
+              as="h2"
+              className="mt-4 max-w-2xl font-serif text-3xl font-bold text-foreground md:text-4xl"
+            >
+              Build Your Legal Career with Akros Legal
+            </RevealHeading>
+            <RevealBlock className="mt-6 max-w-2xl space-y-4 leading-relaxed text-muted-foreground" delay={0.12}>
               <p>
-                We are always looking for the next generation of legal minds. At Akros Legal, we believe that our people
-                are our greatest asset, and we are committed to nurturing talent in a high-performance environment.
+                We are always looking for thoughtful legal professionals who combine sharp analysis with care for the
+                human weight of every matter. At Akros Legal, talent is developed through responsibility, mentorship,
+                and exposure to work that truly matters.
               </p>
               <p>
-                Our firm offers opportunities to work on challenging matters across multiple practice areas, providing
-                exposure to diverse legal issues and the chance to develop comprehensive legal skills. We value
-                intellectual curiosity, dedication, and a commitment to excellence.
+                Our teams work across litigation, advisory, and documentation-heavy mandates, giving associates and
+                interns a grounded understanding of how strategy, research, and execution come together in practice.
               </p>
               <p>
-                Whether you are a seasoned professional looking for new challenges or a fresh graduate ready to begin
-                your legal career, we invite you to explore opportunities at Akros Legal.
+                If you value intellectual rigor, polished communication, and a high-trust professional environment, we
+                would be glad to hear from you.
               </p>
-            </div>
+            </RevealBlock>
           </div>
 
-          {/* Benefits Grid */}
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div className="grid gap-5 sm:grid-cols-2">
             {benefits.map((benefit, index) => (
-              <div
-                key={benefit.title}
-                className="bg-card border border-border rounded-lg p-6 hover:border-primary/50 transition-colors group"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <benefit.icon className="h-10 w-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="font-semibold text-foreground mb-2">{benefit.title}</h3>
-                <p className="text-sm text-muted-foreground">{benefit.description}</p>
-              </div>
+              <RevealBlock key={benefit.title} delay={0.08 + index * 0.06}>
+                <div className="luxury-panel card-hover h-full rounded-[1.5rem] p-6">
+                  <div className="gold-ring flex h-12 w-12 items-center justify-center rounded-2xl bg-white/90">
+                    <benefit.icon className="h-5 w-5 text-gold" />
+                  </div>
+                  <h3 className="mt-5 font-serif text-xl font-semibold text-foreground">{benefit.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{benefit.description}</p>
+                </div>
+              </RevealBlock>
             ))}
           </div>
         </div>

@@ -2,8 +2,8 @@ export const practiceAreasData = {
   "civil-litigation-recovery": {
     title: "Civil Litigation & Recovery",
     tagline: "Resolving Commercial and Personal Disputes with Strategic Precision",
-    heroImage: "courtroom gavel legal documents professional dark",
-    description: `Civil disputes, whether commercial or personal, require a precise blend of legal acumen, procedural expertise, and strategic thinking. At Akros Legal, we understand that every dispute carries significant stakes—financial, reputational, and emotional. Our civil litigation practice is designed to navigate these complexities, offering clients a clear path toward resolution.
+    heroImage: "/elegant-modern-courthouse-interior-light-marble-co.jpg",
+    description: `Civil disputes, whether commercial or personal, require a precise blend of legal acumen, procedural expertise, and strategic thinking. At Akros Legal, we understand that every dispute carries significant stakes, financial, reputational, and emotional. Our civil litigation practice is designed to navigate these complexities, offering clients a clear path toward resolution.
 
 From pre-litigation negotiations to final execution of decrees, we handle the full spectrum of civil matters. Our approach combines thorough case analysis with aggressive advocacy, ensuring that our clients' interests are protected at every stage. We represent individuals, businesses, and institutions across trial courts, High Courts, and the Supreme Court of India.
 
@@ -27,12 +27,12 @@ Our recovery practice is particularly robust, handling summary suits under Order
   "white-collar-crime-criminal-defense": {
     title: "White-Collar Crime & Criminal Defense",
     tagline: "Strategic Defense When Business Transactions Gain Criminal Colour",
-    heroImage: "criminal defense lawyer courtroom dark dramatic",
+    heroImage: "/scales-of-justice-golden-elegant-marble-background.jpg",
     description: `In today's complex regulatory environment, business transactions can quickly acquire criminal dimensions. Economic offences, regulatory violations, and corporate fraud allegations require specialized legal expertise that combines deep knowledge of criminal law with an understanding of business complexities.
 
 At Akros Legal, our white-collar crime practice is built on the understanding that these matters demand not just legal skill, but strategic thinking, discretion, and sensitivity. We represent corporate executives, business owners, and professionals facing investigations or prosecution under various economic offence legislation.
 
-Our team handles matters from the earliest stages—anticipatory bail and quashing of FIRs—through trial and appeals. We work to protect our clients' liberty, reputation, and business interests throughout the process.`,
+Our team handles matters from the earliest stages, anticipatory bail and quashing of FIRs, through trial and appeals. We work to protect our clients' liberty, reputation, and business interests throughout the process.`,
     services: [
       "Anticipatory and regular bail applications",
       "Quashing of FIRs and criminal complaints",
@@ -52,10 +52,10 @@ Our team handles matters from the earliest stages—anticipatory bail and quashi
   "agreements-corporate-governance": {
     title: "Agreements & Corporate Governance",
     tagline: "Building Robust Legal Frameworks for Business Success",
-    heroImage: "corporate boardroom business meeting professional dark",
+    heroImage: "/professional-lawyers-team-meeting-modern-office-el.jpg",
     description: `Well-drafted agreements and sound corporate governance form the foundation of successful business relationships and corporate structures. At Akros Legal, we provide comprehensive advisory services that help businesses establish clear legal frameworks, mitigate risks, and ensure compliance with regulatory requirements.
 
-Our corporate practice covers the full lifecycle of business relationships—from initial structuring and documentation to ongoing governance support and dispute resolution. We serve as outside general counsel to several organizations, providing them with strategic legal support across their operations.
+Our corporate practice covers the full lifecycle of business relationships, from initial structuring and documentation to ongoing governance support and dispute resolution. We serve as outside general counsel to several organizations, providing them with strategic legal support across their operations.
 
 We take pride in our drafting expertise, creating documents that are not just legally sound but also commercially practical. Our agreements are designed to anticipate disputes and provide clear mechanisms for resolution.`,
     services: [
@@ -77,7 +77,7 @@ We take pride in our drafting expertise, creating documents that are not just le
   "bankruptcy-insolvency": {
     title: "Bankruptcy & Insolvency",
     tagline: "Navigating Corporate Restructuring and IBC Proceedings",
-    heroImage: "corporate restructuring business finance dark professional",
+    heroImage: "/modern-glass-building-architecture-light-elegant-m.jpg",
     description: `The Insolvency and Bankruptcy Code (IBC) has transformed the landscape of corporate distress resolution in India. Navigating this complex regime requires specialized expertise in both the legal framework and the commercial realities of corporate restructuring.
 
 At Akros Legal, our bankruptcy and insolvency practice offers comprehensive representation before the National Company Law Tribunal (NCLT) and National Company Law Appellate Tribunal (NCLAT). We represent operational creditors, financial creditors, corporate debtors, and resolution applicants across the spectrum of IBC proceedings.
@@ -102,10 +102,10 @@ Our approach combines legal expertise with commercial acumen, ensuring that our 
   "real-estate-property-law": {
     title: "Real Estate & Property Law",
     tagline: "Protecting Your Property Rights and Real Estate Investments",
-    heroImage: "real estate building architecture skyline dark professional",
+    heroImage: "/modern-glass-building-architecture-light-elegant-m.jpg",
     description: `Real estate transactions and property matters involve significant investments and complex legal considerations. Whether you're a developer, investor, or individual property owner, navigating land laws, title issues, and regulatory requirements demands specialized legal expertise.
 
-At Akros Legal, our real estate practice covers the full spectrum of property law matters—from transactional advisory and due diligence to litigation and regulatory compliance. We understand the intricacies of Indian land laws, state-specific regulations, and the evolving RERA framework.
+At Akros Legal, our real estate practice covers the full spectrum of property law matters, from transactional advisory and due diligence to litigation and regulatory compliance. We understand the intricacies of Indian land laws, state-specific regulations, and the evolving RERA framework.
 
 Our team combines legal knowledge with practical experience in real estate markets, enabling us to provide advice that is both legally sound and commercially practical. We work to protect our clients' interests while facilitating successful transactions.`,
     services: [
@@ -127,7 +127,7 @@ Our team combines legal knowledge with practical experience in real estate marke
   "dispute-resolution": {
     title: "Dispute Resolution - Litigation, Arbitration & ADR",
     tagline: "Comprehensive Solutions for Complex Disputes",
-    heroImage: "arbitration mediation conference room professional dark",
+    heroImage: "/greek-columns-marble-classical-architecture.jpg",
     description: `Disputes are an inevitable part of business and personal affairs. The key lies in choosing the right resolution mechanism and executing it effectively. At Akros Legal, we offer comprehensive dispute resolution services spanning litigation, arbitration, mediation, and other ADR mechanisms.
 
 Our dispute resolution practice is built on the understanding that every dispute is unique and requires a tailored approach. We analyze each matter carefully, considering factors such as relationship preservation, time and cost efficiency, enforceability of outcomes, and our clients' ultimate objectives.
@@ -152,8 +152,8 @@ We have extensive experience in both domestic and international arbitration, rep
   "intellectual-property-technology": {
     title: "Intellectual Property & Technology",
     tagline: "Protecting Innovation and Creative Assets",
-    heroImage: "technology innovation patents intellectual property dark",
-    description: `In the knowledge economy, intellectual property rights are often a company's most valuable assets. Protecting these rights—whether trademarks, copyrights, patents, or trade secrets—requires specialized legal expertise that combines technical understanding with legal acumen.
+    heroImage: "/elegant-law-library-books-warm-lighting-wooden-she.jpg",
+    description: `In the knowledge economy, intellectual property rights are often a company's most valuable assets. Protecting these rights, whether trademarks, copyrights, patents, or trade secrets, requires specialized legal expertise that combines technical understanding with legal acumen.
 
 At Akros Legal, our IP practice covers the full spectrum of intellectual property matters, from registration and prosecution to enforcement and litigation. We work with innovators, creators, and businesses to protect and monetize their intellectual assets.
 
@@ -177,10 +177,10 @@ Our technology law practice addresses the legal challenges of the digital age, i
   "employment-labour-industrial-relations": {
     title: "Employment, Labour & Industrial Relations",
     tagline: "Managing Workforce Relationships and Compliance",
-    heroImage: "corporate office workplace employment professional dark",
+    heroImage: "/professional-lawyers-team-meeting-modern-office-el.jpg",
     description: `Employment and labour law in India is governed by a complex web of central and state legislation, requiring careful navigation to ensure compliance while protecting business interests. At Akros Legal, we provide comprehensive employment law services to employers and employees alike.
 
-Our practice covers the full range of employment matters—from policy drafting and compliance audits to dispute resolution and litigation. We understand that employment relationships are sensitive and require careful handling, combining legal expertise with practical wisdom.
+Our practice covers the full range of employment matters, from policy drafting and compliance audits to dispute resolution and litigation. We understand that employment relationships are sensitive and require careful handling, combining legal expertise with practical wisdom.
 
 We represent clients before Labour Courts, Industrial Tribunals, and appellate forums, handling matters ranging from individual termination disputes to complex industrial relations issues.`,
     services: [
@@ -202,7 +202,7 @@ We represent clients before Labour Courts, Industrial Tribunals, and appellate f
   "tax-regulatory-compliance": {
     title: "Tax & Regulatory Compliance",
     tagline: "Strategic Tax Planning and Regulatory Navigation",
-    heroImage: "tax documents financial reports professional dark",
+    heroImage: "/scales-of-justice-golden-elegant-marble-background.jpg",
     description: `Tax law and regulatory compliance are critical aspects of business operations in India. The complex tax regime, frequent amendments, and evolving regulatory landscape require specialized expertise to navigate effectively while optimizing tax positions.
 
 At Akros Legal, our tax practice combines advisory services with strong litigation capabilities. We help clients with tax planning, compliance, and dispute resolution across direct and indirect taxes. Our regulatory practice ensures that businesses operate within the bounds of applicable regulations while minimizing compliance burden.
@@ -227,10 +227,10 @@ We represent clients before tax authorities, Appellate Tribunals, High Courts, a
   "insurance-risk-management": {
     title: "Insurance & Risk Management",
     tagline: "Enforcing Rights and Resolving Insurance Disputes",
-    heroImage: "insurance documents risk assessment professional dark",
+    heroImage: "/elegant-modern-courthouse-interior-light-marble-co.jpg",
     description: `Insurance law involves complex policy interpretation, technical coverage analysis, and often contentious claim disputes. At Akros Legal, we specialize in helping policyholders enforce their rights and navigate the often challenging process of claim resolution.
 
-Our insurance practice covers all types of insurance products—from standard commercial policies to complex specialty covers. We understand insurance from both sides, having worked with policyholders and insurers, giving us unique insight into dispute dynamics.
+Our insurance practice covers all types of insurance products, from standard commercial policies to complex specialty covers. We understand insurance from both sides, having worked with policyholders and insurers, giving us unique insight into dispute dynamics.
 
 We handle matters from initial claim support through litigation and arbitration, ensuring that our clients receive the coverage they are entitled to under their policies.`,
     services: [
@@ -252,12 +252,12 @@ We handle matters from initial claim support through litigation and arbitration,
   "environmental-infrastructure-law": {
     title: "Environmental & Infrastructure Law",
     tagline: "Navigating Environmental Regulations and Infrastructure Development",
-    heroImage: "infrastructure construction environmental sustainability dark",
+    heroImage: "/modern-glass-building-architecture-light-elegant-m.jpg",
     description: `Environmental law and infrastructure development are increasingly intertwined, with projects requiring careful navigation of environmental regulations, land acquisition procedures, and multiple regulatory approvals. At Akros Legal, we provide comprehensive legal support for infrastructure projects while ensuring environmental compliance.
 
-Our practice covers the full lifecycle of infrastructure projects—from initial approvals and environmental clearances through construction contracts and dispute resolution. We work with project developers, contractors, government agencies, and affected parties.
+Our practice covers the full lifecycle of infrastructure projects, from initial approvals and environmental clearances through construction contracts and dispute resolution. We work with project developers, contractors, government agencies, and affected parties.
 
-Environmental law matters require understanding of both legal frameworks and scientific/technical aspects. We work with technical consultants to provide holistic advisory and representation services.`,
+Environmental law matters require understanding of both legal frameworks and scientific or technical aspects. We work with technical consultants to provide holistic advisory and representation services.`,
     services: [
       "Environmental clearance applications and advisory",
       "Green Tribunal (NGT) litigation",
@@ -277,10 +277,10 @@ Environmental law matters require understanding of both legal frameworks and sci
   "matrimonial-family-law": {
     title: "Matrimonial & Family Law",
     tagline: "Sensitive and Discreet Family Law Representation",
-    heroImage: "family law legal documents sensitive professional dark",
+    heroImage: "/professional-female-lawyer-portrait-indian-formal.jpg",
     description: `Family law matters are among the most personal and emotionally challenging legal issues a person can face. At Akros Legal, we approach every family law matter with the sensitivity, discretion, and care it deserves while providing strong legal representation.
 
-Our matrimonial practice covers the full spectrum of family law matters—from divorce and separation to maintenance, custody, and domestic violence cases. We understand that these matters affect not just our clients but entire families, and we work to achieve resolutions that protect our clients' interests while minimizing acrimony.
+Our matrimonial practice covers the full spectrum of family law matters, from divorce and separation to maintenance, custody, and domestic violence cases. We understand that these matters affect not just our clients but entire families, and we work to achieve resolutions that protect our clients' interests while minimizing acrimony.
 
 We handle matters across all forums, including Family Courts, High Courts, and the Supreme Court, providing comprehensive representation throughout.`,
     services: [

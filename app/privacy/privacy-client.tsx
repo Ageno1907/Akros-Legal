@@ -12,7 +12,11 @@ export default function PrivacyClient() {
     <>
       <Header />
       <main>
-        <PageHero title="Privacy Policy" subtitle="How we protect and use your information" />
+        <PageHero
+          title="Privacy Policy"
+          subtitle="How we protect and use your information"
+          backgroundImage="/elegant-law-library-books-warm-lighting-wooden-she.jpg"
+        />
 
         <section className="py-20 bg-gradient-to-b from-background via-ivory/30 to-background">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

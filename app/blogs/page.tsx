@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
-import { Header } from "@/components/header"
+import { ArrowRight, Calendar, Tag, User } from "lucide-react"
 import { Footer } from "@/components/footer"
+import { Header } from "@/components/header"
 import { PageHero } from "@/components/page-hero"
-import { ArrowRight, Calendar, User, Tag } from "lucide-react"
+import { ScrollAnimation } from "@/components/scroll-animation"
 
 export const metadata: Metadata = {
   title: "Blogs | Akros Legal - Legal Insights & Updates",
@@ -20,7 +22,7 @@ const blogPosts = [
     author: "Adv. Achint Kumar",
     date: "January 5, 2025",
     category: "Bankruptcy & Insolvency",
-    image: "legal documents corporate insolvency bankruptcy dark professional",
+    image: "/elegant-modern-courthouse-interior-light-marble-co.jpg",
   },
   {
     slug: "rera-compliance-guide-developers",
@@ -30,7 +32,7 @@ const blogPosts = [
     author: "Adv. Lisha Sharma",
     date: "December 28, 2024",
     category: "Real Estate Law",
-    image: "real estate construction building development dark professional",
+    image: "/modern-glass-building-architecture-light-elegant-m.jpg",
   },
   {
     slug: "white-collar-crime-defense-strategies",
@@ -40,7 +42,7 @@ const blogPosts = [
     author: "Adv. Achint Kumar",
     date: "December 20, 2024",
     category: "Criminal Defense",
-    image: "criminal defense lawyer courtroom dark professional",
+    image: "/scales-of-justice-golden-elegant-marble-background.jpg",
   },
   {
     slug: "employment-law-remote-work",
@@ -50,7 +52,7 @@ const blogPosts = [
     author: "Adv. Lisha Sharma",
     date: "December 15, 2024",
     category: "Employment Law",
-    image: "remote work office employment professional dark",
+    image: "/professional-lawyers-team-meeting-modern-office-el.jpg",
   },
   {
     slug: "intellectual-property-digital-age",
@@ -60,7 +62,7 @@ const blogPosts = [
     author: "Legal Team",
     date: "December 10, 2024",
     category: "Intellectual Property",
-    image: "technology digital innovation intellectual property dark",
+    image: "/elegant-law-library-books-warm-lighting-wooden-she.jpg",
   },
   {
     slug: "arbitration-vs-litigation",
@@ -70,7 +72,7 @@ const blogPosts = [
     author: "Adv. Achint Kumar",
     date: "December 5, 2024",
     category: "Dispute Resolution",
-    image: "arbitration mediation dispute resolution dark professional",
+    image: "/greek-columns-marble-classical-architecture.jpg",
   },
 ]
 
@@ -82,82 +84,81 @@ export default function BlogsPage() {
         <PageHero
           title="Legal Insights & Updates"
           subtitle="Expert analysis and commentary on legal developments"
-          backgroundQuery="law library books study research dark professional"
+          backgroundImage="/elegant-law-library-books-warm-lighting-wooden-she.jpg"
         />
 
-        <section className="py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Blog Grid */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {blogPosts.map((post) => (
-                <article
-                  key={post.slug}
-                  className="bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-colors group"
-                >
-                  <Link href={`/blogs/${post.slug}`}>
-                    <div
-                      className="aspect-video bg-muted"
-                      style={{
-                        backgroundImage: `url(/placeholder.svg?height=300&width=500&query=${encodeURIComponent(post.image)})`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                      }}
-                    />
-                  </Link>
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Tag className="h-4 w-4 text-primary" />
-                      <span className="text-primary text-sm font-medium">{post.category}</span>
-                    </div>
-                    <Link href={`/blogs/${post.slug}`}>
-                      <h2 className="font-serif text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                        {post.title}
-                      </h2>
-                    </Link>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
-                    <div className="flex items-center justify-between text-sm text-muted-foreground">
-                      <div className="flex items-center gap-1">
-                        <User className="h-4 w-4" />
-                        <span>{post.author}</span>
+        <section className="section-shell py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {blogPosts.map((post, index) => (
+                <ScrollAnimation key={post.slug} delay={index * 80}>
+                  <article className="luxury-panel card-hover group overflow-hidden rounded-[1.5rem]">
+                    <Link href={`/blogs/${post.slug}`} className="block overflow-hidden">
+                      <div className="relative aspect-video">
+                        <Image
+                          src={post.image}
+                          alt={post.title}
+                          fill
+                          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
                       </div>
-                      <div className="flex items-center gap-1">
-                        <Calendar className="h-4 w-4" />
-                        <span>{post.date}</span>
-                      </div>
-                    </div>
-                    <Link
-                      href={`/blogs/${post.slug}`}
-                      className="inline-flex items-center text-primary text-sm font-medium mt-4 group-hover:underline"
-                    >
-                      Read More
-                      <ArrowRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
-                  </div>
-                </article>
+                    <div className="p-6">
+                      <div className="mb-3 flex items-center gap-2">
+                        <Tag className="h-4 w-4 text-gold" />
+                        <span className="text-sm font-medium text-gold">{post.category}</span>
+                      </div>
+                      <Link href={`/blogs/${post.slug}`}>
+                        <h2 className="mb-3 line-clamp-2 font-serif text-xl font-bold text-foreground transition-colors group-hover:text-gold">
+                          {post.title}
+                        </h2>
+                      </Link>
+                      <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                      <div className="flex items-center justify-between text-sm text-muted-foreground">
+                        <div className="flex items-center gap-1">
+                          <User className="h-4 w-4" />
+                          <span>{post.author}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Calendar className="h-4 w-4" />
+                          <span>{post.date}</span>
+                        </div>
+                      </div>
+                      <Link
+                        href={`/blogs/${post.slug}`}
+                        className="mt-4 inline-flex items-center text-sm font-medium text-gold"
+                      >
+                        Read More
+                        <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
+                  </article>
+                </ScrollAnimation>
               ))}
             </div>
 
-            {/* Newsletter Signup */}
-            <div className="mt-16 bg-secondary/30 rounded-lg p-8 md:p-12 text-center">
-              <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">Stay Informed</h2>
-              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-                Subscribe to our newsletter for the latest legal insights, regulatory updates, and expert analysis
-                delivered to your inbox.
-              </p>
-              <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="flex-1 px-4 py-3 bg-input border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-                <button
-                  type="submit"
-                  className="px-6 py-3 bg-primary text-primary-foreground font-medium rounded-md hover:bg-primary/90 transition-colors"
-                >
-                  Subscribe
-                </button>
-              </form>
-            </div>
+            <ScrollAnimation delay={180} className="mt-16">
+              <div className="luxury-panel rounded-[2rem] p-8 text-center md:p-12">
+                <h2 className="mb-4 font-serif text-2xl font-bold text-foreground md:text-3xl">Stay Informed</h2>
+                <p className="mx-auto mb-6 max-w-xl text-muted-foreground">
+                  Subscribe to our newsletter for the latest legal insights, regulatory updates, and expert analysis
+                  delivered to your inbox.
+                </p>
+                <form className="mx-auto flex max-w-md flex-col gap-4 sm:flex-row">
+                  <input
+                    type="email"
+                    placeholder="Enter your email"
+                    className="flex-1 rounded-xl border border-border bg-input px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/50"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-xl bg-gradient-to-r from-gold to-gold-dark px-6 py-3 font-medium text-white transition-opacity hover:opacity-95"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+              </div>
+            </ScrollAnimation>
           </div>
         </section>
       </main>

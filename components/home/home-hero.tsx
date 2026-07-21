@@ -1,198 +1,204 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Scale, ChevronDown } from "lucide-react"
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import { ArrowRight, ChevronDown, Scale } from "lucide-react"
+import { motionTokens } from "@/lib/motion"
+import { CountUpStat } from "@/components/animations/count-up-stat"
+import { Magnetic } from "@/components/animations/magnetic"
+import { ParallaxMedia } from "@/components/animations/parallax-media"
+import { RevealBlock } from "@/components/animations/reveal-block"
+import { RevealHeading } from "@/components/animations/reveal-heading"
 import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+
+const stats = [
+  { value: "15+", label: "Years Experience" },
+  { value: "500+", label: "Cases Handled" },
+  { value: "12", label: "Practice Areas" },
+]
 
 export function HomeHero() {
-  const [isLoaded, setIsLoaded] = useState(false)
-  const parallaxRef = useRef<HTMLDivElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
+  const shouldReduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  })
 
-  useEffect(() => {
-    setIsLoaded(true)
-
-    const handleScroll = () => {
-      if (parallaxRef.current) {
-        const scrolled = window.scrollY
-        parallaxRef.current.style.transform = `translateY(${scrolled * 0.3}px)`
-      }
-    }
-
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  const backgroundY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? ["0%", "0%"] : ["0%", "18%"],
+  )
+  const textY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0, -18])
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden pt-24 lg:pt-20">
-      {/* Background Image with Parallax */}
-      <div ref={parallaxRef} className="absolute inset-0 -z-20">
-        <Image src="/elegant-modern-courthouse-interior-light-marble-co.jpg" alt="Law office background" fill className="object-cover" priority />
-      </div>
+    <section
+      ref={heroRef}
+      className="section-shell relative flex min-h-screen items-center overflow-hidden pt-28 lg:pt-20"
+    >
+      <motion.div style={{ y: backgroundY }} className="absolute inset-0 -z-30">
+        <Image
+          src="/elegant-modern-courthouse-interior-light-marble-co.jpg"
+          alt="Akros Legal courthouse interior"
+          fill
+          priority
+          className="object-cover"
+        />
+      </motion.div>
 
-      {/* Gradient Overlays - Light elegant */}
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70 -z-10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50 -z-10" />
+      <div className="absolute inset-0 -z-20 bg-gradient-to-r from-background via-background/95 to-background/70" />
+      <div className="absolute inset-0 -z-20 bg-gradient-to-t from-background via-transparent to-background/50" />
 
-      {/* Subtle pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.02] -z-10"
+      <motion.div
+        animate={{ backgroundPosition: ["0px 0px", "120px 120px"] }}
+        transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
+        className="absolute inset-0 -z-10 opacity-[0.02]"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%23000000' fillOpacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23000000'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 4V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }}
       />
 
-      {/* Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="max-w-2xl">
-            {/* Badge */}
-            <div
-              className={cn(
-                "inline-flex items-center gap-2 px-4 py-2 bg-gold/5 border border-gold/20 rounded-full mb-8",
-                "opacity-0 translate-y-4",
-                isLoaded && "animate-fade-in-up",
-              )}
-            >
+      <div className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
+        <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.95fr)] xl:gap-20">
+          <motion.div style={{ y: textY }} className="max-w-2xl">
+            <RevealBlock className="inline-flex items-center gap-3 rounded-full border border-gold/25 bg-gold/6 px-5 py-2.5 backdrop-blur-md">
               <Scale className="h-4 w-4 text-gold" />
-              <span className="text-sm text-gold font-medium">Akros Legal Law Offices India</span>
-            </div>
+              <span className="text-sm font-medium tracking-[0.16em] text-gold">
+                Akros Legal Law Offices India
+              </span>
+            </RevealBlock>
 
-            {/* Heading */}
-            <h1
-              className={cn(
-                "font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.1] mb-6",
-                "opacity-0 translate-y-4",
-                isLoaded && "animate-fade-in-up animation-delay-100",
-              )}
+            <RevealHeading
+              as="h1"
+              className="mt-8 font-serif text-5xl font-bold leading-[1.05] text-foreground md:text-6xl xl:text-7xl"
+              delay={0.06}
             >
-              Navigating Complexity with <span className="text-gold-gradient">Strategic Precision</span>
-            </h1>
+              Navigating
+              <br />
+              <span className="text-gold-gradient">Complexity</span>
+              <br />
+              with Strategic Precision
+            </RevealHeading>
 
-            {/* Subheading */}
-            <p
-              className={cn(
-                "text-lg md:text-xl text-muted-foreground leading-relaxed mb-10",
-                "opacity-0 translate-y-4",
-                isLoaded && "animate-fade-in-up animation-delay-200",
-              )}
-            >
-              In an era of rapid regulatory shifts and intricate financial landscapes, legal challenges require more
-              than defense—they require an ascent to a higher strategic ground.
-            </p>
+            <RevealBlock className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground" delay={0.18}>
+              In an era of rapid regulatory shifts and increasingly complex commercial landscapes, legal challenges
+              require more than representation - they demand strategic thinking, precision, and unwavering advocacy
+              that protects what matters most.
+            </RevealBlock>
 
-            {/* CTA Buttons */}
-            <div
-              className={cn(
-                "flex flex-col sm:flex-row gap-4",
-                "opacity-0 translate-y-4",
-                isLoaded && "animate-fade-in-up animation-delay-300",
-              )}
-            >
-              <Button
-                asChild
-                size="lg"
-                className="h-12 px-8 bg-gradient-to-r from-gold to-gold-dark text-white hover:from-gold-dark hover:to-gold shadow-lg hover:shadow-xl transition-all duration-300 group"
-              >
-                <Link href="/expertise">
-                  Explore Our Expertise
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-12 px-8 border-2 border-gold/30 text-foreground hover:bg-gold/5 hover:border-gold/50 bg-white/50 backdrop-blur-sm transition-all duration-300"
-              >
-                <Link href="/contact">Request Consultation</Link>
-              </Button>
-            </div>
+            <RevealBlock className="mt-10 flex flex-col gap-4 sm:flex-row" delay={0.28}>
+              <Magnetic>
+                <Button
+                  asChild
+                  size="lg"
+                  className="group h-14 rounded-xl bg-gradient-to-r from-gold to-gold-dark px-8 text-white shadow-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
+                >
+                  <Link href="/expertise">
+                    Explore Our Expertise
+                    <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
+                  </Link>
+                </Button>
+              </Magnetic>
 
-            {/* Stats preview */}
-            <div
-              className={cn(
-                "grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border/50",
-                "opacity-0 translate-y-4",
-                isLoaded && "animate-fade-in-up animation-delay-400",
-              )}
-            >
-              {[
-                { value: "15+", label: "Years Experience" },
-                { value: "500+", label: "Cases Handled" },
-                { value: "12", label: "Practice Areas" },
-              ].map((stat) => (
-                <div key={stat.label} className="text-center sm:text-left">
-                  <div className="font-serif text-2xl md:text-3xl font-bold text-gold">{stat.value}</div>
-                  <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
-                </div>
+              <Magnetic>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="h-14 rounded-xl border-2 border-gold/30 bg-white/68 px-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-gold hover:bg-gold/5"
+                >
+                  <Link href="/contact">Request Consultation</Link>
+                </Button>
+              </Magnetic>
+            </RevealBlock>
+
+            <div className="mt-16 grid grid-cols-3 gap-6 border-t border-border/60 pt-10">
+              {stats.map((stat, index) => (
+                <CountUpStat
+                  key={stat.label}
+                  value={stat.value}
+                  label={stat.label}
+                  delay={0.34 + index * motionTokens.delays.step}
+                  labelClassName="text-[0.7rem] md:text-xs"
+                />
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Side - Decorative Image Card */}
-          <div
-            className={cn(
-              "hidden lg:block relative",
-              "opacity-0 translate-x-8",
-              isLoaded && "animate-slide-in-right animation-delay-300",
-            )}
-          >
-            <div className="relative">
-              {/* Main Image */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+          <div className="relative hidden lg:block">
+            {!shouldReduceMotion ? (
+              <>
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 70, repeat: Infinity, ease: "linear" }}
+                  className="absolute -top-8 right-4 h-40 w-40 rounded-full border border-gold/18"
+                />
+                <motion.div
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
+                  className="absolute -bottom-10 left-4 h-64 w-64 rounded-full border border-gold/10"
+                />
+              </>
+            ) : null}
+
+            <ParallaxMedia className="relative" travel={motionTokens.parallax.medium}>
+              <div className="editorial-mask overflow-hidden rounded-[2rem] shadow-[0_34px_80px_-42px_rgba(37,31,20,0.35)]">
                 <Image
                   src="/scales-of-justice-golden-elegant-marble-background.jpg"
-                  alt="Scales of Justice"
-                  width={500}
-                  height={600}
-                  className="object-cover"
+                  alt="Scales of justice"
+                  width={560}
+                  height={700}
+                  className="h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent" />
               </div>
+            </ParallaxMedia>
 
-              {/* Floating Card */}
-              <div className="absolute -bottom-6 -left-6 bg-card p-6 rounded-xl shadow-xl border border-border/50 animate-float">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-lg bg-gold/10">
-                    <Scale className="h-6 w-6 text-gold" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-foreground">Trusted Excellence</div>
-                    <div className="text-sm text-muted-foreground">Since Establishment</div>
-                  </div>
+            <RevealBlock
+              className="luxury-panel absolute -bottom-8 -left-6 max-w-xs rounded-[1.5rem] p-6 backdrop-blur-xl"
+              delay={0.24}
+              distance={motionTokens.distance.small}
+            >
+              <div className="flex items-center gap-4">
+                <div className="gold-ring rounded-2xl bg-gold/10 p-4">
+                  <Scale className="h-7 w-7 text-gold" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-foreground">Trusted Excellence</h4>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Strategic legal advisory with a premium client experience.
+                  </p>
                 </div>
               </div>
-
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 border-2 border-gold/20 rounded-full" />
-              <div className="absolute -bottom-8 -right-8 w-32 h-32 border border-gold/10 rounded-full" />
-            </div>
+            </RevealBlock>
           </div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div
-        className={cn(
-          "absolute bottom-8 left-1/2 -translate-x-1/2",
-          "opacity-0",
-          isLoaded && "animate-fade-in animation-delay-700",
-        )}
+      <motion.button
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.85, duration: 0.8 }}
+        onClick={() =>
+          window.scrollTo({
+            top: window.innerHeight,
+            behavior: "smooth",
+          })
+        }
+        className="absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-muted-foreground transition-colors hover:text-gold"
       >
-        <button
-          onClick={() => window.scrollTo({ top: window.innerHeight, behavior: "smooth" })}
-          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-gold transition-colors group"
+        <span className="text-xs uppercase tracking-[0.35em]">Scroll</span>
+
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 1.6 }}
+          className="flex h-12 w-7 items-start justify-center rounded-full border-2 border-current pt-2"
         >
-          <span className="text-xs tracking-wider uppercase">Scroll to explore</span>
-          <div className="w-6 h-10 border-2 border-current rounded-full flex justify-center pt-2 group-hover:border-gold transition-colors">
-            <ChevronDown className="h-4 w-4 animate-bounce" />
-          </div>
-        </button>
-      </div>
+          <ChevronDown className="h-4 w-4" />
+        </motion.div>
+      </motion.button>
     </section>
   )
 }

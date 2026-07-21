@@ -1,13 +1,21 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { Menu, X, ChevronDown } from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
+import { ChevronDown, Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { motionTokens } from "@/lib/motion"
+import { Magnetic } from "@/components/animations/magnetic"
 import { Button } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const practiceAreas = [
   { name: "Civil Litigation & Recovery", slug: "civil-litigation-recovery" },
@@ -32,6 +40,35 @@ const navLinks = [
   { name: "Contact Us", href: "/contact" },
 ]
 
+function DesktopNavLink({
+  href,
+  label,
+  active,
+}: {
+  href: string
+  label: string
+  active: boolean
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "relative flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
+        active ? "text-foreground" : "text-foreground/70 hover:text-foreground",
+      )}
+    >
+      {active ? (
+        <motion.span
+          layoutId="desktop-nav-indicator"
+          className="absolute inset-0 rounded-full bg-white/85 shadow-[0_18px_30px_-24px_rgba(37,31,20,0.38)]"
+          transition={{ type: "spring", stiffness: 320, damping: 28 }}
+        />
+      ) : null}
+      <span className="relative z-10 premium-link">{label}</span>
+    </Link>
+  )
+}
+
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -39,10 +76,9 @@ export function Header() {
   const pathname = usePathname()
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
-    }
-    window.addEventListener("scroll", handleScroll)
+    const handleScroll = () => setIsScrolled(window.scrollY > 10)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -52,210 +88,205 @@ export function Header() {
   }, [pathname])
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-40 transition-all duration-500",
-        isScrolled ? "bg-card/95 backdrop-blur-lg shadow-sm border-b border-border/50" : "bg-transparent",
-      )}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 lg:h-24">
-          {/* Logo */}
-          <Link href="/" className="flex-shrink-0 transition-transform duration-300 hover:scale-105">
-            <Image
-              src="/images/screenshot-2026-01-09-171359-removebg-preview.png"
-              alt="Akros Legal Logo"
-              width={160}
-              height={70}
-              className="h-14 lg:h-16 w-auto"
-              priority
-            />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            <Link
-              href="/"
-              className={cn(
-                "relative px-4 py-2 text-sm font-medium transition-colors rounded-md group",
-                pathname === "/" ? "text-gold" : "text-foreground/70 hover:text-foreground",
-              )}
-            >
-              Home
-              <span
-                className={cn(
-                  "absolute bottom-0 left-4 right-4 h-0.5 bg-gold rounded-full transition-transform duration-300 origin-left",
-                  pathname === "/" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
-                )}
-              />
-            </Link>
-
-            {/* Expertise Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  className={cn(
-                    "relative flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors rounded-md group",
-                    pathname.startsWith("/expertise") ? "text-gold" : "text-foreground/70 hover:text-foreground",
-                  )}
-                >
-                  Expertise
-                  <ChevronDown className="h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
-                  <span
-                    className={cn(
-                      "absolute bottom-0 left-4 right-4 h-0.5 bg-gold rounded-full transition-transform duration-300 origin-left",
-                      pathname.startsWith("/expertise") ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
-                    )}
-                  />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="w-80 bg-card/98 backdrop-blur-xl border-border/50 shadow-xl rounded-xl p-2 animate-scale-in"
-                sideOffset={8}
-              >
-                <DropdownMenuItem asChild>
-                  <Link href="/expertise" className="font-medium text-gold rounded-lg px-3 py-2.5">
-                    All Practice Areas
-                  </Link>
-                </DropdownMenuItem>
-                <div className="h-px bg-border/50 my-2" />
-                <div className="max-h-[400px] overflow-y-auto">
-                  {practiceAreas.map((area) => (
-                    <DropdownMenuItem key={area.slug} asChild>
-                      <Link
-                        href={`/expertise/${area.slug}`}
-                        className="text-foreground/80 hover:text-foreground hover:bg-gold/5 rounded-lg px-3 py-2.5 transition-colors"
-                      >
-                        {area.name}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            {navLinks.slice(1).map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "relative px-4 py-2 text-sm font-medium transition-colors rounded-md group",
-                  pathname === link.href ? "text-gold" : "text-foreground/70 hover:text-foreground",
-                )}
-              >
-                {link.name}
-                <span
-                  className={cn(
-                    "absolute bottom-0 left-4 right-4 h-0.5 bg-gold rounded-full transition-transform duration-300 origin-left",
-                    pathname === link.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
-                  )}
+    <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl">
+        <div
+          className={cn(
+            "transition-all duration-500",
+            isScrolled
+              ? "glass-navbar rounded-[1.75rem] border border-white/75 px-4 shadow-[0_32px_60px_-42px_rgba(37,31,20,0.35)]"
+              : "rounded-[1.75rem] border border-transparent bg-white/0 px-2",
+          )}
+        >
+          <div className="flex h-18 items-center justify-between gap-4 lg:h-20">
+            <Magnetic className="flex-shrink-0">
+              <Link href="/" className="flex items-center rounded-full px-2 py-1 transition-transform duration-300">
+                <Image
+                  src="/images/screenshot-2026-01-09-171359-removebg-preview.png"
+                  alt="Akros Legal Logo"
+                  width={160}
+                  height={70}
+                  className="h-14 w-auto lg:h-16"
+                  priority
                 />
               </Link>
-            ))}
-          </nav>
+            </Magnetic>
 
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden text-foreground hover:bg-gold/10"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-          >
-            <div className="relative w-6 h-6">
-              <Menu
-                className={cn(
-                  "absolute inset-0 h-6 w-6 transition-all duration-300",
-                  isMobileMenuOpen ? "opacity-0 rotate-90" : "opacity-100 rotate-0",
-                )}
-              />
-              <X
-                className={cn(
-                  "absolute inset-0 h-6 w-6 transition-all duration-300",
-                  isMobileMenuOpen ? "opacity-100 rotate-0" : "opacity-0 -rotate-90",
-                )}
-              />
-            </div>
-          </Button>
-        </div>
-      </div>
+            <nav className="hidden items-center gap-1 lg:flex">
+              <DesktopNavLink href="/" label="Home" active={pathname === "/"} />
 
-      {/* Mobile Navigation */}
-      <div
-        className={cn(
-          "lg:hidden fixed inset-x-0 top-20 bg-card/98 backdrop-blur-xl border-b border-border/50 transition-all duration-500 overflow-hidden",
-          isMobileMenuOpen ? "max-h-[calc(100vh-5rem)] opacity-100" : "max-h-0 opacity-0",
-        )}
-      >
-        <nav className="px-4 py-6 space-y-1 max-h-[calc(100vh-8rem)] overflow-y-auto">
-          <Link
-            href="/"
-            className={cn(
-              "block px-4 py-3 text-base font-medium rounded-xl transition-all duration-300",
-              pathname === "/" ? "text-gold bg-gold/10" : "text-foreground/80 hover:text-foreground hover:bg-muted",
-            )}
-          >
-            Home
-          </Link>
-
-          {/* Mobile Expertise Accordion */}
-          <div>
-            <button
-              onClick={() => setIsMobileExpertiseOpen(!isMobileExpertiseOpen)}
-              className={cn(
-                "w-full flex items-center justify-between px-4 py-3 text-base font-medium rounded-xl transition-all duration-300",
-                pathname.startsWith("/expertise")
-                  ? "text-gold bg-gold/10"
-                  : "text-foreground/80 hover:text-foreground hover:bg-muted",
-              )}
-            >
-              Expertise
-              <ChevronDown
-                className={cn("h-5 w-5 transition-transform duration-300", isMobileExpertiseOpen && "rotate-180")}
-              />
-            </button>
-            <div
-              className={cn(
-                "overflow-hidden transition-all duration-500",
-                isMobileExpertiseOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0",
-              )}
-            >
-              <div className="pl-4 py-2 space-y-1">
-                <Link
-                  href="/expertise"
-                  className="block px-4 py-2.5 text-sm font-medium text-gold rounded-lg hover:bg-gold/5"
-                >
-                  All Practice Areas
-                </Link>
-                {practiceAreas.map((area) => (
-                  <Link
-                    key={area.slug}
-                    href={`/expertise/${area.slug}`}
-                    className="block px-4 py-2.5 text-sm text-foreground/80 rounded-lg hover:text-foreground hover:bg-muted"
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    className={cn(
+                      "relative flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
+                      pathname.startsWith("/expertise")
+                        ? "text-foreground"
+                        : "text-foreground/70 hover:text-foreground",
+                    )}
                   >
-                    {area.name}
+                    {pathname.startsWith("/expertise") ? (
+                      <motion.span
+                        layoutId="desktop-nav-indicator"
+                        className="absolute inset-0 rounded-full bg-white/85 shadow-[0_18px_30px_-24px_rgba(37,31,20,0.38)]"
+                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                      />
+                    ) : null}
+                    <span className="relative z-10 premium-link">Expertise</span>
+                    <ChevronDown className="relative z-10 h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="start"
+                  sideOffset={12}
+                  className="luxury-panel w-[21rem] rounded-[1.5rem] border-white/70 bg-white/90 p-3 backdrop-blur-2xl"
+                >
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href="/expertise"
+                      className="rounded-xl px-3 py-3 font-medium text-gold transition-colors hover:bg-gold/6"
+                    >
+                      All Practice Areas
+                    </Link>
+                  </DropdownMenuItem>
+                  <div className="my-2 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+                  <div className="max-h-[400px] overflow-y-auto pr-1">
+                    {practiceAreas.map((area) => (
+                      <DropdownMenuItem key={area.slug} asChild>
+                        <Link
+                          href={`/expertise/${area.slug}`}
+                          className="rounded-xl px-3 py-3 text-foreground/78 transition-colors hover:bg-gold/5 hover:text-foreground"
+                        >
+                          {area.name}
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </div>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {navLinks.slice(1).map((link) => (
+                <DesktopNavLink
+                  key={link.href}
+                  href={link.href}
+                  label={link.name}
+                  active={pathname === link.href}
+                />
+              ))}
+            </nav>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              className="rounded-full text-foreground hover:bg-gold/10 lg:hidden"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            >
+              <div className="relative h-6 w-6">
+                <Menu
+                  className={cn(
+                    "absolute inset-0 h-6 w-6 transition-all duration-300",
+                    isMobileMenuOpen ? "rotate-90 opacity-0" : "rotate-0 opacity-100",
+                  )}
+                />
+                <X
+                  className={cn(
+                    "absolute inset-0 h-6 w-6 transition-all duration-300",
+                    isMobileMenuOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0",
+                  )}
+                />
+              </div>
+            </Button>
+          </div>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {isMobileMenuOpen ? (
+            <motion.div
+              initial={{ opacity: 0, y: -16, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+              transition={{
+                duration: motionTokens.durations.base,
+                ease: motionTokens.easings.editorial,
+              }}
+              className="mt-3 overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/92 shadow-[0_24px_48px_-30px_rgba(37,31,20,0.28)] backdrop-blur-2xl lg:hidden"
+            >
+              <nav className="max-h-[calc(100vh-9rem)] space-y-1 overflow-y-auto p-4">
+                <Link
+                  href="/"
+                  className={cn(
+                    "block rounded-2xl px-4 py-3 text-base font-medium transition-all duration-300",
+                    pathname === "/"
+                      ? "bg-gold/10 text-gold"
+                      : "text-foreground/82 hover:bg-gold/6 hover:text-foreground",
+                  )}
+                >
+                  Home
+                </Link>
+
+                <div>
+                  <button
+                    onClick={() => setIsMobileExpertiseOpen(!isMobileExpertiseOpen)}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-2xl px-4 py-3 text-base font-medium transition-all duration-300",
+                      pathname.startsWith("/expertise")
+                        ? "bg-gold/10 text-gold"
+                        : "text-foreground/82 hover:bg-gold/6 hover:text-foreground",
+                    )}
+                  >
+                    Expertise
+                    <ChevronDown
+                      className={cn(
+                        "h-5 w-5 transition-transform duration-300",
+                        isMobileExpertiseOpen && "rotate-180",
+                      )}
+                    />
+                  </button>
+                  <div
+                    className={cn(
+                      "overflow-hidden transition-all duration-500",
+                      isMobileExpertiseOpen ? "max-h-[720px] opacity-100" : "max-h-0 opacity-0",
+                    )}
+                  >
+                    <div className="space-y-1 pt-2 pl-3">
+                      <Link
+                        href="/expertise"
+                        className="block rounded-xl px-4 py-2.5 text-sm font-medium text-gold hover:bg-gold/5"
+                      >
+                        All Practice Areas
+                      </Link>
+                      {practiceAreas.map((area) => (
+                        <Link
+                          key={area.slug}
+                          href={`/expertise/${area.slug}`}
+                          className="block rounded-xl px-4 py-2.5 text-sm text-foreground/78 hover:bg-gold/5 hover:text-foreground"
+                        >
+                          {area.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {navLinks.slice(1).map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      "block rounded-2xl px-4 py-3 text-base font-medium transition-all duration-300",
+                      pathname === link.href
+                        ? "bg-gold/10 text-gold"
+                        : "text-foreground/82 hover:bg-gold/6 hover:text-foreground",
+                    )}
+                  >
+                    {link.name}
                   </Link>
                 ))}
-              </div>
-            </div>
-          </div>
-
-          {navLinks.slice(1).map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                "block px-4 py-3 text-base font-medium rounded-xl transition-all duration-300",
-                pathname === link.href
-                  ? "text-gold bg-gold/10"
-                  : "text-foreground/80 hover:text-foreground hover:bg-muted",
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </nav>
+              </nav>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </div>
     </header>
   )

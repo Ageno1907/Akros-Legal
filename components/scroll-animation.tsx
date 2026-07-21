@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useRef, type ReactNode } from "react"
-import { cn } from "@/lib/utils"
+import type { ReactNode } from "react"
+import { RevealBlock } from "@/components/animations/reveal-block"
 
 interface ScrollAnimationProps {
   children: ReactNode
@@ -18,39 +18,14 @@ export function ScrollAnimation({
   delay = 0,
   threshold = 0.1,
 }: ScrollAnimationProps) {
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              entry.target.classList.add("in-view")
-            }, delay)
-          }
-        })
-      },
-      { threshold, rootMargin: "0px 0px -50px 0px" },
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [delay, threshold])
-
-  const animationClass = {
-    up: "scroll-animate",
-    left: "scroll-animate-left",
-    right: "scroll-animate-right",
-    scale: "scroll-animate",
-  }[direction]
-
   return (
-    <div ref={ref} className={cn(animationClass, className)}>
+    <RevealBlock
+      className={className}
+      direction={direction}
+      delay={delay / 1000}
+      amount={threshold}
+    >
       {children}
-    </div>
+    </RevealBlock>
   )
 }

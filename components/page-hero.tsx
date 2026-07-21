@@ -1,8 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useRef } from "react"
 import Image from "next/image"
-import { cn } from "@/lib/utils"
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import { RevealBlock } from "@/components/animations/reveal-block"
+import { RevealHeading } from "@/components/animations/reveal-heading"
 
 interface PageHeroProps {
   title: string
@@ -11,76 +13,58 @@ interface PageHeroProps {
 }
 
 export function PageHero({ title, subtitle, backgroundImage }: PageHeroProps) {
-  const [isLoaded, setIsLoaded] = useState(false)
-  const heroRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    setIsLoaded(true)
-
-    const handleScroll = () => {
-      if (heroRef.current) {
-        const scrolled = window.scrollY
-        heroRef.current.style.transform = `translateY(${scrolled * 0.3}px)`
-      }
-    }
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  const heroRef = useRef<HTMLElement>(null)
+  const shouldReduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  })
+  const backgroundY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? ["0%", "0%"] : ["0%", "18%"],
+  )
 
   return (
-    <section className="relative h-[45vh] min-h-[350px] flex items-center justify-center overflow-hidden pt-20">
-      {/* Background with Parallax */}
-      <div ref={heroRef} className="absolute inset-0 -z-20">
+    <section
+      ref={heroRef}
+      className="section-shell relative flex min-h-[360px] items-center justify-center overflow-hidden pt-24 sm:min-h-[420px]"
+    >
+      <motion.div style={{ y: backgroundY }} className="absolute inset-0 -z-30">
         {backgroundImage ? (
-          <Image src={backgroundImage || "/placeholder.svg"} alt="" fill className="object-cover" priority />
+          <Image src={backgroundImage} alt="" fill className="object-cover" priority />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-ivory via-secondary to-stone/30" />
+          <div className="h-full w-full bg-gradient-to-br from-ivory via-secondary to-stone/30" />
         )}
-      </div>
+      </motion.div>
 
-      {/* Gradient Overlay - Light elegant */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background -z-10" />
+      <div className="absolute inset-0 -z-20 bg-gradient-to-b from-background/70 via-background/82 to-background" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/55 via-transparent to-background/35" />
 
-      {/* Subtle pattern */}
       <div
-        className="absolute inset-0 opacity-[0.02] -z-10"
+        className="absolute inset-0 -z-10 opacity-[0.02]"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%23000000' fillOpacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23000000'%3E%3Cpath d='M39 36v-5h-2v5h-5v2h5v5h2v-5h5v-2h-5zM39 7V2h-2v5h-5v2h5v5h2V9h5V7h-5zM8 36v-5H6v5H1v2h5v5h2v-5h5v-2H8zM8 7V2H6v5H1v2h5v5h2V9h5V7H8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }}
       />
 
-      {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 text-center relative">
-        <h1
-          className={cn(
-            "font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight",
-            "opacity-0 translate-y-4",
-            isLoaded && "animate-fade-in-up",
-          )}
+      <div className="relative mx-auto max-w-4xl px-4 text-center">
+        <RevealHeading
+          as="h1"
+          className="font-serif text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl"
         >
           {title}
-        </h1>
-        {subtitle && (
-          <p
-            className={cn(
-              "text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto",
-              "opacity-0 translate-y-4",
-              isLoaded && "animate-fade-in-up animation-delay-200",
-            )}
-          >
+        </RevealHeading>
+        {subtitle ? (
+          <RevealBlock className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground md:text-xl" delay={0.14}>
             {subtitle}
-          </p>
-        )}
+          </RevealBlock>
+        ) : null}
+        <RevealBlock
+          className="mx-auto mt-8 h-px w-28 rounded-full bg-gradient-to-r from-transparent via-gold to-transparent"
+          delay={0.22}
+        />
       </div>
-
-      {/* Decorative Line */}
-      <div
-        className={cn(
-          "absolute bottom-0 left-1/2 -translate-x-1/2 h-1 bg-gradient-to-r from-transparent via-gold to-transparent rounded-full",
-          "w-0",
-          isLoaded && "animate-draw-line w-32",
-        )}
-      />
     </section>
   )
 }

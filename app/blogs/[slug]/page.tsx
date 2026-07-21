@@ -1,9 +1,23 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
+import Image from "next/image"
 import Link from "next/link"
-import { Header } from "@/components/header"
+import { notFound } from "next/navigation"
+import {
+  ArrowLeft,
+  Calendar,
+  Linkedin,
+  Share2,
+  Tag,
+  Twitter,
+  User,
+} from "lucide-react"
+import { Magnetic } from "@/components/animations/magnetic"
+import { ParallaxMedia } from "@/components/animations/parallax-media"
+import { RevealBlock } from "@/components/animations/reveal-block"
+import { RevealHeading } from "@/components/animations/reveal-heading"
 import { Footer } from "@/components/footer"
-import { ArrowLeft, Calendar, User, Tag, Share2, Linkedin, Twitter } from "lucide-react"
+import { Header } from "@/components/header"
+import { ScrollAnimation } from "@/components/scroll-animation"
 import { Button } from "@/components/ui/button"
 
 interface PageProps {
@@ -29,7 +43,7 @@ const blogPosts: Record<
     author: "Adv. Achint Kumar",
     date: "January 5, 2025",
     category: "Bankruptcy & Insolvency",
-    image: "legal documents corporate insolvency bankruptcy dark professional",
+    image: "/elegant-modern-courthouse-interior-light-marble-co.jpg",
     content: [
       "The Insolvency and Bankruptcy Code (IBC) has undergone significant amendments in 2025, bringing substantial changes to the corporate insolvency resolution process in India. These amendments address several practical challenges identified over the years of IBC implementation.",
       "One of the key changes relates to the timeline for resolution proceedings. The amendments introduce greater flexibility while maintaining the time-bound nature of the process that has been central to the IBC's success. The changes recognize that complex cases may require additional time while ensuring that delays are minimized.",
@@ -46,7 +60,7 @@ const blogPosts: Record<
     author: "Adv. Lisha Sharma",
     date: "December 28, 2024",
     category: "Real Estate Law",
-    image: "real estate construction building development dark professional",
+    image: "/modern-glass-building-architecture-light-elegant-m.jpg",
     content: [
       "The Real Estate (Regulation and Development) Act, 2016 (RERA) has transformed the real estate sector in India, bringing greater transparency and accountability. For developers, understanding and complying with RERA is not just a legal requirement but a business imperative.",
       "Registration is the first and most critical step. All real estate projects above the threshold size must be registered with the respective State RERA authority before any marketing or sales activity can begin. The registration process requires detailed project information, approvals, and financial documentation.",
@@ -63,11 +77,11 @@ const blogPosts: Record<
     author: "Adv. Achint Kumar",
     date: "December 20, 2024",
     category: "Criminal Defense",
-    image: "criminal defense lawyer courtroom dark professional",
+    image: "/scales-of-justice-golden-elegant-marble-background.jpg",
     content: [
       "White-collar crime cases present unique challenges that require specialized defense strategies. Unlike traditional criminal matters, these cases often involve complex financial transactions, voluminous documentation, and multiple investigating agencies.",
       "Early intervention is critical. The defense strategy should begin from the moment an investigation is suspected, well before any formal charges. This includes preserving relevant documents, advising on interactions with investigating agencies, and assessing exposure.",
-      "Understanding the specific offence and the elements that must be proved is fundamental. Many economic offences require proof of mens rea—criminal intent—which can be a viable defense point when transactions were undertaken in good faith or based on professional advice.",
+      "Understanding the specific offence and the elements that must be proved is fundamental. Many economic offences require proof of mens rea - criminal intent - which can be a viable defense point when transactions were undertaken in good faith or based on professional advice.",
       "Procedural safeguards are important defense tools. From search and seizure requirements to rights during interrogation, ensuring that investigating agencies follow proper procedures can be critical to the defense.",
       "Bail is often the immediate priority. Given the severity of many economic offences, securing bail requires careful preparation, demonstrating that the accused is not a flight risk, will not tamper with evidence, and has roots in the community.",
       "At Akros Legal, our criminal defense practice handles white-collar matters from investigation through trial and appeals. We work closely with forensic accountants and other experts to build comprehensive defense strategies.",
@@ -80,7 +94,7 @@ const blogPosts: Record<
     author: "Adv. Lisha Sharma",
     date: "December 15, 2024",
     category: "Employment Law",
-    image: "remote work office employment professional dark",
+    image: "/professional-lawyers-team-meeting-modern-office-el.jpg",
     content: [
       "The shift to remote and hybrid work arrangements has created new challenges for employers in India. While labor laws have not yet fully adapted to this new reality, employers must navigate existing regulations while implementing flexible work policies.",
       "Employment contracts should be updated to address remote work arrangements clearly. Key provisions include work location, working hours, expense reimbursement, equipment provision, and data security obligations.",
@@ -97,7 +111,7 @@ const blogPosts: Record<
     author: "Legal Team",
     date: "December 10, 2024",
     category: "Intellectual Property",
-    image: "technology digital innovation intellectual property dark",
+    image: "/elegant-law-library-books-warm-lighting-wooden-she.jpg",
     content: [
       "The digital transformation has fundamentally changed how intellectual property is created, distributed, and infringed. Traditional IP protection strategies must evolve to address these new realities.",
       "Online infringement has become easier than ever, from counterfeit goods on e-commerce platforms to pirated content streaming. IP owners must implement proactive monitoring and enforcement strategies across digital platforms.",
@@ -114,7 +128,7 @@ const blogPosts: Record<
     author: "Adv. Achint Kumar",
     date: "December 5, 2024",
     category: "Dispute Resolution",
-    image: "arbitration mediation dispute resolution dark professional",
+    image: "/greek-columns-marble-classical-architecture.jpg",
     content: [
       "Choosing the right forum for dispute resolution is a critical decision that can significantly impact the outcome of a dispute. Both arbitration and litigation have distinct advantages and disadvantages that must be carefully evaluated.",
       "Arbitration offers confidentiality, which can be crucial for disputes involving sensitive business information or reputational concerns. Court proceedings are generally public, with judgments creating precedent and public record.",
@@ -156,87 +170,90 @@ export default async function BlogPostPage({ params }: PageProps) {
     <>
       <Header />
       <main>
-        {/* Hero */}
-        <section className="relative min-h-[40vh] flex items-end overflow-hidden pt-20">
-          <div
-            className="absolute inset-0 -z-20"
-            style={{
-              backgroundImage: `url(/placeholder.svg?height=600&width=1200&query=${encodeURIComponent(post.image)})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40 -z-10" />
-
-          <div className="max-w-4xl mx-auto px-4 py-12 w-full">
-            <Link
-              href="/blogs"
-              className="inline-flex items-center gap-2 text-primary text-sm font-medium mb-6 hover:underline"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to Blogs
-            </Link>
-
-            <div className="flex items-center gap-2 mb-4">
-              <Tag className="h-4 w-4 text-primary" />
-              <span className="text-primary text-sm font-medium">{post.category}</span>
-            </div>
-
-            <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">{post.title}</h1>
-
-            <div className="flex flex-wrap items-center gap-6 text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <User className="h-4 w-4" />
-                <span>{post.author}</span>
+        <section className="section-shell relative flex min-h-[45vh] items-end overflow-hidden pt-24">
+          <div className="absolute inset-0 -z-20 overflow-hidden">
+            <ParallaxMedia className="h-full" innerClassName="h-[calc(100%+2rem)] -translate-y-4" travel={24}>
+              <div className="relative h-full w-full">
+                <Image src={post.image} alt={post.title} fill className="object-cover" priority />
               </div>
-              <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
-                <span>{post.date}</span>
-              </div>
-            </div>
+            </ParallaxMedia>
+          </div>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-background/35" />
+
+          <div className="mx-auto w-full max-w-4xl px-4 py-12">
+            <RevealBlock>
+              <Link href="/blogs" className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-gold hover:underline">
+                <ArrowLeft className="h-4 w-4" />
+                Back to Blogs
+              </Link>
+            </RevealBlock>
+
+            <RevealBlock className="mb-4 flex items-center gap-2" delay={0.08}>
+                <Tag className="h-4 w-4 text-gold" />
+                <span className="text-sm font-medium text-gold">{post.category}</span>
+            </RevealBlock>
+
+            <RevealHeading as="h1" className="mb-6 font-serif text-3xl font-bold text-foreground md:text-4xl lg:text-5xl">
+                {post.title}
+            </RevealHeading>
+
+            <RevealBlock className="flex flex-wrap items-center gap-6 text-muted-foreground" delay={0.16}>
+                <div className="flex items-center gap-2">
+                  <User className="h-4 w-4" />
+                  <span>{post.author}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />
+                  <span>{post.date}</span>
+                </div>
+            </RevealBlock>
           </div>
         </section>
 
-        {/* Content */}
         <section className="py-12">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="prose prose-invert max-w-none">
-              {post.content.map((paragraph, index) => (
-                <p key={index} className="text-foreground/90 leading-relaxed mb-6">
-                  {paragraph}
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <ScrollAnimation>
+              <article className="luxury-panel rounded-[2rem] p-8 md:p-12">
+                <div className="space-y-6">
+                  {post.content.map((paragraph, index) => (
+                    <p key={index} className="leading-relaxed text-foreground/90">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+
+                <div className="mt-12 border-t border-border pt-8">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Share2 className="h-5 w-5" />
+                      <span>Share this article:</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <button className="rounded-xl border border-border bg-white/70 p-2 transition-colors hover:border-gold/40">
+                        <Linkedin className="h-5 w-5 text-foreground" />
+                      </button>
+                      <button className="rounded-xl border border-border bg-white/70 p-2 transition-colors hover:border-gold/40">
+                        <Twitter className="h-5 w-5 text-foreground" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </ScrollAnimation>
+
+            <ScrollAnimation delay={0.14} className="mt-12">
+              <div className="luxury-panel rounded-[1.75rem] bg-gradient-to-br from-gold/10 via-white/94 to-white/92 p-8 text-center">
+                <h3 className="mb-3 font-serif text-xl font-bold text-foreground">Need Legal Assistance?</h3>
+                <p className="mb-6 text-muted-foreground">
+                  Our team of experienced legal professionals is ready to help you with your {post.category.toLowerCase()} matters.
                 </p>
-              ))}
-            </div>
-
-            {/* Share */}
-            <div className="mt-12 pt-8 border-t border-border">
-              <div className="flex items-center justify-between flex-wrap gap-4">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Share2 className="h-5 w-5" />
-                  <span>Share this article:</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <button className="p-2 bg-card border border-border rounded-md hover:border-primary transition-colors">
-                    <Linkedin className="h-5 w-5 text-foreground" />
-                  </button>
-                  <button className="p-2 bg-card border border-border rounded-md hover:border-primary transition-colors">
-                    <Twitter className="h-5 w-5 text-foreground" />
-                  </button>
-                </div>
+                <Magnetic className="inline-flex">
+                  <Button asChild className="bg-gradient-to-r from-gold to-gold-dark text-white hover:opacity-95">
+                    <Link href="/contact">Contact Us Today</Link>
+                  </Button>
+                </Magnetic>
               </div>
-            </div>
-
-            {/* CTA */}
-            <div className="mt-12 bg-primary/10 border border-primary/30 rounded-lg p-8 text-center">
-              <h3 className="font-serif text-xl font-bold text-foreground mb-3">Need Legal Assistance?</h3>
-              <p className="text-muted-foreground mb-6">
-                Our team of experienced legal professionals is ready to help you with your {post.category.toLowerCase()}{" "}
-                matters.
-              </p>
-              <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
-                <Link href="/contact">Contact Us Today</Link>
-              </Button>
-            </div>
+            </ScrollAnimation>
           </div>
         </section>
       </main>

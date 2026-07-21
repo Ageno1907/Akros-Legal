@@ -20,7 +20,7 @@ export default function CareerPage() {
         <PageHero
           title="Work With Akros Legal"
           subtitle="We are always looking for the next generation of legal minds"
-          backgroundQuery="law firm office team collaboration professional dark"
+          backgroundImage="/professional-lawyers-team-meeting-modern-office-el.jpg"
         />
         <CareerIntro />
         <CareerOpenings />

@@ -2,7 +2,10 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Shield, Target, Award, Scale } from "lucide-react"
+import { ArrowRight, Award, Scale, Shield, Target } from "lucide-react"
+import { Magnetic } from "@/components/animations/magnetic"
+import { ParallaxMedia } from "@/components/animations/parallax-media"
+import { RevealHeading } from "@/components/animations/reveal-heading"
 import { Button } from "@/components/ui/button"
 import { ScrollAnimation } from "@/components/scroll-animation"
 import { SectionDivider } from "@/components/section-divider"
@@ -32,100 +35,102 @@ const features = [
 
 export function HomeAbout() {
   return (
-    <section className="py-24 bg-gradient-to-b from-background via-ivory/50 to-background relative overflow-hidden">
-      {/* Decorative background elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+    <section className="section-shell relative overflow-hidden bg-gradient-to-b from-background via-ivory/50 to-background py-28">
+      <div className="absolute top-0 right-0 h-96 w-96 translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/5 blur-3xl" />
+      <div className="absolute bottom-0 left-0 h-96 w-96 -translate-x-1/2 translate-y-1/2 rounded-full bg-gold/5 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Image Side */}
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-16 lg:grid-cols-2">
           <ScrollAnimation direction="left" className="relative">
             <div className="relative">
-              {/* Main Image */}
-              <div className="relative rounded-2xl overflow-hidden shadow-xl">
-                <Image
-                  src="/elegant-law-library-books-warm-lighting-wooden-she.jpg"
-                  alt="Law Library"
-                  width={600}
-                  height={500}
-                  className="object-cover"
-                />
-              </div>
+              <ParallaxMedia className="relative" mask="editorial">
+                <div className="overflow-hidden rounded-[2rem] shadow-[0_28px_70px_-38px_rgba(37,31,20,0.3)]">
+                  <Image
+                    src="/elegant-law-library-books-warm-lighting-wooden-she.jpg"
+                    alt="Akros Legal law library"
+                    width={600}
+                    height={500}
+                    className="object-cover"
+                  />
+                </div>
+              </ParallaxMedia>
 
-              {/* Accent Image */}
-              <div className="absolute -bottom-8 -right-8 w-48 h-48 rounded-xl overflow-hidden shadow-xl border-4 border-background hidden md:block">
-                <Image
-                  src="/greek-columns-marble-classical-architecture.jpg"
-                  alt="Classical Architecture"
-                  width={200}
-                  height={200}
-                  className="object-cover w-full h-full"
-                />
-              </div>
+              <ScrollAnimation delay={180} className="absolute -bottom-10 -right-6 hidden md:block">
+                <div className="luxury-panel rounded-[1.5rem] p-3">
+                  <div className="overflow-hidden rounded-[1.1rem]">
+                    <Image
+                      src="/greek-columns-marble-classical-architecture.jpg"
+                      alt="Classical architecture"
+                      width={200}
+                      height={200}
+                      className="h-40 w-40 object-cover"
+                    />
+                  </div>
+                </div>
+              </ScrollAnimation>
 
-              {/* Decorative line */}
-              <div className="absolute top-8 -left-4 w-1 h-32 bg-gradient-to-b from-gold to-transparent rounded-full hidden lg:block" />
+              <div className="absolute top-10 -left-4 hidden h-36 w-1 rounded-full bg-gradient-to-b from-gold to-transparent lg:block" />
             </div>
           </ScrollAnimation>
 
-          {/* Content Side */}
           <div>
             <ScrollAnimation>
-              <span className="inline-flex items-center gap-2 text-gold text-sm font-semibold tracking-wider uppercase mb-4">
-                <span className="w-8 h-0.5 bg-gold rounded-full" />
+              <span className="mb-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gold">
+                <span className="h-0.5 w-8 rounded-full bg-gold" />
                 About Akros Legal
               </span>
             </ScrollAnimation>
 
-            <ScrollAnimation delay={100}>
-              <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 leading-tight">
-                Leading Legal Advisors & Litigation Experts
-              </h2>
-            </ScrollAnimation>
+            <RevealHeading
+              as="h2"
+              className="font-serif text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl"
+            >
+              Leading Legal Advisors and Litigation Experts
+            </RevealHeading>
 
-            <ScrollAnimation delay={200}>
-              <p className="text-muted-foreground leading-relaxed mb-6 text-lg">
+            <ScrollAnimation delay={120}>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                 The name &quot;AKROS&quot; is derived from the Greek word meaning &quot;pinnacle&quot; or
                 &quot;summit.&quot; Our firm embodies this philosophy, representing the highest point in legal advocacy
                 and the peak of professional excellence.
               </p>
             </ScrollAnimation>
 
-            <ScrollAnimation delay={300}>
-              <p className="text-muted-foreground leading-relaxed mb-8">
+            <ScrollAnimation delay={220}>
+              <p className="mt-6 leading-relaxed text-muted-foreground">
                 As laws evolve and complexities deepen, from pre-litigation risk assessment to definitive advocacy
                 before the Supreme Court, High Courts, and specialized Tribunals, our focus remains steadfast:
                 protecting our clients&apos; interests with the intellectual rigor that our name demands.
               </p>
             </ScrollAnimation>
 
-            <ScrollAnimation delay={400}>
-              <Button
-                asChild
-                className="h-12 px-6 bg-gradient-to-r from-gold to-gold-dark text-white hover:from-gold-dark hover:to-gold shadow-lg hover:shadow-xl transition-all duration-300 group"
-              >
-                <Link href="/about">
-                  Learn More About Us
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
+            <ScrollAnimation delay={320}>
+              <Magnetic className="mt-8">
+                <Button
+                  asChild
+                  className="group h-12 bg-gradient-to-r from-gold to-gold-dark px-6 text-white shadow-lg transition-all duration-300 hover:shadow-xl"
+                >
+                  <Link href="/about">
+                    Learn More About Us
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </Button>
+              </Magnetic>
             </ScrollAnimation>
           </div>
         </div>
 
         <SectionDivider variant="ornament" className="my-20" />
 
-        {/* Features Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature, index) => (
             <ScrollAnimation key={feature.title} delay={index * 100}>
-              <div className="group bg-card border border-border/50 rounded-xl p-6 hover:border-gold/30 hover:shadow-xl transition-all duration-500 card-hover h-full">
-                <div className="p-3 rounded-xl bg-gold/10 w-fit mb-5 group-hover:bg-gold/20 transition-colors">
+              <div className="luxury-panel card-hover group h-full rounded-[1.5rem] p-6">
+                <div className="mb-5 w-fit rounded-2xl bg-gold/10 p-3 transition-colors group-hover:bg-gold/18">
                   <feature.icon className="h-7 w-7 text-gold" />
                 </div>
-                <h3 className="font-semibold text-foreground mb-2 text-lg">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
+                <h3 className="mb-2 text-lg font-semibold text-foreground">{feature.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
               </div>
             </ScrollAnimation>
           ))}

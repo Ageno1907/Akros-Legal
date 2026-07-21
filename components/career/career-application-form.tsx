@@ -8,6 +8,9 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Upload, CheckCircle2, X } from "lucide-react"
+import { Magnetic } from "@/components/animations/magnetic"
+import { RevealBlock } from "@/components/animations/reveal-block"
+import { RevealHeading } from "@/components/animations/reveal-heading"
 
 const modes = ["Full-time Position", "Internship"]
 const locations = ["Noida, India", "Remote", "Hybrid"]
@@ -88,41 +91,46 @@ export function CareerApplicationForm() {
 
   if (isSubmitted) {
     return (
-      <section className="py-20" id="apply">
+      <section className="section-shell py-20" id="apply">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-card border border-primary/30 rounded-lg p-12 text-center">
-            <CheckCircle2 className="h-16 w-16 text-primary mx-auto mb-6" />
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Application Submitted Successfully</h2>
-            <p className="text-muted-foreground mb-6">
-              Thank you for your interest in joining Akros Legal. We have received your application and will review it
-              carefully. You can expect to hear from us within 2-3 weeks regarding the next steps.
-            </p>
-            <p className="text-sm text-muted-foreground">
-              If you have any questions, please contact us at{" "}
-              <a href="mailto:akroslegal@gmail.com" className="text-primary hover:underline">
-                akroslegal@gmail.com
-              </a>
-            </p>
-          </div>
+          <RevealBlock>
+            <div className="luxury-panel rounded-[2rem] p-12 text-center">
+              <CheckCircle2 className="h-16 w-16 text-primary mx-auto mb-6" />
+              <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Application Submitted Successfully</h2>
+              <p className="text-muted-foreground mb-6">
+                Thank you for your interest in joining Akros Legal. We have received your application and will review
+                it carefully. You can expect to hear from us within 2 to 3 weeks regarding the next steps.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                If you have any questions, please contact us at{" "}
+                <a href="mailto:akroslegal@gmail.com" className="text-primary hover:underline">
+                  akroslegal@gmail.com
+                </a>
+              </p>
+            </div>
+          </RevealBlock>
         </div>
       </section>
     )
   }
 
   return (
-    <section className="py-20" id="apply">
+    <section className="section-shell py-20" id="apply">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12">
-          <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">Apply Now</span>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">Application Form</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+        <RevealBlock className="text-center mb-12">
+          <span className="text-primary text-sm font-semibold tracking-[0.28em] uppercase mb-4 block">Apply Now</span>
+          <RevealHeading as="h2" className="font-serif text-3xl md:text-4xl font-bold text-foreground">
+            Application Form
+          </RevealHeading>
+          <p className="text-muted-foreground max-w-2xl mx-auto mt-5">
             Complete the form below to submit your application. All fields marked with * are required.
           </p>
-        </div>
+        </RevealBlock>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="bg-card border border-border rounded-lg p-8">
+        <RevealBlock delay={0.12}>
+          <form onSubmit={handleSubmit} className="luxury-panel rounded-[2rem] p-8 md:p-10">
           {/* Basic Information */}
           <div className="mb-8">
             <h3 className="font-serif text-xl font-bold text-foreground mb-6 pb-2 border-b border-border">
@@ -565,14 +573,16 @@ export function CareerApplicationForm() {
 
           {/* Submit */}
           <div className="pt-4 border-t border-border">
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90 py-3"
-              size="lg"
-            >
-              {isSubmitting ? "Submitting Application..." : "Submit Application"}
-            </Button>
+            <Magnetic className="w-full">
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full bg-primary text-primary-foreground hover:bg-primary/90 py-3"
+                size="lg"
+              >
+                {isSubmitting ? "Submitting Application..." : "Submit Application"}
+              </Button>
+            </Magnetic>
             <p className="text-sm text-muted-foreground text-center mt-4">
               By submitting this form, you agree to our{" "}
               <a href="/privacy" className="text-primary hover:underline">
@@ -580,7 +590,8 @@ export function CareerApplicationForm() {
               </a>
             </p>
           </div>
-        </form>
+          </form>
+        </RevealBlock>
       </div>
     </section>
   )

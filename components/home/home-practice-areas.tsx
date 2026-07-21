@@ -4,18 +4,20 @@ import Link from "next/link"
 import {
   ArrowRight,
   Briefcase,
-  Shield,
   Building2,
-  Landmark,
-  Home,
-  Scale,
-  Lightbulb,
-  Users,
   Calculator,
-  LucideShield as FileShield,
-  TreePine,
   Heart,
+  Home,
+  Landmark,
+  Lightbulb,
+  LucideShield as FileShield,
+  Scale,
+  Shield,
+  TreePine,
+  Users,
 } from "lucide-react"
+import { Magnetic } from "@/components/animations/magnetic"
+import { RevealHeading } from "@/components/animations/reveal-heading"
 import { Button } from "@/components/ui/button"
 import { ScrollAnimation } from "@/components/scroll-animation"
 
@@ -54,7 +56,7 @@ const practiceAreas = [
     icon: Scale,
     name: "Dispute Resolution",
     slug: "dispute-resolution",
-    description: "Domestic & international arbitration, mediation, and conciliation.",
+    description: "Domestic and international arbitration, mediation, and conciliation.",
   },
   {
     icon: Lightbulb,
@@ -96,8 +98,7 @@ const practiceAreas = [
 
 export function HomePracticeAreas() {
   return (
-    <section className="py-24 bg-gradient-to-b from-background to-ivory/30 relative">
-      {/* Subtle background texture */}
+    <section className="section-shell relative bg-gradient-to-b from-background to-ivory/30 py-28">
       <div
         className="absolute inset-0 opacity-[0.015]"
         style={{
@@ -105,56 +106,56 @@ export function HomePracticeAreas() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        {/* Header */}
-        <div className="text-center mb-16">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-16 text-center">
           <ScrollAnimation>
-            <span className="inline-flex items-center gap-2 text-gold text-sm font-semibold tracking-wider uppercase mb-4">
-              <span className="w-8 h-0.5 bg-gold rounded-full" />
+            <span className="mb-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gold">
+              <span className="h-0.5 w-8 rounded-full bg-gold" />
               Practice Areas
-              <span className="w-8 h-0.5 bg-gold rounded-full" />
+              <span className="h-0.5 w-8 rounded-full bg-gold" />
             </span>
           </ScrollAnimation>
 
           <ScrollAnimation delay={100}>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
+            <RevealHeading
+              as="h2"
+              className="font-serif text-3xl font-bold text-foreground md:text-4xl lg:text-5xl"
+            >
               Delivering Clarity and Confidence
-            </h2>
+            </RevealHeading>
           </ScrollAnimation>
 
           <ScrollAnimation delay={200}>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
               Our comprehensive legal services span across twelve specialized practice areas, ensuring expert
               representation for all your legal needs.
             </p>
           </ScrollAnimation>
         </div>
 
-        {/* Practice Areas Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-16">
+        <div className="mb-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {practiceAreas.map((area, index) => (
             <ScrollAnimation key={area.slug} delay={index * 50}>
               <Link
                 href={`/expertise/${area.slug}`}
-                className="group relative bg-card border border-border/50 rounded-xl p-6 hover:border-gold/30 transition-all duration-500 card-hover h-full block overflow-hidden"
+                className="luxury-panel card-hover group relative block h-full overflow-hidden rounded-[1.5rem] p-6 transition-all duration-500 hover:border-gold/30"
               >
-                {/* Gradient overlay on hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                 <div className="relative">
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-gold/10 to-gold/5 w-fit mb-4 group-hover:from-gold/20 group-hover:to-gold/10 transition-all duration-300">
+                  <div className="mb-4 w-fit rounded-2xl bg-gradient-to-br from-gold/10 to-gold/5 p-3 transition-all duration-300 group-hover:from-gold/20 group-hover:to-gold/10">
                     <area.icon className="h-6 w-6 text-gold" />
                   </div>
 
-                  <h3 className="font-semibold text-foreground mb-2 group-hover:text-gold transition-colors duration-300 leading-tight">
+                  <h3 className="mb-2 leading-tight text-foreground transition-colors duration-300 group-hover:text-gold">
                     {area.name}
                   </h3>
 
-                  <p className="text-sm text-muted-foreground line-clamp-2 mb-4 leading-relaxed">{area.description}</p>
+                  <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{area.description}</p>
 
-                  <div className="flex items-center text-gold text-sm font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                  <div className="flex translate-y-2 items-center text-sm font-medium text-gold opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                     Learn More
-                    <ArrowRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
               </Link>
@@ -162,18 +163,19 @@ export function HomePracticeAreas() {
           ))}
         </div>
 
-        {/* CTA */}
         <ScrollAnimation className="text-center">
-          <Button
-            asChild
-            size="lg"
-            className="h-12 px-8 bg-gradient-to-r from-gold to-gold-dark text-white hover:from-gold-dark hover:to-gold shadow-lg hover:shadow-xl transition-all duration-300"
-          >
-            <Link href="/expertise">
-              View All Practice Areas
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
+          <Magnetic>
+            <Button
+              asChild
+              size="lg"
+              className="h-12 bg-gradient-to-r from-gold to-gold-dark px-8 text-white shadow-lg transition-all duration-300 hover:shadow-xl"
+            >
+              <Link href="/expertise">
+                View All Practice Areas
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </Magnetic>
         </ScrollAnimation>
       </div>
     </section>

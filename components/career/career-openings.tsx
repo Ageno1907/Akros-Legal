@@ -1,6 +1,9 @@
 "use client"
 
-import { Briefcase, GraduationCap, Clock, MapPin } from "lucide-react"
+import { ArrowRight, Briefcase, CheckCircle2, Clock, GraduationCap, MapPin } from "lucide-react"
+import { Magnetic } from "@/components/animations/magnetic"
+import { RevealBlock } from "@/components/animations/reveal-block"
+import { RevealHeading } from "@/components/animations/reveal-heading"
 
 const openings = [
   {
@@ -8,10 +11,10 @@ const openings = [
     type: "Full-time",
     location: "Noida, India",
     description:
-      "We are seeking talented legal associates to join our growing team. Ideal candidates will have strong academic credentials, excellent research and drafting skills, and a commitment to client service.",
+      "We are seeking talented legal associates with strong academic credentials, excellent research and drafting skills, and a deep commitment to client service.",
     requirements: [
-      "LLB/LLM from recognized university",
-      "0-5 years of relevant experience",
+      "LLB or LLM from a recognized university",
+      "0 to 5 years of relevant experience",
       "Strong research and analytical skills",
       "Excellent written and oral communication",
       "Proficiency in legal drafting",
@@ -22,9 +25,9 @@ const openings = [
     type: "Internship",
     location: "Noida, India",
     description:
-      "Our internship program offers law students the opportunity to gain practical experience in a professional law firm environment. Interns work closely with senior lawyers on real matters.",
+      "Our internship program offers law students practical exposure to live matters, close collaboration with senior lawyers, and a structured view of professional practice.",
     requirements: [
-      "Currently pursuing LLB/LLM",
+      "Currently pursuing LLB or LLM",
       "Strong academic record",
       "Excellent research abilities",
       "Good communication skills",
@@ -35,62 +38,79 @@ const openings = [
 
 export function CareerOpenings() {
   return (
-    <section className="py-20 bg-secondary/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
-            Current Opportunities
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">Open Roles</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Explore our current openings and find the right opportunity for your career.
+    <section className="section-shell bg-gradient-to-b from-secondary/45 via-ivory/30 to-background py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RevealBlock className="mx-auto mb-12 max-w-3xl text-center">
+          <span className="text-primary text-sm font-semibold tracking-[0.28em] uppercase">Current Opportunities</span>
+          <RevealHeading as="h2" className="mt-4 font-serif text-3xl font-bold text-foreground md:text-4xl">
+            Open Roles
+          </RevealHeading>
+          <p className="mt-5 leading-relaxed text-muted-foreground">
+            Explore our current openings and find the role that best fits your ambitions, experience, and preferred
+            path into premium legal practice.
           </p>
-        </div>
+        </RevealBlock>
 
-        {/* Openings */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {openings.map((opening) => (
-            <div
-              key={opening.title}
-              className="bg-card border border-border rounded-lg p-8 hover:border-primary/50 transition-colors"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  {opening.type === "Full-time" ? (
-                    <Briefcase className="h-6 w-6 text-primary" />
-                  ) : (
-                    <GraduationCap className="h-6 w-6 text-primary" />
-                  )}
-                  <h3 className="font-serif text-xl font-bold text-foreground">{opening.title}</h3>
+        <div className="grid gap-8 md:grid-cols-2">
+          {openings.map((opening, index) => (
+            <RevealBlock key={opening.title} delay={0.08 + index * 0.08}>
+              <div className="luxury-panel card-hover flex h-full flex-col rounded-[1.75rem] p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="gold-ring flex h-12 w-12 items-center justify-center rounded-2xl bg-white/90">
+                      {opening.type === "Full-time" ? (
+                        <Briefcase className="h-5 w-5 text-gold" />
+                      ) : (
+                        <GraduationCap className="h-5 w-5 text-gold" />
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-2xl font-semibold text-foreground">{opening.title}</h3>
+                      <p className="mt-1 text-sm text-muted-foreground">{opening.type} opportunity</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex flex-wrap gap-4 mb-4 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" />
-                  {opening.type}
-                </span>
-                <span className="flex items-center gap-1">
-                  <MapPin className="h-4 w-4" />
-                  {opening.location}
-                </span>
-              </div>
+                <div className="mt-6 flex flex-wrap gap-3 text-sm text-muted-foreground">
+                  <span className="rounded-full border border-border/70 bg-white/80 px-3 py-1.5">
+                    <span className="inline-flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-gold" />
+                      {opening.type}
+                    </span>
+                  </span>
+                  <span className="rounded-full border border-border/70 bg-white/80 px-3 py-1.5">
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-gold" />
+                      {opening.location}
+                    </span>
+                  </span>
+                </div>
 
-              <p className="text-muted-foreground mb-4">{opening.description}</p>
+                <p className="mt-6 leading-relaxed text-muted-foreground">{opening.description}</p>
 
-              <div>
-                <h4 className="font-semibold text-foreground mb-2">Requirements:</h4>
-                <ul className="space-y-1">
-                  {opening.requirements.map((req, index) => (
-                    <li key={index} className="text-sm text-muted-foreground flex items-start gap-2">
-                      <span className="text-primary mt-1">•</span>
-                      {req}
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-8 flex-1">
+                  <h4 className="font-semibold text-foreground">What we are looking for</h4>
+                  <ul className="mt-4 space-y-3">
+                    {opening.requirements.map((requirement) => (
+                      <li key={requirement} className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold" />
+                        <span>{requirement}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Magnetic className="mt-8 w-full sm:w-auto">
+                  <a
+                    href="#apply"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/30 bg-white px-5 py-3 text-sm font-medium text-foreground transition-all hover:border-gold/50 hover:text-gold sm:w-auto"
+                  >
+                    Apply for this Role
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </Magnetic>
               </div>
-            </div>
+            </RevealBlock>
           ))}
         </div>
       </div>

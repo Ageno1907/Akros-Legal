@@ -140,7 +140,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-muted-foreground text-sm">© Copyright Akros Legal 2025. All rights reserved.</p>
+          <p className="text-muted-foreground text-sm">Copyright Akros Legal {new Date().getFullYear()}. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link
               href="/terms"

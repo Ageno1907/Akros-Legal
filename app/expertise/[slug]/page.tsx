@@ -1,11 +1,17 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
+import Image from "next/image"
 import Link from "next/link"
-import { Header } from "@/components/header"
+import { notFound } from "next/navigation"
+import { ArrowLeft, ArrowRight, Briefcase, CheckCircle2 } from "lucide-react"
+import { Magnetic } from "@/components/animations/magnetic"
+import { ParallaxMedia } from "@/components/animations/parallax-media"
+import { RevealBlock } from "@/components/animations/reveal-block"
+import { RevealHeading } from "@/components/animations/reveal-heading"
 import { Footer } from "@/components/footer"
-import { practiceAreasData, type PracticeAreaSlug } from "@/lib/practice-areas-data"
-import { ArrowRight, CheckCircle2, Briefcase, ArrowLeft } from "lucide-react"
+import { Header } from "@/components/header"
+import { ScrollAnimation } from "@/components/scroll-animation"
 import { Button } from "@/components/ui/button"
+import { practiceAreasData, type PracticeAreaSlug } from "@/lib/practice-areas-data"
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -25,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${data.title} | Akros Legal - Expert Legal Services`,
-    description: data.tagline + ". " + data.description.substring(0, 150) + "...",
+    description: `${data.tagline}. ${data.description.substring(0, 150)}...`,
   }
 }
 
@@ -41,126 +47,127 @@ export default async function PracticeAreaPage({ params }: PageProps) {
     <>
       <Header />
       <main>
-        {/* Hero Section */}
-        <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden pt-20">
-          <div
-            className="absolute inset-0 -z-20"
-            style={{
-              backgroundImage: `url(/placeholder.svg?height=800&width=1600&query=${encodeURIComponent(data.heroImage)})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-          />
-          <div className="absolute inset-0 bg-background/85 -z-10" />
+        <section className="section-shell relative flex min-h-[50vh] items-center justify-center overflow-hidden pt-24">
+          <div className="absolute inset-0 -z-20 overflow-hidden">
+            <ParallaxMedia className="h-full" innerClassName="h-[calc(100%+2rem)] -translate-y-4" travel={24}>
+              <div className="relative h-full w-full">
+                <Image src={data.heroImage} alt={data.title} fill className="object-cover" priority />
+              </div>
+            </ParallaxMedia>
+          </div>
+          <div className="absolute inset-0 -z-10 bg-background/82" />
 
-          <div className="max-w-4xl mx-auto px-4 text-center py-16">
-            <Link
-              href="/expertise"
-              className="inline-flex items-center gap-2 text-primary text-sm font-medium mb-6 hover:underline"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              All Practice Areas
-            </Link>
-            <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 animate-fade-in-up">
-              {data.title}
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-200">
+          <div className="mx-auto max-w-4xl px-4 py-16 text-center">
+            <RevealBlock>
+              <Link href="/expertise" className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-gold hover:underline">
+                <ArrowLeft className="h-4 w-4" />
+                All Practice Areas
+              </Link>
+            </RevealBlock>
+            <RevealHeading as="h1" className="mb-4 font-serif text-3xl font-bold text-foreground md:text-4xl lg:text-5xl">
+                {data.title}
+            </RevealHeading>
+            <RevealBlock className="mx-auto max-w-2xl text-lg text-muted-foreground md:text-xl" delay={0.14}>
               {data.tagline}
-            </p>
+            </RevealBlock>
           </div>
 
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-primary" />
+          <div className="absolute bottom-0 left-1/2 h-1 w-24 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold to-transparent" />
         </section>
 
-        {/* Main Content */}
         <section className="py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-3 gap-12">
-              {/* Left Column - Description */}
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-12 lg:grid-cols-3">
               <div className="lg:col-span-2">
-                <div className="prose prose-invert max-w-none">
-                  {data.description.split("\n\n").map((paragraph, index) => (
-                    <p key={index} className="text-foreground/90 leading-relaxed mb-6">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
+                <ScrollAnimation>
+                  <article className="luxury-panel rounded-[2rem] p-8 md:p-10">
+                    <div className="space-y-6">
+                      {data.description.split("\n\n").map((paragraph, index) => (
+                        <p key={index} className="leading-relaxed text-foreground/90">
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
 
-                {/* Case Examples */}
-                <div className="mt-12 bg-secondary/30 rounded-lg p-8">
-                  <h2 className="font-serif text-2xl font-bold text-foreground mb-6">Representative Matters</h2>
-                  <ul className="space-y-4">
-                    {data.caseExamples.map((example, index) => (
-                      <li key={index} className="flex items-start gap-3">
-                        <Briefcase className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground/90">{example}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="text-sm text-muted-foreground mt-6 italic">
-                    * Case details anonymized for client confidentiality
-                  </p>
-                </div>
+                    <div className="mt-12 rounded-[1.5rem] bg-ivory/55 p-8">
+                      <h2 className="mb-6 font-serif text-2xl font-bold text-foreground">Representative Matters</h2>
+                      <ul className="space-y-4">
+                        {data.caseExamples.map((example, index) => (
+                          <li key={index} className="flex items-start gap-3">
+                            <Briefcase className="mt-0.5 h-5 w-5 flex-shrink-0 text-gold" />
+                            <span className="text-foreground/90">{example}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-6 text-sm italic text-muted-foreground">
+                        * Case details anonymized for client confidentiality
+                      </p>
+                    </div>
+                  </article>
+                </ScrollAnimation>
               </div>
 
-              {/* Right Column - Services & CTA */}
               <div className="lg:col-span-1">
-                {/* Services */}
-                <div className="bg-card border border-border rounded-lg p-6 mb-8">
-                  <h2 className="font-serif text-xl font-bold text-foreground mb-4">Our Services</h2>
-                  <ul className="space-y-3">
-                    {data.services.map((service, index) => (
-                      <li key={index} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0 mt-1" />
-                        <span className="text-foreground/90 text-sm">{service}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ScrollAnimation>
+                  <div className="luxury-panel mb-8 rounded-[1.5rem] p-6">
+                    <h2 className="mb-4 font-serif text-xl font-bold text-foreground">Our Services</h2>
+                    <ul className="space-y-3">
+                      {data.services.map((service, index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-1 h-4 w-4 flex-shrink-0 text-gold" />
+                          <span className="text-sm text-foreground/90">{service}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </ScrollAnimation>
 
-                {/* CTA Card */}
-                <div className="bg-primary/10 border border-primary/30 rounded-lg p-6">
-                  <h3 className="font-serif text-xl font-bold text-foreground mb-3">Request a Consultation</h3>
-                  <p className="text-muted-foreground text-sm mb-6">
-                    Discuss your {data.title.toLowerCase()} matter with our expert legal team.
-                  </p>
-                  <Button asChild className="w-full bg-primary text-primary-foreground hover:bg-primary/90 group">
-                    <Link href="/contact">
-                      Contact Us
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </Button>
-                </div>
+                <ScrollAnimation delay={0.12}>
+                  <div className="luxury-panel rounded-[1.5rem] bg-gradient-to-br from-gold/10 via-white/94 to-white/92 p-6">
+                    <h3 className="mb-3 font-serif text-xl font-bold text-foreground">Request a Consultation</h3>
+                    <p className="mb-6 text-sm text-muted-foreground">
+                      Discuss your {data.title.toLowerCase()} matter with our expert legal team.
+                    </p>
+                    <Magnetic className="w-full">
+                      <Button asChild className="group w-full bg-gradient-to-r from-gold to-gold-dark text-white hover:opacity-95">
+                        <Link href="/contact">
+                          Contact Us
+                          <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                      </Button>
+                    </Magnetic>
+                  </div>
+                </ScrollAnimation>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Related Practice Areas */}
-        <section className="py-16 bg-secondary/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-8 text-center">
-              Explore Other Practice Areas
-            </h2>
+        <section className="section-shell bg-secondary/30 py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <ScrollAnimation className="text-center">
+              <h2 className="mb-8 font-serif text-2xl font-bold text-foreground">Explore Other Practice Areas</h2>
+            </ScrollAnimation>
             <div className="flex flex-wrap justify-center gap-4">
               {Object.entries(practiceAreasData)
                 .filter(([key]) => key !== slug)
                 .slice(0, 6)
-                .map(([key, area]) => (
-                  <Link
-                    key={key}
-                    href={`/expertise/${key}`}
-                    className="px-4 py-2 bg-card border border-border rounded-full text-sm text-foreground hover:border-primary hover:text-primary transition-colors"
-                  >
-                    {area.title}
-                  </Link>
+                .map(([key, area], index) => (
+                  <ScrollAnimation key={key} delay={index * 0.05}>
+                    <Link
+                      href={`/expertise/${key}`}
+                      className="rounded-full border border-border bg-white/80 px-4 py-2 text-sm text-foreground transition-colors hover:border-gold/40 hover:text-gold"
+                    >
+                      {area.title}
+                    </Link>
+                  </ScrollAnimation>
                 ))}
             </div>
-            <div className="text-center mt-6">
-              <Link href="/expertise" className="text-primary text-sm font-medium hover:underline">
+            <ScrollAnimation delay={0.12} className="mt-6 text-center">
+              <Link href="/expertise" className="text-sm font-medium text-gold hover:underline">
                 View All Practice Areas
               </Link>
-            </div>
+            </ScrollAnimation>
           </div>
         </section>
       </main>

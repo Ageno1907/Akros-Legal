@@ -19,9 +19,9 @@ export default function ContactPage() {
         <PageHero
           title="Get in Touch"
           subtitle="We're here to help with your legal needs"
-          backgroundQuery="modern office reception professional dark elegant"
+          backgroundImage="/modern-glass-building-architecture-light-elegant-m.jpg"
         />
-        <section className="py-20">
+        <section className="section-shell py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12">
               <ContactInfo />

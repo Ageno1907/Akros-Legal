@@ -1,19 +1,9 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Inter, Playfair_Display } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { DisclaimerProvider } from "@/components/disclaimer-provider"
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-})
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-})
+import { SiteMotionShell } from "@/components/providers/site-motion-shell"
 
 export const metadata: Metadata = {
   title: "Akros Legal | Leading Legal Advisors & Litigation Experts",
@@ -39,9 +29,10 @@ export const metadata: Metadata = {
     url: "https://akroslegal.com",
     siteName: "Akros Legal",
     title: "Akros Legal | Leading Legal Advisors & Litigation Experts",
-    description: "Navigating Complexity with Strategic Precision. Expert legal services across India.",
+    description:
+      "Navigating Complexity with Strategic Precision. Expert legal services across India.",
   },
-    generator: 'v0.app'
+  generator: "v0.app",
 }
 
 export const viewport: Viewport = {
@@ -56,9 +47,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en">
       <body className="font-sans antialiased bg-background text-foreground">
-        <DisclaimerProvider>{children}</DisclaimerProvider>
+        <SiteMotionShell>
+          <DisclaimerProvider>{children}</DisclaimerProvider>
+        </SiteMotionShell>
+
         <Analytics />
       </body>
     </html>

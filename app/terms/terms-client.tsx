@@ -12,7 +12,11 @@ export function TermsClient() {
     <>
       <Header />
       <main>
-        <PageHero title="Terms & Conditions" subtitle="Terms of Use for Akros Legal Website" />
+        <PageHero
+          title="Terms & Conditions"
+          subtitle="Terms of Use for Akros Legal Website"
+          backgroundImage="/greek-columns-marble-classical-architecture.jpg"
+        />
 
         <section className="py-20 bg-gradient-to-b from-background via-ivory/30 to-background">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

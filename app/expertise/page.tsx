@@ -1,23 +1,24 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
-import { PageHero } from "@/components/page-hero"
-import { ArrowRight } from "lucide-react"
 import {
+  ArrowRight,
   Briefcase,
-  Shield,
   Building2,
-  Landmark,
-  Home,
-  Scale,
-  Lightbulb,
-  Users,
   Calculator,
-  LucideShield as FileShield,
-  TreePine,
   Heart,
+  Home,
+  Landmark,
+  Lightbulb,
+  LucideShield as FileShield,
+  Scale,
+  Shield,
+  TreePine,
+  Users,
 } from "lucide-react"
+import { Footer } from "@/components/footer"
+import { Header } from "@/components/header"
+import { PageHero } from "@/components/page-hero"
+import { ScrollAnimation } from "@/components/scroll-animation"
 
 export const metadata: Metadata = {
   title: "Practice Areas | Akros Legal - Expert Legal Services",
@@ -116,37 +117,37 @@ export default function ExpertisePage() {
         <PageHero
           title="Practice Areas"
           subtitle="Delivering clarity and confidence in a regulated world"
-          backgroundQuery="law books scales justice library dark professional"
+          backgroundImage="/scales-of-justice-golden-elegant-marble-background.jpg"
         />
 
-        <section className="py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <p className="text-muted-foreground max-w-3xl mx-auto text-lg">
+        <section className="section-shell py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <ScrollAnimation className="mb-12 text-center">
+              <p className="mx-auto max-w-3xl text-lg text-muted-foreground">
                 Our comprehensive legal services span across twelve specialized practice areas, ensuring expert
                 representation for all your legal needs. Each practice area is led by experienced advocates with deep
                 domain expertise.
               </p>
-            </div>
+            </ScrollAnimation>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {practiceAreas.map((area, index) => (
-                <Link
-                  key={area.slug}
-                  href={`/expertise/${area.slug}`}
-                  className="group bg-card border border-border rounded-lg p-6 hover:border-primary/50 hover:shadow-lg transition-all duration-300"
-                  style={{ animationDelay: `${index * 50}ms` }}
-                >
-                  <area.icon className="h-10 w-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="font-serif text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                    {area.name}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">{area.description}</p>
-                  <div className="flex items-center text-primary text-sm font-medium">
-                    Learn More
-                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
+                <ScrollAnimation key={area.slug} delay={index * 70}>
+                  <Link
+                    href={`/expertise/${area.slug}`}
+                    className="luxury-panel card-hover group block rounded-[1.5rem] p-6 transition-all duration-300 hover:border-gold/30"
+                  >
+                    <area.icon className="mb-4 h-10 w-10 text-gold transition-transform group-hover:scale-110" />
+                    <h3 className="mb-3 font-serif text-xl font-bold text-foreground transition-colors group-hover:text-gold">
+                      {area.name}
+                    </h3>
+                    <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{area.description}</p>
+                    <div className="flex items-center text-sm font-medium text-gold">
+                      Learn More
+                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </Link>
+                </ScrollAnimation>
               ))}
             </div>
           </div>

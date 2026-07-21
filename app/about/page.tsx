@@ -21,7 +21,7 @@ export default function AboutPage() {
         <PageHero
           title="About Akros Legal"
           subtitle="Leading Legal Advisors & Litigation Experts"
-          backgroundQuery="modern law office interior professional dark elegant"
+          backgroundImage="/elegant-modern-courthouse-interior-light-marble-co.jpg"
         />
         <AboutIntro />
         <AboutValues />
