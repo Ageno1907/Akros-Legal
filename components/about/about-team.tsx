@@ -10,16 +10,18 @@ const founders = [
   {
     name: "Adv. Achint Kumar",
     role: "Founder",
+    expertise: "Civil • Constitutional • Matrimonial Expertise",
     image: "/professional-male-lawyer-portrait-indian-formal.jpg",
     description:
-      "Leading advocate with extensive experience in corporate litigation, dispute resolution, and regulatory compliance. Adv. Achint Kumar brings strategic vision and legal excellence to every matter.",
+      "First-generation advocate with extensive practice across civil, criminal, and constitutional litigation before the Supreme Court of India, High Courts, and statutory tribunals.",
   },
   {
     name: "Adv. Lisha Sharma",
     role: "Co-Founder",
+    expertise: "Civil • Corporate • Commercial Expertise",
     image: "/professional-female-lawyer-portrait-indian-formal.jpg",
     description:
-      "Accomplished legal professional specializing in civil litigation, family law, and commercial disputes. Adv. Lisha Sharma combines empathetic client service with rigorous legal advocacy.",
+      "Accomplished co-founder specializing in insolvency & bankruptcy matters, corporate arrangements, commercial recoveries, and high-stakes negotiations.",
   },
 ]
 
@@ -79,8 +81,13 @@ export function AboutTeam() {
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent" />
                 </div>
                 <div className="p-6">
-                  <div className="inline-block px-3 py-1 rounded-full bg-gold/10 text-gold text-sm font-medium mb-2">
-                    {founder.role}
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <div className="inline-block px-3 py-1 rounded-full bg-gold/10 text-gold text-xs font-semibold">
+                      {founder.role}
+                    </div>
+                    <div className="text-xs text-gold font-medium font-serif italic">
+                      [{founder.expertise}]
+                    </div>
                   </div>
                   <h3 className="font-serif text-xl font-bold text-foreground mb-3">{founder.name}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">{founder.description}</p>

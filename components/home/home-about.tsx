@@ -1,50 +1,70 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Award, Scale, Shield, Target } from "lucide-react"
+import { motion } from "framer-motion"
+import {
+  ArrowRight,
+  Building2,
+  Cpu,
+  Zap,
+  Plane,
+  ShoppingBag,
+  ShieldCheck,
+  Factory,
+  Layers,
+  FileSignature,
+  TrendingUp,
+  Scale,
+  Briefcase,
+  Lightbulb,
+  Gavel,
+  CheckCircle2,
+} from "lucide-react"
 import { Magnetic } from "@/components/animations/magnetic"
 import { ParallaxMedia } from "@/components/animations/parallax-media"
 import { RevealHeading } from "@/components/animations/reveal-heading"
 import { Button } from "@/components/ui/button"
 import { ScrollAnimation } from "@/components/scroll-animation"
 import { SectionDivider } from "@/components/section-divider"
+import { cn } from "@/lib/utils"
 
-const features = [
-  {
-    icon: Shield,
-    title: "Peak Professionalism",
-    description: "Upholding the highest standards of legal practice and ethical conduct.",
-  },
-  {
-    icon: Target,
-    title: "Strategic Precision",
-    description: "Every case approached with meticulous planning and tactical acumen.",
-  },
-  {
-    icon: Award,
-    title: "Unwavering Integrity",
-    description: "Commitment to transparency, honesty, and principled representation.",
-  },
-  {
-    icon: Scale,
-    title: "Result-Oriented Advocacy",
-    description: "Focused on achieving the best possible outcomes for our clients.",
-  },
+const sectors = [
+  { icon: Plane, title: "Aviation", desc: "Aviation regulations & transactional advisory" },
+  { icon: ShoppingBag, title: "E-commerce", desc: "Platform compliance, consumer law & digital trade" },
+  { icon: Building2, title: "Construction & Infrastructure", desc: "EP contracts, disputes & project advisory" },
+  { icon: Zap, title: "Energy", desc: "Renewable energy, power sector regulations & disputes" },
+  { icon: Cpu, title: "Fintech", desc: "Digital payments, RBI guidelines & financial tech" },
+  { icon: ShieldCheck, title: "Insurance", desc: "Claim disputes, risk assessment & regulatory compliance" },
+  { icon: Factory, title: "Manufacturing", desc: "Industrial compliance, supply chain & liability" },
+]
+
+const corporateOutlookItems = [
+  { icon: Layers, title: "Corporate Restructuring", desc: "Insolvency, IBC advisory & corporate reorganization" },
+  { icon: FileSignature, title: "Contract Negotiation & Drafting", desc: "Bespoke commercial agreements & risk mitigation" },
+  { icon: TrendingUp, title: "Mergers & Acquisitions", desc: "End-to-end M&A, due diligence & statutory filings" },
+  { icon: ShieldCheck, title: "Compliance & Risk Management", desc: "Regulatory audit, governance & board advisory" },
+  { icon: Briefcase, title: "Venture Capital & Private Investment", desc: "Term sheets, fund raising & investor rights" },
+  { icon: Lightbulb, title: "Intellectual Property Strategy", desc: "Trademark, IP protection & commercialization" },
+  { icon: Gavel, title: "Corporate & Commercial Dispute Resolution", desc: "Arbitration, litigation & pre-dispute strategy" },
 ]
 
 export function HomeAbout() {
+  const [activeTab, setActiveTab] = useState<"sectors" | "corporate">("sectors")
+
   return (
     <section className="section-shell relative overflow-hidden bg-gradient-to-b from-background via-ivory/50 to-background py-28">
       <div className="absolute top-0 right-0 h-96 w-96 translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/5 blur-3xl" />
       <div className="absolute bottom-0 left-0 h-96 w-96 -translate-x-1/2 translate-y-1/2 rounded-full bg-gold/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Main Intro Grid */}
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <ScrollAnimation direction="left" className="relative">
             <div className="relative">
               <ParallaxMedia className="relative" mask="editorial">
-                <div className="overflow-hidden rounded-[2rem] shadow-[0_28px_70px_-38px_rgba(37,31,20,0.3)]">
+                <div className="overflow-hidden rounded-[2.5rem] shadow-[0_28px_70px_-38px_rgba(37,31,20,0.3)] border border-border/60">
                   <Image
                     src="/elegant-law-library-books-warm-lighting-wooden-she.jpg"
                     alt="Akros Legal law library"
@@ -56,8 +76,8 @@ export function HomeAbout() {
               </ParallaxMedia>
 
               <ScrollAnimation delay={180} className="absolute -bottom-10 -right-6 hidden md:block">
-                <div className="luxury-panel rounded-[1.5rem] p-3">
-                  <div className="overflow-hidden rounded-[1.1rem]">
+                <div className="luxury-panel rounded-[1.8rem] p-3 shadow-2xl border border-gold/30">
+                  <div className="overflow-hidden rounded-[1.3rem]">
                     <Image
                       src="/greek-columns-marble-classical-architecture.jpg"
                       alt="Classical architecture"
@@ -75,9 +95,9 @@ export function HomeAbout() {
 
           <div>
             <ScrollAnimation>
-              <span className="mb-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gold">
+              <span className="mb-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-gold">
                 <span className="h-0.5 w-8 rounded-full bg-gold" />
-                About Akros Legal
+                Apex Legal Advisory
               </span>
             </ScrollAnimation>
 
@@ -85,30 +105,48 @@ export function HomeAbout() {
               as="h2"
               className="font-serif text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl"
             >
-              Leading Legal Advisors and Litigation Experts
+              AKROS: Apex Legal Strategists
             </RevealHeading>
 
             <ScrollAnimation delay={120}>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                The name &quot;AKROS&quot; is derived from the Greek word meaning &quot;pinnacle&quot; or
-                &quot;summit.&quot; Our firm embodies this philosophy, representing the highest point in legal advocacy
-                and the peak of professional excellence.
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-foreground/90 font-medium">
+                AKROS, drawn from the Greek term for “summit,” embodies our legal practice rooted in thoroughness,
+                accuracy, and thoughtful advocacy. This guiding principle shapes our risk evaluation, strategy
+                formulation, and client representation in intricate legal challenges.
               </p>
             </ScrollAnimation>
 
             <ScrollAnimation delay={220}>
-              <p className="mt-6 leading-relaxed text-muted-foreground">
-                As laws evolve and complexities deepen, from pre-litigation risk assessment to definitive advocacy
-                before the Supreme Court, High Courts, and specialized Tribunals, our focus remains steadfast:
-                protecting our clients&apos; interests with the intellectual rigor that our name demands.
+              <p className="mt-5 leading-relaxed text-muted-foreground">
+                As legal landscapes shift, we deliver comprehensive services—from initial pre-litigation assessments to
+                advocacy in the Supreme Court of India, High Courts, and specialized Tribunals. Our unwavering commitment
+                centers on protecting client objectives via rigorous analysis, meticulous planning, and direct,
+                results-driven representation.
               </p>
             </ScrollAnimation>
 
             <ScrollAnimation delay={320}>
+              <div className="mt-8 p-6 rounded-2xl bg-gold/8 border border-gold/25 luxury-panel">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-gold/15 text-gold">
+                    <Scale className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <h4 className="font-serif font-bold text-foreground">Strategic Precision</h4>
+                    <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">
+                      We combine structured analysis with forward-looking strategy to navigate challenges and pursue
+                      outcomes aligned with our clients’ objectives.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </ScrollAnimation>
+
+            <ScrollAnimation delay={400}>
               <Magnetic className="mt-8">
                 <Button
                   asChild
-                  className="group h-12 bg-gradient-to-r from-gold to-gold-dark px-6 text-white shadow-lg transition-all duration-300 hover:shadow-xl"
+                  className="group h-13 rounded-xl bg-gradient-to-r from-gold to-gold-dark px-7 text-white shadow-lg transition-all duration-300 hover:shadow-xl"
                 >
                   <Link href="/about">
                     Learn More About Us
@@ -120,20 +158,100 @@ export function HomeAbout() {
           </div>
         </div>
 
-        <SectionDivider variant="ornament" className="my-20" />
+        <SectionDivider variant="ornament" className="my-24" />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature, index) => (
-            <ScrollAnimation key={feature.title} delay={index * 100}>
-              <div className="luxury-panel card-hover group h-full rounded-[1.5rem] p-6">
-                <div className="mb-5 w-fit rounded-2xl bg-gold/10 p-3 transition-colors group-hover:bg-gold/18">
-                  <feature.icon className="h-7 w-7 text-gold" />
-                </div>
-                <h3 className="mb-2 text-lg font-semibold text-foreground">{feature.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
-              </div>
+        {/* Practice Showcase: Sectoral Insight vs Corporate Outlook */}
+        <div className="space-y-12">
+          <div className="text-center max-w-3xl mx-auto">
+            <ScrollAnimation>
+              <span className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+                Comprehensive Expertise
+              </span>
             </ScrollAnimation>
-          ))}
+            <RevealHeading as="h3" className="font-serif text-3xl sm:text-4xl font-bold text-foreground">
+              Sectoral Insight & Corporate Outlook
+            </RevealHeading>
+            <p className="mt-4 text-muted-foreground text-base leading-relaxed">
+              Leveraging deep industry experience and commercial clarity to support clients across complex legal and
+              regulatory frameworks.
+            </p>
+
+            {/* Toggle Tabs */}
+            <div className="mt-8 flex justify-center">
+              <div className="inline-flex p-1.5 rounded-2xl bg-card border border-border/80 shadow-md">
+                <button
+                  onClick={() => setActiveTab("sectors")}
+                  className={cn(
+                    "px-6 py-3 rounded-xl font-medium text-sm sm:text-base transition-all duration-300 flex items-center gap-2",
+                    activeTab === "sectors"
+                      ? "bg-gradient-to-r from-gold to-gold-dark text-white shadow-lg"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  <Building2 className="h-4 w-4" />
+                  Sectoral Insight Across Industries
+                </button>
+
+                <button
+                  onClick={() => setActiveTab("corporate")}
+                  className={cn(
+                    "px-6 py-3 rounded-xl font-medium text-sm sm:text-base transition-all duration-300 flex items-center gap-2",
+                    activeTab === "corporate"
+                      ? "bg-gradient-to-r from-gold to-gold-dark text-white shadow-lg"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  <Briefcase className="h-4 w-4" />
+                  Corporate & Commercial Advisory
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Bento Grid */}
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          >
+            {activeTab === "sectors"
+              ? sectors.map((item, index) => (
+                  <ScrollAnimation key={item.title} delay={index * 60}>
+                    <div className="luxury-panel card-hover group h-full rounded-[1.8rem] p-6 border border-border/70 hover:border-gold/50 transition-all duration-300 flex flex-col justify-between">
+                      <div>
+                        <div className="mb-5 w-fit rounded-2xl bg-gold/10 p-3.5 transition-colors group-hover:bg-gold/20 text-gold">
+                          <item.icon className="h-6 w-6" />
+                        </div>
+                        <h4 className="mb-2 text-lg font-bold text-foreground font-serif">{item.title}</h4>
+                        <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+                      </div>
+                      <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold">
+                        <span>Sector Practice</span>
+                        <CheckCircle2 className="ml-auto h-4 w-4 text-gold/60" />
+                      </div>
+                    </div>
+                  </ScrollAnimation>
+                ))
+              : corporateOutlookItems.map((item, index) => (
+                  <ScrollAnimation key={item.title} delay={index * 60}>
+                    <div className="luxury-panel card-hover group h-full rounded-[1.8rem] p-6 border border-border/70 hover:border-gold/50 transition-all duration-300 flex flex-col justify-between">
+                      <div>
+                        <div className="mb-5 w-fit rounded-2xl bg-gold/10 p-3.5 transition-colors group-hover:bg-gold/20 text-gold">
+                          <item.icon className="h-6 w-6" />
+                        </div>
+                        <h4 className="mb-2 text-lg font-bold text-foreground font-serif">{item.title}</h4>
+                        <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+                      </div>
+                      <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold">
+                        <span>Commercial Advisory</span>
+                        <CheckCircle2 className="ml-auto h-4 w-4 text-gold/60" />
+                      </div>
+                    </div>
+                  </ScrollAnimation>
+                ))}
+          </motion.div>
         </div>
       </div>
     </section>

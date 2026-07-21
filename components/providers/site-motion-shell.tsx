@@ -21,20 +21,30 @@ export function SiteMotionShell({ children }: SiteMotionShellProps) {
   })
   const cursorX = useMotionValue(0)
   const cursorY = useMotionValue(0)
+  const ambientX = useSpring(cursorX, {
+    stiffness: 175,
+    damping: 24,
+    mass: 0.32,
+  })
+  const ambientY = useSpring(cursorY, {
+    stiffness: 175,
+    damping: 24,
+    mass: 0.32,
+  })
   const glowX = useSpring(cursorX, {
-    stiffness: 450,
-    damping: 36,
-    mass: 0.1,
+    stiffness: 320,
+    damping: 28,
+    mass: 0.16,
   })
   const glowY = useSpring(cursorY, {
-    stiffness: 450,
-    damping: 36,
-    mass: 0.1,
+    stiffness: 320,
+    damping: 28,
+    mass: 0.16,
   })
   const [isFinePointer, setIsFinePointer] = useState(false)
 
   const ambientBackground = useMotionTemplate`
-    radial-gradient(560px circle at ${glowX}px ${glowY}px, rgba(198, 161, 91, 0.11), transparent 58%)
+    radial-gradient(560px circle at ${ambientX}px ${ambientY}px, rgba(198, 161, 91, 0.11), transparent 58%)
   `
   const cursorGlow = useMotionTemplate`
     radial-gradient(180px circle at ${glowX}px ${glowY}px, rgba(198, 161, 91, 0.16), rgba(198, 161, 91, 0.06) 42%, transparent 72%)
@@ -130,4 +140,3 @@ export function SiteMotionShell({ children }: SiteMotionShellProps) {
     </SmoothScroll>
   )
 }
-

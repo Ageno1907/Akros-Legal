@@ -1,10 +1,10 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import { Scale } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Scale } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface DisclaimerModalProps {
@@ -15,145 +15,173 @@ export function DisclaimerModal({ onAgree }: DisclaimerModalProps) {
   const [isChecked, setIsChecked] = useState(false)
   const [isClosing, setIsClosing] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const scrollYRef = useRef(0)
 
   useEffect(() => {
     setMounted(true)
   }, [])
 
   useEffect(() => {
-    if (!mounted || isClosing) return
-
-    // Pause Lenis smooth scroll while disclaimer is active
-    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis
-    lenis?.stop()
-
-    // Calculate scrollbar width to prevent layout jump on body scrollbar removal
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
-    const prevOverflow = document.body.style.overflow
-    const prevPaddingRight = document.body.style.paddingRight
-    const prevTouchAction = document.body.style.touchAction
-
-    document.body.style.overflow = "hidden"
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`
+    if (!mounted) {
+      return
     }
-    document.body.style.touchAction = "none"
+
+    const lenis = (window as Window & { __lenis?: { stop?: () => void; start?: () => void } }).__lenis
+    const html = document.documentElement
+    const body = document.body
+    const previousHtmlStyles = {
+      overflow: html.style.overflow,
+      overscrollBehavior: html.style.overscrollBehavior,
+    }
+    const previousBodyStyles = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      paddingRight: body.style.paddingRight,
+      touchAction: body.style.touchAction,
+    }
+
+    scrollYRef.current = window.scrollY
+    const scrollbarWidth = window.innerWidth - html.clientWidth
+
+    lenis?.stop?.()
+
+    html.style.overflow = "hidden"
+    html.style.overscrollBehavior = "none"
+
+    body.style.overflow = "hidden"
+    body.style.position = "fixed"
+    body.style.top = `-${scrollYRef.current}px`
+    body.style.left = "0"
+    body.style.right = "0"
+    body.style.width = "100%"
+    body.style.touchAction = "none"
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`
+    }
+
+    dialogRef.current?.focus()
 
     return () => {
-      document.body.style.overflow = prevOverflow
-      document.body.style.paddingRight = prevPaddingRight
-      document.body.style.touchAction = prevTouchAction
-      // Resume Lenis smooth scroll on unmount
-      const currentLenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis
-      currentLenis?.start()
+      html.style.overflow = previousHtmlStyles.overflow
+      html.style.overscrollBehavior = previousHtmlStyles.overscrollBehavior
+
+      body.style.overflow = previousBodyStyles.overflow
+      body.style.position = previousBodyStyles.position
+      body.style.top = previousBodyStyles.top
+      body.style.left = previousBodyStyles.left
+      body.style.right = previousBodyStyles.right
+      body.style.width = previousBodyStyles.width
+      body.style.paddingRight = previousBodyStyles.paddingRight
+      body.style.touchAction = previousBodyStyles.touchAction
+
+      window.scrollTo({ top: scrollYRef.current, left: 0, behavior: "auto" })
+      lenis?.start?.()
     }
-  }, [mounted, isClosing])
+  }, [mounted])
 
   const handleAgree = () => {
     setIsClosing(true)
-    // Resume Lenis smooth scroll
-    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis
-    lenis?.start()
-
     setTimeout(onAgree, 350)
   }
 
-  if (!mounted) return null
+  if (!mounted) {
+    return null
+  }
 
-  const modalContent = (
+  return createPortal(
     <div
       className={cn(
-        "fixed inset-0 z-[99999] flex items-center justify-center p-4 sm:p-6 md:p-8 overscroll-none",
+        "fixed inset-0 z-[99999] grid min-h-[100dvh] place-items-center overflow-hidden overscroll-contain px-4 py-5 sm:px-6 sm:py-8",
         isClosing ? "animate-fade-out" : "animate-fade-in",
       )}
       role="dialog"
       aria-modal="true"
       aria-labelledby="disclaimer-title"
     >
-      {/* Viewport-filling backdrop overlay with dark tint and blur */}
-      <div
-        className="fixed inset-0 bg-charcoal/70 backdrop-blur-md transition-opacity"
-        onTouchMove={(e) => e.preventDefault()}
-      />
+      <div className="absolute inset-0 bg-charcoal/70 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-gradient-to-br from-gold/10 via-transparent to-gold-dark/10 opacity-70" />
 
-      {/* Decorative ambient background accent */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-gold/5 via-transparent to-gold-dark/5 opacity-50" />
-
-      {/* Modal Card - Always centered relative to viewport */}
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className={cn(
-          "relative w-full max-w-2xl bg-card rounded-2xl shadow-2xl overflow-hidden my-auto",
-          "border border-border/60 z-10 flex flex-col max-h-[85dvh]",
+          "relative z-10 flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-border/60 bg-card shadow-2xl",
+          "max-h-[calc(100dvh-2.5rem)] sm:max-h-[calc(100dvh-4rem)]",
           isClosing ? "animate-scale-out" : "animate-scale-in",
         )}
       >
-        {/* Decorative top gradient */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-light via-gold to-gold-dark z-20" />
+        <div className="absolute inset-x-0 top-0 z-20 h-1.5 bg-gradient-to-r from-gold-light via-gold to-gold-dark" />
 
-        {/* Header */}
-        <div className="px-6 sm:px-8 pt-8 pb-6 border-b border-border/50 bg-gradient-to-b from-ivory/60 to-card">
+        <div className="border-b border-border/50 bg-gradient-to-b from-ivory/70 to-card px-6 pt-8 pb-6 sm:px-8">
           <div className="flex items-center gap-4">
-            <div className="p-3 rounded-xl bg-gradient-to-br from-gold-light/20 to-gold/10 border border-gold/25 shrink-0">
+            <div className="shrink-0 rounded-xl border border-gold/25 bg-gradient-to-br from-gold-light/20 to-gold/10 p-3">
               <Scale className="h-7 w-7 text-gold" />
             </div>
             <div>
               <h1
                 id="disclaimer-title"
-                className="font-serif text-2xl sm:text-3xl font-bold text-foreground tracking-tight"
+                className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
               >
                 Disclaimer
               </h1>
-              <p className="text-muted-foreground text-xs sm:text-sm mt-1">
+              <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                 Please read and acknowledge before proceeding
               </p>
             </div>
           </div>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="px-6 sm:px-8 py-6 max-h-[45dvh] overflow-y-auto overscroll-contain">
-          <div className="space-y-5 text-foreground/85 text-sm sm:text-[15px] leading-relaxed">
-            <p>
-              Current rules of the Bar Council of India impose restrictions on maintaining a web page and do not permit
-              lawyers to provide information concerning their areas of practice. Akros Legal Law Offices India is,
-              therefore, constrained from providing any further information on this web page.
+        <div className="max-h-[48dvh] overflow-y-auto overscroll-contain px-6 py-6 touch-pan-y sm:px-8">
+          <div className="space-y-4 text-sm leading-relaxed text-foreground/90 sm:text-[15px]">
+            <p className="font-medium text-foreground">
+              Akros Legal is a new-age Indian law firm that emphasizes clarity, reliability, efficiency, and a
+              technology-forward approach. The firm provides legal representation and advisory services across a range
+              of disputes, regulatory, and contentious matters. Its practice is driven by a structured and analytical
+              approach to legal problem-solving, with a strong focus on preparation, strategy, and clarity of advice.
             </p>
 
             <p>
-              The rules of the Bar Council of India prohibit law firms from soliciting work or advertising in any
-              manner. By clicking on &apos;I AGREE&apos;, the user acknowledges that:
+              In accordance with the rules prescribed by the Bar Council of India, advocates and law firms are not
+              permitted to advertise or solicit work. This website is maintained by Akros Legal solely for the purpose
+              of providing general information about the firm and its professional activities. Nothing contained herein
+              should be construed as an advertisement, solicitation, or invitation to offer legal services.
             </p>
 
-            <ul className="space-y-4 ml-1">
-              {[
-                "The user wishes to gain more information about Akros Legal Law Offices India, its practice areas and its attorneys, for his/her own information and use",
-                "The information is made available/provided to the user only on his/her specific request and any information obtained or material downloaded from this website is completely at the user's volition and any transmission, receipt or use of this site is not intended to, and will not, create any lawyer-client relationship",
-                "None of the information contained on the website is in the nature of a legal opinion or otherwise amounts to any legal advice.",
-                "Akros Legal Law Offices India, is not liable for any consequence of any action taken by the user relying on material/information provided under this website. In cases where the user has any legal issues, he/she in all cases must seek independent legal advice.",
-              ].map((item, index) => (
-                <li key={index} className="flex gap-3">
-                  <span className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gold/10 flex items-center justify-center mt-0.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <p>
+              This website is accessed voluntarily by users seeking general information about the firm. For any further
+              or specific information regarding Akros Legal, its practice, or its policies, you may contact the firm
+              directly at{" "}
+              <a
+                href="mailto:office@akroslegal.com"
+                className="font-semibold text-gold underline-offset-4 hover:underline"
+              >
+                office@akroslegal.com
+              </a>
+              .
+            </p>
+
+            <p className="border-t border-border/40 pt-2 text-xs italic text-muted-foreground">
+              By proceeding further, the user acknowledges having read and understood this disclaimer.
+            </p>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="px-6 sm:px-8 py-6 bg-gradient-to-t from-ivory/60 to-card border-t border-border/50 mt-auto">
-          <div className="flex items-start gap-3 mb-5">
+        <div className="mt-auto border-t border-border/50 bg-gradient-to-t from-ivory/70 to-card px-6 py-6 sm:px-8">
+          <div className="mb-5 flex items-start gap-3">
             <Checkbox
               id="disclaimer-checkbox"
               checked={isChecked}
               onCheckedChange={(checked) => setIsChecked(checked === true)}
-              className="mt-0.5 h-5 w-5 rounded border-2 border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold data-[state=checked]:text-white transition-all duration-200"
+              className="mt-0.5 h-5 w-5 rounded border-2 border-gold/50 data-[state=checked]:border-gold data-[state=checked]:bg-gold data-[state=checked]:text-white transition-all duration-200"
             />
             <label
               htmlFor="disclaimer-checkbox"
-              className="text-xs sm:text-sm text-foreground cursor-pointer select-none leading-relaxed"
+              className="cursor-pointer select-none text-xs leading-relaxed text-foreground sm:text-sm"
             >
               I have read and understood the above disclaimer. I agree to the terms and wish to proceed.
             </label>
@@ -163,11 +191,10 @@ export function DisclaimerModal({ onAgree }: DisclaimerModalProps) {
             onClick={handleAgree}
             disabled={!isChecked}
             className={cn(
-              "w-full h-12 text-sm sm:text-base font-semibold rounded-xl transition-all duration-300",
+              "h-12 w-full rounded-xl text-sm font-semibold transition-all duration-300 sm:text-base",
               "bg-gradient-to-r from-gold to-gold-dark text-white",
-              "hover:from-gold-dark hover:to-gold shadow-lg hover:shadow-xl",
-              "disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-lg",
-              "disabled:from-muted disabled:to-muted disabled:text-muted-foreground",
+              "shadow-lg hover:from-gold-dark hover:to-gold hover:shadow-xl",
+              "disabled:cursor-not-allowed disabled:from-muted disabled:to-muted disabled:text-muted-foreground disabled:opacity-40 disabled:hover:shadow-lg",
             )}
             size="lg"
           >
@@ -175,8 +202,7 @@ export function DisclaimerModal({ onAgree }: DisclaimerModalProps) {
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
-
-  return createPortal(modalContent, document.body)
 }

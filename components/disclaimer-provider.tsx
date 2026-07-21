@@ -49,7 +49,13 @@ export function DisclaimerProvider({ children }: { children: ReactNode }) {
   return (
     <DisclaimerContext.Provider value={{ hasAgreed, setHasAgreed: handleAgree }}>
       {!hasAgreed && <DisclaimerModal onAgree={() => handleAgree(true)} />}
-      <div className={hasAgreed ? "" : "pointer-events-none blur-sm"}>{children}</div>
+      <div
+        className={hasAgreed ? "" : "pointer-events-none blur-sm"}
+        aria-hidden={!hasAgreed}
+        inert={hasAgreed ? undefined : true}
+      >
+        {children}
+      </div>
     </DisclaimerContext.Provider>
   )
 }

@@ -13,7 +13,7 @@ export function AboutIntro() {
           <ScrollAnimation direction="left">
             <div className="relative">
               <ParallaxMedia className="relative" mask="editorial">
-                <div className="overflow-hidden rounded-[2rem] shadow-[0_28px_70px_-38px_rgba(37,31,20,0.3)]">
+                <div className="overflow-hidden rounded-[2.5rem] shadow-[0_28px_70px_-38px_rgba(37,31,20,0.3)] border border-border/60">
                   <Image
                     src="/elegant-law-library-books-warm-lighting-wooden-she.jpg"
                     alt="Law firm office library"
@@ -23,16 +23,16 @@ export function AboutIntro() {
                   />
                 </div>
               </ParallaxMedia>
-              <div className="absolute -bottom-4 -right-4 h-32 w-32 rounded-[1.25rem] border-2 border-gold/20 -z-10" />
-              <div className="absolute -top-4 -left-4 h-24 w-24 rounded-[1.25rem] bg-gold/10 -z-10" />
+              <div className="absolute -bottom-4 -right-4 h-32 w-32 rounded-[1.5rem] border-2 border-gold/20 -z-10" />
+              <div className="absolute -top-4 -left-4 h-24 w-24 rounded-[1.5rem] bg-gold/10 -z-10" />
             </div>
           </ScrollAnimation>
 
           <div>
             <ScrollAnimation>
-              <span className="mb-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gold">
+              <span className="mb-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-gold">
                 <span className="h-0.5 w-8 rounded-full bg-gold" />
-                Our Story
+                Our Story & Vision
               </span>
             </ScrollAnimation>
 
@@ -45,29 +45,36 @@ export function AboutIntro() {
               </RevealHeading>
             </ScrollAnimation>
 
-            <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <div className="mt-6 space-y-5 text-base sm:text-lg leading-relaxed text-muted-foreground">
               <ScrollAnimation delay={200}>
                 <p>
-                  The name <strong className="text-foreground">&quot;AKROS&quot;</strong> is derived from the Greek
-                  word meaning &quot;pinnacle&quot; or &quot;summit.&quot; Our firm embodies this philosophy,
-                  representing the highest point in legal advocacy and the peak of professional excellence.
+                  Led by dynamic first-generation advocates, we fuse fresh insights, agile mindsets, and relentless
+                  drive with time-honored ethics and legal mastery. Powered by AI analytics and data-driven foresight, we
+                  tackle India&apos;s evolving legal terrain—from fintech disputes to high-stakes litigation—with
+                  unmatched precision.
                 </p>
               </ScrollAnimation>
 
               <ScrollAnimation delay={300}>
                 <p>
-                  In an era of rapid regulatory shifts and intricate financial landscapes, legal challenges are no
-                  longer confined to the courtroom; they permeate every commercial transaction, professional engagement,
-                  and corporate decision. At AKROS LEGAL, we recognize that modern disputes require more than a defense
-                  - they require an ascent to a higher strategic ground.
+                  We maintain firm versatility through our seasoned lawyers, trained to navigate complex legal challenges
+                  toward consistent, winning outcomes.
                 </p>
               </ScrollAnimation>
 
               <ScrollAnimation delay={400}>
                 <p>
-                  As laws evolve and complexities deepen, from pre-litigation risk assessment to definitive advocacy
-                  before the Supreme Court, High Courts, and specialized Tribunals, our focus remains steadfast:
-                  protecting our clients&apos; interests with the intellectual rigor that our name demands.
+                  We uphold the highest standards of legal practice, maintaining unwavering professionalism in every
+                  client interaction and court appearance. Our conduct reflects the dignity and seriousness that the
+                  legal profession demands.
+                </p>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={500}>
+                <p>
+                  We evolve and integrate—harnessing next-gen AI, real-time insights, and bold tactics to thrive amid
+                  shifting legal frontiers. It is this approach that enables us to support our clients with clarity,
+                  consistency, and trusted legal guidance.
                 </p>
               </ScrollAnimation>
             </div>
