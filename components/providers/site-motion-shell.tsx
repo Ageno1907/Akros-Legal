@@ -113,29 +113,18 @@ export function SiteMotionShell({ children }: SiteMotionShellProps) {
           style={{ scaleX: progressScale }}
         />
 
-        <AnimatePresence initial={false} mode="wait">
-          <motion.div
-            key={pathname}
-            className="min-h-screen page-route-shell"
-            initial={
-              transitionEnabled
-                ? { opacity: 0, y: 18, filter: "blur(8px)" }
-                : false
-            }
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={
-              transitionEnabled
-                ? { opacity: 0, y: -10, filter: "blur(6px)" }
-                : undefined
-            }
-            transition={{
-              duration: motionTokens.durations.route,
-              ease: motionTokens.easings.editorial,
-            }}
-          >
-            {children}
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={pathname}
+          className="min-h-screen page-route-shell"
+          initial={transitionEnabled ? { opacity: 0 } : false}
+          animate={{ opacity: 1 }}
+          transition={{
+            duration: 0.25,
+            ease: "easeOut",
+          }}
+        >
+          {children}
+        </motion.div>
       </div>
     </SmoothScroll>
   )

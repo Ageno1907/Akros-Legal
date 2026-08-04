@@ -116,7 +116,7 @@ export function FoundersShowcase() {
 
         {/* Tab Switchers */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex p-1.5 rounded-2xl bg-card border border-border/80 shadow-md backdrop-blur-md">
+          <div className="inline-flex max-w-full flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl bg-card border border-border/80 shadow-md backdrop-blur-md">
             {foundersData.map((founder, idx) => (
               <button
                 key={founder.id}
@@ -146,14 +146,14 @@ export function FoundersShowcase() {
         </div>
 
         {/* Testimony Display Card */}
-        <div className="relative">
+        <div className="relative min-h-[480px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentFounder.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
               className="luxury-panel rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-gold/25 shadow-2xl relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 p-8 opacity-5 text-gold pointer-events-none">

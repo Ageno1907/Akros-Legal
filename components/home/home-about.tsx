@@ -178,31 +178,31 @@ export function HomeAbout() {
 
             {/* Toggle Tabs */}
             <div className="mt-8 flex justify-center">
-              <div className="inline-flex p-1.5 rounded-2xl bg-card border border-border/80 shadow-md">
+              <div className="inline-flex max-w-full flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl bg-card border border-border/80 shadow-md">
                 <button
                   onClick={() => setActiveTab("sectors")}
                   className={cn(
-                    "px-6 py-3 rounded-xl font-medium text-sm sm:text-base transition-all duration-300 flex items-center gap-2",
+                    "px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-medium text-xs sm:text-base transition-all duration-300 flex items-center gap-2",
                     activeTab === "sectors"
                       ? "bg-gradient-to-r from-gold to-gold-dark text-white shadow-lg"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  <Building2 className="h-4 w-4" />
-                  Sectoral Insight Across Industries
+                  <Building2 className="h-4 w-4 shrink-0" />
+                  <span>Sectoral Insight Across Industries</span>
                 </button>
 
                 <button
                   onClick={() => setActiveTab("corporate")}
                   className={cn(
-                    "px-6 py-3 rounded-xl font-medium text-sm sm:text-base transition-all duration-300 flex items-center gap-2",
+                    "px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-medium text-xs sm:text-base transition-all duration-300 flex items-center gap-2",
                     activeTab === "corporate"
                       ? "bg-gradient-to-r from-gold to-gold-dark text-white shadow-lg"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  <Briefcase className="h-4 w-4" />
-                  Corporate & Commercial Advisory
+                  <Briefcase className="h-4 w-4 shrink-0" />
+                  <span>Corporate & Commercial Advisory</span>
                 </button>
               </div>
             </div>
@@ -211,45 +211,47 @@ export function HomeAbout() {
           {/* Bento Grid */}
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-h-[520px]"
           >
             {activeTab === "sectors"
-              ? sectors.map((item, index) => (
-                  <ScrollAnimation key={item.title} delay={index * 60}>
-                    <div className="luxury-panel card-hover group h-full rounded-[1.8rem] p-6 border border-border/70 hover:border-gold/50 transition-all duration-300 flex flex-col justify-between">
-                      <div>
-                        <div className="mb-5 w-fit rounded-2xl bg-gold/10 p-3.5 transition-colors group-hover:bg-gold/20 text-gold">
-                          <item.icon className="h-6 w-6" />
-                        </div>
-                        <h4 className="mb-2 text-lg font-bold text-foreground font-serif">{item.title}</h4>
-                        <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+              ? sectors.map((item) => (
+                  <div
+                    key={item.title}
+                    className="luxury-panel card-hover group h-full min-h-[240px] rounded-[1.8rem] p-6 border border-border/70 hover:border-gold/50 transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="mb-5 w-fit rounded-2xl bg-gold/10 p-3.5 transition-colors group-hover:bg-gold/20 text-gold">
+                        <item.icon className="h-6 w-6" />
                       </div>
-                      <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold">
-                        <span>Sector Practice</span>
-                        <CheckCircle2 className="ml-auto h-4 w-4 text-gold/60" />
-                      </div>
+                      <h4 className="mb-2 text-lg font-bold text-foreground font-serif">{item.title}</h4>
+                      <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
                     </div>
-                  </ScrollAnimation>
+                    <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold">
+                      <span>Sector Practice</span>
+                      <CheckCircle2 className="ml-auto h-4 w-4 text-gold/60" />
+                    </div>
+                  </div>
                 ))
-              : corporateOutlookItems.map((item, index) => (
-                  <ScrollAnimation key={item.title} delay={index * 60}>
-                    <div className="luxury-panel card-hover group h-full rounded-[1.8rem] p-6 border border-border/70 hover:border-gold/50 transition-all duration-300 flex flex-col justify-between">
-                      <div>
-                        <div className="mb-5 w-fit rounded-2xl bg-gold/10 p-3.5 transition-colors group-hover:bg-gold/20 text-gold">
-                          <item.icon className="h-6 w-6" />
-                        </div>
-                        <h4 className="mb-2 text-lg font-bold text-foreground font-serif">{item.title}</h4>
-                        <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+              : corporateOutlookItems.map((item) => (
+                  <div
+                    key={item.title}
+                    className="luxury-panel card-hover group h-full min-h-[240px] rounded-[1.8rem] p-6 border border-border/70 hover:border-gold/50 transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="mb-5 w-fit rounded-2xl bg-gold/10 p-3.5 transition-colors group-hover:bg-gold/20 text-gold">
+                        <item.icon className="h-6 w-6" />
                       </div>
-                      <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold">
-                        <span>Commercial Advisory</span>
-                        <CheckCircle2 className="ml-auto h-4 w-4 text-gold/60" />
-                      </div>
+                      <h4 className="mb-2 text-lg font-bold text-foreground font-serif">{item.title}</h4>
+                      <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
                     </div>
-                  </ScrollAnimation>
+                    <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold">
+                      <span>Commercial Advisory</span>
+                      <CheckCircle2 className="ml-auto h-4 w-4 text-gold/60" />
+                    </div>
+                  </div>
                 ))}
           </motion.div>
         </div>

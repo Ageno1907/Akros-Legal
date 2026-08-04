@@ -115,7 +115,7 @@ export function Header() {
             <nav className="hidden items-center gap-1 lg:flex">
               <DesktopNavLink href="/" label="Home" active={pathname === "/"} />
 
-              <DropdownMenu>
+              <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
                   <button
                     className={cn(
