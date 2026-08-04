@@ -45,7 +45,7 @@ export function AboutIntro() {
               </RevealHeading>
             </ScrollAnimation>
 
-            <div className="mt-6 space-y-5 text-base sm:text-lg leading-relaxed text-muted-foreground">
+            <div className="mt-6 space-y-5 text-base sm:text-lg leading-relaxed text-muted-foreground text-justify">
               <ScrollAnimation delay={200}>
                 <p>
                   Led by dynamic first-generation advocates, we fuse fresh insights, agile mindsets, and relentless

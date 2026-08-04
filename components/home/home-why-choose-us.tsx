@@ -80,7 +80,7 @@ export function HomeWhyChooseUs() {
             </ScrollAnimation>
 
             <ScrollAnimation delay={200}>
-              <p className="mb-8 text-lg leading-relaxed text-muted-foreground">
+              <p className="mb-8 text-lg leading-relaxed text-muted-foreground text-justify">
                 At Akros Legal, we combine legal expertise with strategic thinking to deliver exceptional results. Our
                 team of experienced advocates brings together deep knowledge across multiple practice areas.
               </p>

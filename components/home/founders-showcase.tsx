@@ -179,7 +179,7 @@ export function FoundersShowcase() {
 
                   <div className="space-y-5 text-foreground/90 text-base sm:text-lg leading-relaxed pt-4 border-t border-border/60">
                     {currentFounder.paragraphs.map((p, i) => (
-                      <p key={i} className="first-letter:text-2xl first-letter:font-serif first-letter:text-gold">
+                      <p key={i} className="text-justify first-letter:text-2xl first-letter:font-serif first-letter:text-gold">
                         {p}
                       </p>
                     ))}
