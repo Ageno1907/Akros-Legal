@@ -16,7 +16,6 @@ import { ParallaxMedia } from "@/components/animations/parallax-media"
 import { RevealBlock } from "@/components/animations/reveal-block"
 import { RevealHeading } from "@/components/animations/reveal-heading"
 import { Footer } from "@/components/footer"
-import { Header } from "@/components/header"
 import { ScrollAnimation } from "@/components/scroll-animation"
 import { Button } from "@/components/ui/button"
 
@@ -168,7 +167,6 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
-      <Header />
       <main>
         <section className="section-shell relative flex min-h-[45vh] items-end overflow-hidden pt-24">
           <div className="absolute inset-0 -z-20 overflow-hidden">

@@ -71,7 +71,7 @@ export function AboutValues() {
                   </div>
                   <div>
                     <h3 className="font-serif text-xl font-bold text-foreground mb-3">{value.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{value.description}</p>
+                    <p className="text-muted-foreground leading-relaxed text-justify">{value.description}</p>
                   </div>
                 </div>
               </div>

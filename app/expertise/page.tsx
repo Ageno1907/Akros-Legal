@@ -16,7 +16,6 @@ import {
   Users,
 } from "lucide-react"
 import { Footer } from "@/components/footer"
-import { Header } from "@/components/header"
 import { PageHero } from "@/components/page-hero"
 import { ScrollAnimation } from "@/components/scroll-animation"
 
@@ -112,7 +111,6 @@ const practiceAreas = [
 export default function ExpertisePage() {
   return (
     <>
-      <Header />
       <main>
         <PageHero
           title="Practice Areas"

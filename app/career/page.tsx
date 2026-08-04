@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { PageHero } from "@/components/page-hero"
 import { CareerIntro } from "@/components/career/career-intro"
@@ -15,7 +14,6 @@ export const metadata: Metadata = {
 export default function CareerPage() {
   return (
     <>
-      <Header />
       <main>
         <PageHero
           title="Work With Akros Legal"
