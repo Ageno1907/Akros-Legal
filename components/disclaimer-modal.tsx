@@ -137,7 +137,7 @@ export function DisclaimerModal({ onAgree }: DisclaimerModalProps) {
         </div>
 
         <div className="max-h-[48dvh] overflow-y-auto overscroll-contain px-6 py-6 touch-pan-y sm:px-8">
-          <div className="space-y-4 text-sm leading-relaxed text-foreground/90 sm:text-[15px]">
+          <div className="space-y-4 text-sm text-justify leading-relaxed text-foreground/90 sm:text-[15px]">
             <p className="font-medium text-foreground">
               Akros Legal is a new-age Indian law firm that emphasizes clarity, reliability, efficiency, and a
               technology-forward approach. The firm provides legal representation and advisory services across a range

@@ -44,6 +44,7 @@ export function HomeHero() {
 
   return (
     <section
+      id="hero"
       ref={heroRef}
       className="section-shell relative flex min-h-screen items-center overflow-hidden pt-28 lg:pt-20"
     >
@@ -70,7 +71,7 @@ export function HomeHero() {
       />
 
       <div className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
-        <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(420px,0.9fr)] xl:gap-20">
+        <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-20">
           <motion.div style={{ y: textY }} className="max-w-2xl">
             {/* Top Brand Pill */}
             <RevealBlock className="inline-flex items-center gap-3 rounded-full border border-gold/30 bg-gradient-to-r from-gold/10 via-gold/5 to-transparent px-5 py-2.5 backdrop-blur-md">
@@ -205,12 +206,14 @@ export function HomeHero() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.85, duration: 0.8 }}
-        onClick={() =>
-          window.scrollTo({
-            top: window.innerHeight,
-            behavior: "smooth",
-          })
-        }
+        onClick={() => {
+          const aboutSection = document.getElementById("about")
+          if (aboutSection) {
+            aboutSection.scrollIntoView({ behavior: "smooth" })
+          } else {
+            window.scrollTo({ top: window.innerHeight, behavior: "smooth" })
+          }
+        }}
         className="absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-muted-foreground transition-colors hover:text-gold"
       >
         <span className="text-xs uppercase tracking-[0.35em]">Scroll</span>
