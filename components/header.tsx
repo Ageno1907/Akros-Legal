@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { AnimatePresence, motion } from "framer-motion"
-import { ChevronDown, Menu, X } from "lucide-react"
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { motionTokens } from "@/lib/motion"
 import { Magnetic } from "@/components/animations/magnetic"
@@ -53,18 +53,18 @@ function DesktopNavLink({
     <Link
       href={href}
       className={cn(
-        "relative flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
-        active ? "text-foreground" : "text-foreground/70 hover:text-foreground",
+        "relative flex items-center px-4 py-2 font-serif text-sm sm:text-base font-medium transition-colors duration-300",
+        active ? "text-foreground font-semibold" : "text-foreground/80 hover:text-gold",
       )}
     >
       {active ? (
         <motion.span
           layoutId="desktop-nav-indicator"
-          className="absolute inset-0 rounded-full bg-white/85 shadow-[0_18px_30px_-24px_rgba(37,31,20,0.38)]"
+          className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-gold"
           transition={{ type: "spring", stiffness: 320, damping: 28 }}
         />
       ) : null}
-      <span className="relative z-10 premium-link">{label}</span>
+      <span className="relative z-10">{label}</span>
     </Link>
   )
 }
@@ -88,92 +88,99 @@ export function Header() {
   }, [pathname])
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
-      <div className="mx-auto max-w-7xl">
-        <div
-          className={cn(
-            "transition-all duration-500",
-            isScrolled
-              ? "glass-navbar rounded-[1.75rem] border border-white/75 px-4 shadow-[0_32px_60px_-42px_rgba(37,31,20,0.35)]"
-              : "rounded-[1.75rem] border border-transparent bg-white/0 px-2",
-          )}
-        >
-          <div className="flex h-18 items-center justify-between gap-4 lg:h-20">
-            <Magnetic className="flex-shrink-0">
-              <Link href="/" className="flex items-center rounded-full px-2 py-1 transition-transform duration-300">
-                <Image
-                  src="/images/screenshot-2026-01-09-171359-removebg-preview.png"
-                  alt="Akros Legal Logo"
-                  width={160}
-                  height={70}
-                  className="h-14 w-auto lg:h-16"
-                  priority
-                />
-              </Link>
-            </Magnetic>
+    <header className="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-[#f7f5f0]/95 backdrop-blur-md border-b border-[#e5dfd3]/80">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between gap-4">
+          <Magnetic className="flex-shrink-0">
+            <Link href="/" className="flex items-center gap-3 py-1 transition-transform duration-300">
+              <Image
+                src="/main-logo.png"
+                alt="Akros Legal Logo Emblem"
+                width={50}
+                height={50}
+                className="h-10 sm:h-12 w-auto object-contain"
+                priority
+              />
+              <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.16em] text-[#1c1a17] uppercase">
+                AKROS LEGAL
+              </span>
+            </Link>
+          </Magnetic>
 
-            <nav className="hidden items-center gap-1 lg:flex">
-              <DesktopNavLink href="/" label="Home" active={pathname === "/"} />
+          <nav className="hidden items-center gap-2 lg:flex">
+            <DesktopNavLink href="/" label="Home" active={pathname === "/"} />
 
-              <DropdownMenu modal={false}>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    className={cn(
-                      "relative flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
-                      pathname.startsWith("/expertise")
-                        ? "text-foreground"
-                        : "text-foreground/70 hover:text-foreground",
-                    )}
-                  >
-                    {pathname.startsWith("/expertise") ? (
-                      <motion.span
-                        layoutId="desktop-nav-indicator"
-                        className="absolute inset-0 rounded-full bg-white/85 shadow-[0_18px_30px_-24px_rgba(37,31,20,0.38)]"
-                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                      />
-                    ) : null}
-                    <span className="relative z-10 premium-link">Expertise</span>
-                    <ChevronDown className="relative z-10 h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="start"
-                  sideOffset={12}
-                  className="luxury-panel w-[21rem] rounded-[1.5rem] border-white/70 bg-white/90 p-3 backdrop-blur-2xl"
+            <DropdownMenu modal={false}>
+              <DropdownMenuTrigger asChild>
+                <button
+                  className={cn(
+                    "relative flex items-center gap-1 px-4 py-2 font-serif text-sm sm:text-base font-medium transition-colors duration-300",
+                    pathname.startsWith("/expertise")
+                      ? "text-[#1c1a17] font-semibold"
+                      : "text-[#1c1a17]/80 hover:text-[#a37b3e]",
+                  )}
                 >
-                  <DropdownMenuItem asChild>
-                    <Link
-                      href="/expertise"
-                      className="rounded-xl px-3 py-3 font-medium text-gold transition-colors hover:bg-gold/6"
-                    >
-                      All Practice Areas
-                    </Link>
-                  </DropdownMenuItem>
-                  <div className="my-2 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-                  <div className="max-h-[400px] overflow-y-auto pr-1">
-                    {practiceAreas.map((area) => (
-                      <DropdownMenuItem key={area.slug} asChild>
-                        <Link
-                          href={`/expertise/${area.slug}`}
-                          className="rounded-xl px-3 py-3 text-foreground/78 transition-colors hover:bg-gold/5 hover:text-foreground"
-                        >
-                          {area.name}
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
-                  </div>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                  {pathname.startsWith("/expertise") ? (
+                    <motion.span
+                      layoutId="desktop-nav-indicator"
+                      className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#a37b3e]"
+                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                    />
+                  ) : null}
+                  <span className="relative z-10">Expertise</span>
+                  <ChevronDown className="relative z-10 h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                sideOffset={12}
+                className="luxury-panel w-[21rem] rounded-[1.5rem] border-white/70 bg-white/95 p-3 backdrop-blur-2xl"
+              >
+                <DropdownMenuItem asChild>
+                  <Link
+                    href="/expertise"
+                    className="rounded-xl px-3 py-3 font-medium text-[#a37b3e] transition-colors hover:bg-gold/6"
+                  >
+                    All Practice Areas
+                  </Link>
+                </DropdownMenuItem>
+                <div className="my-2 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+                <div className="max-h-[400px] overflow-y-auto pr-1">
+                  {practiceAreas.map((area) => (
+                    <DropdownMenuItem key={area.slug} asChild>
+                      <Link
+                        href={`/expertise/${area.slug}`}
+                        className="rounded-xl px-3 py-3 text-foreground/78 transition-colors hover:bg-gold/5 hover:text-foreground"
+                      >
+                        {area.name}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-              {navLinks.slice(1).map((link) => (
-                <DesktopNavLink
-                  key={link.href}
-                  href={link.href}
-                  label={link.name}
-                  active={pathname === link.href}
-                />
-              ))}
-            </nav>
+            {navLinks.slice(1).map((link) => (
+              <DesktopNavLink
+                key={link.href}
+                href={link.href}
+                label={link.name}
+                active={pathname === link.href}
+              />
+            ))}
+
+            <Magnetic className="ml-3">
+              <Button
+                asChild
+                className="h-11 rounded bg-[#a37b3e] hover:bg-[#8e682e] text-white px-6 font-serif text-sm font-medium gap-2 shadow-sm transition-colors"
+              >
+                <Link href="/contact">
+                  Consult Now
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </Magnetic>
+          </nav>
 
             <Button
               variant="ghost"
@@ -198,7 +205,6 @@ export function Header() {
               </div>
             </Button>
           </div>
-        </div>
 
         <AnimatePresence initial={false}>
           {isMobileMenuOpen ? (
