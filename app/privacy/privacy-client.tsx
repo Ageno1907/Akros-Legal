@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { PageHero } from "@/components/page-hero"
 import { ArrowUp, Printer } from "lucide-react"
@@ -10,7 +9,6 @@ import { ScrollAnimation } from "@/components/scroll-animation"
 export default function PrivacyClient() {
   return (
     <>
-      <Header />
       <main>
         <PageHero
           title="Privacy Policy"

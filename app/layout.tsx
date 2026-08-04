@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next"
 import { Playfair_Display, Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
+import { Header } from "@/components/header"
 import { DisclaimerProvider } from "@/components/disclaimer-provider"
 import { SiteMotionShell } from "@/components/providers/site-motion-shell"
 
@@ -62,6 +63,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="font-sans antialiased bg-background text-foreground">
+        <Header />
         <SiteMotionShell>
           <DisclaimerProvider>{children}</DisclaimerProvider>
         </SiteMotionShell>

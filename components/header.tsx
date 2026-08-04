@@ -182,29 +182,29 @@ export function Header() {
             </Magnetic>
           </nav>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="rounded-full text-foreground hover:bg-gold/10 lg:hidden"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            >
-              <div className="relative h-6 w-6">
-                <Menu
-                  className={cn(
-                    "absolute inset-0 h-6 w-6 transition-all duration-300",
-                    isMobileMenuOpen ? "rotate-90 opacity-0" : "rotate-0 opacity-100",
-                  )}
-                />
-                <X
-                  className={cn(
-                    "absolute inset-0 h-6 w-6 transition-all duration-300",
-                    isMobileMenuOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0",
-                  )}
-                />
-              </div>
-            </Button>
-          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-full text-foreground hover:bg-gold/10 lg:hidden"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          >
+            <div className="relative h-6 w-6">
+              <Menu
+                className={cn(
+                  "absolute inset-0 h-6 w-6 transition-all duration-300",
+                  isMobileMenuOpen ? "rotate-90 opacity-0" : "rotate-0 opacity-100",
+                )}
+              />
+              <X
+                className={cn(
+                  "absolute inset-0 h-6 w-6 transition-all duration-300",
+                  isMobileMenuOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0",
+                )}
+              />
+            </div>
+          </Button>
+        </div>
 
         <AnimatePresence initial={false}>
           {isMobileMenuOpen ? (

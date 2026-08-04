@@ -2,7 +2,6 @@ import Link from "next/link"
 import { Magnetic } from "@/components/animations/magnetic"
 import { RevealBlock } from "@/components/animations/reveal-block"
 import { RevealHeading } from "@/components/animations/reveal-heading"
-import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ArrowLeft, Home } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -10,7 +9,6 @@ import { Button } from "@/components/ui/button"
 export default function NotFound() {
   return (
     <>
-      <Header />
       <main className="section-shell flex min-h-[70vh] items-center justify-center overflow-hidden pt-20">
         <div className="mx-auto max-w-xl px-4 text-center">
           <RevealBlock>

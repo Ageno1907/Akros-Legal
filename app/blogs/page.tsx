@@ -3,7 +3,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Calendar, Tag, User } from "lucide-react"
 import { Footer } from "@/components/footer"
-import { Header } from "@/components/header"
 import { PageHero } from "@/components/page-hero"
 import { ScrollAnimation } from "@/components/scroll-animation"
 
@@ -79,7 +78,6 @@ const blogPosts = [
 export default function BlogsPage() {
   return (
     <>
-      <Header />
       <main>
         <PageHero
           title="Legal Insights & Updates"
