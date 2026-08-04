@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Mail, Phone } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { Magnetic } from "@/components/animations/magnetic"
 import { RevealHeading } from "@/components/animations/reveal-heading"
 import { Button } from "@/components/ui/button"
@@ -50,7 +50,7 @@ export function HomeCTA() {
           </ScrollAnimation>
 
           <ScrollAnimation delay={300}>
-            <div className="mb-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Magnetic>
                 <Button
                   asChild
@@ -73,32 +73,6 @@ export function HomeCTA() {
                   <Link href="/expertise">Explore Our Services</Link>
                 </Button>
               </Magnetic>
-            </div>
-          </ScrollAnimation>
-
-          <ScrollAnimation delay={400}>
-            <div className="flex flex-col items-center justify-center gap-8 sm:flex-row">
-              <a
-                href="tel:8588061334"
-                className="group premium-link flex items-center gap-3 text-muted-foreground transition-colors hover:text-gold"
-              >
-                <div className="rounded-lg bg-gold/10 p-2.5 transition-colors group-hover:bg-gold/20">
-                  <Phone className="h-5 w-5 text-gold" />
-                </div>
-                <span className="font-medium">8588061334</span>
-              </a>
-
-              <div className="hidden h-8 w-px bg-border sm:block" />
-
-              <a
-                href="mailto:akroslegal@gmail.com"
-                className="group premium-link flex items-center gap-3 text-muted-foreground transition-colors hover:text-gold"
-              >
-                <div className="rounded-lg bg-gold/10 p-2.5 transition-colors group-hover:bg-gold/20">
-                  <Mail className="h-5 w-5 text-gold" />
-                </div>
-                <span className="font-medium">akroslegal@gmail.com</span>
-              </a>
             </div>
           </ScrollAnimation>
         </div>

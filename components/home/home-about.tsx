@@ -54,42 +54,23 @@ export function HomeAbout() {
   const [activeTab, setActiveTab] = useState<"sectors" | "corporate">("sectors")
 
   return (
-    <section className="section-shell relative overflow-hidden bg-gradient-to-b from-background via-ivory/50 to-background py-28">
-      <div className="absolute top-0 right-0 h-96 w-96 translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/5 blur-3xl" />
-      <div className="absolute bottom-0 left-0 h-96 w-96 -translate-x-1/2 translate-y-1/2 rounded-full bg-gold/5 blur-3xl" />
-
+    <section className="section-shell relative overflow-hidden bg-[#f6f4ed] py-24">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Main Intro Grid */}
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <ScrollAnimation direction="left" className="relative">
-            <div className="relative">
-              <ParallaxMedia className="relative" mask="editorial">
-                <div className="overflow-hidden rounded-[2.5rem] shadow-[0_28px_70px_-38px_rgba(37,31,20,0.3)] border border-border/60">
-                  <Image
-                    src="/elegant-law-library-books-warm-lighting-wooden-she.jpg"
-                    alt="Akros Legal law library"
-                    width={600}
-                    height={500}
-                    className="object-cover"
-                  />
-                </div>
-              </ParallaxMedia>
-
-              <ScrollAnimation delay={180} className="absolute -bottom-10 -right-6 hidden md:block">
-                <div className="luxury-panel rounded-[1.8rem] p-3 shadow-2xl border border-gold/30">
-                  <div className="overflow-hidden rounded-[1.3rem]">
-                    <Image
-                      src="/greek-columns-marble-classical-architecture.jpg"
-                      alt="Classical architecture"
-                      width={200}
-                      height={200}
-                      className="h-40 w-40 object-cover"
-                    />
-                  </div>
-                </div>
-              </ScrollAnimation>
-
-              <div className="absolute top-10 -left-4 hidden h-36 w-1 rounded-full bg-gradient-to-b from-gold to-transparent lg:block" />
+            <div className="relative overflow-hidden rounded-[2.5rem] shadow-[0_20px_50px_-25px_rgba(37,31,20,0.25)] border border-[#e2dcd0]">
+              <Image
+                src="/elegant-law-library-books-warm-lighting-wooden-she.jpg"
+                alt="Akros Legal law library"
+                width={600}
+                height={500}
+                className="w-full h-auto object-cover"
+              />
+              {/* Soft gradient overlays blending image edges seamlessly into background */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#f6f4ed]/70 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#f6f4ed]/60 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,#f6f4ed/40_100%)] pointer-events-none" />
             </div>
           </ScrollAnimation>
 
@@ -109,7 +90,7 @@ export function HomeAbout() {
             </RevealHeading>
 
             <ScrollAnimation delay={120}>
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-foreground/90 font-medium">
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-foreground/90 font-medium text-justify">
                 AKROS, drawn from the Greek term for “summit,” embodies our legal practice rooted in thoroughness,
                 accuracy, and thoughtful advocacy. This guiding principle shapes our risk evaluation, strategy
                 formulation, and client representation in intricate legal challenges.
@@ -117,7 +98,7 @@ export function HomeAbout() {
             </ScrollAnimation>
 
             <ScrollAnimation delay={220}>
-              <p className="mt-5 leading-relaxed text-muted-foreground">
+              <p className="mt-5 leading-relaxed text-muted-foreground text-justify">
                 As legal landscapes shift, we deliver comprehensive services—from initial pre-litigation assessments to
                 advocacy in the Supreme Court of India, High Courts, and specialized Tribunals. Our unwavering commitment
                 centers on protecting client objectives via rigorous analysis, meticulous planning, and direct,
@@ -133,7 +114,7 @@ export function HomeAbout() {
                   </div>
                   <div>
                     <h4 className="font-serif font-bold text-foreground">Strategic Precision</h4>
-                    <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">
+                    <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed text-justify">
                       We combine structured analysis with forward-looking strategy to navigate challenges and pursue
                       outcomes aligned with our clients’ objectives.
                     </p>
