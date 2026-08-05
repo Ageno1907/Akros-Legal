@@ -7,12 +7,21 @@ import { RevealHeading } from "@/components/animations/reveal-heading"
 
 const contactCards = [
   {
-    title: "Office Address",
+    title: "Office Addresses",
     icon: MapPin,
-    description: "Client meetings are hosted by appointment at our Noida office.",
+    description: "Client meetings are hosted by appointment across our office locations.",
     lines: [
-      { label: "Akros Legal", href: null },
-      { label: "A-23, Fourth Floor, Sector 16, Gautam Buddha Nagar, Noida", href: null },
+      { label: "DELHI: A-23, Fourth Floor, Sector 16, Gautam Buddha Nagar, Noida", href: null },
+      { label: "RANCHI: Flat No 302, Plam View Apartment, Shukla Colony, Hinoo, Ranchi - 834002", href: null },
+      { label: "PATNA: Kailash Plaza, Govind Mitra Road, Patna - 800004", href: null },
+    ],
+  },
+  {
+    title: "Pan-India Capability",
+    icon: MapPin,
+    description: "Structured resources for multi-jurisdictional matters with alliances across Kolkata, Lucknow, Allahabad, Bangalore, Chandigarh, Chennai, Mumbai, Patna, Ranchi and Jharkhand.",
+    lines: [
+      { label: "Associates & Alliances in major Indian legal centers", href: null },
     ],
   },
   {
@@ -25,18 +34,12 @@ const contactCards = [
     ],
   },
   {
-    title: "Email",
+    title: "Email & Hours",
     icon: Mail,
-    description: "Share your inquiry securely and we will respond within 24 to 48 business hours.",
-    lines: [{ label: "akroslegal@gmail.com", href: "mailto:akroslegal@gmail.com" }],
-  },
-  {
-    title: "Office Hours",
-    icon: Clock,
-    description: "Consultations outside standard hours can be arranged for active matters.",
+    description: "Share your inquiry securely. Office Hours: Monday – Saturday | 10:00 AM – 7:00 PM",
     lines: [
-      { label: "Monday - Saturday", href: null },
-      { label: "10:00 AM - 7:00 PM", href: null },
+      { label: "akroslegal@gmail.com", href: "mailto:akroslegal@gmail.com" },
+      { label: "Monday – Saturday | 10:00 AM – 7:00 PM", href: null },
     ],
   },
 ]

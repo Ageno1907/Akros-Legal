@@ -17,18 +17,18 @@ import { RevealBlock } from "@/components/animations/reveal-block"
 import { RevealHeading } from "@/components/animations/reveal-heading"
 
 const practiceItems = [
-  { icon: Landmark, label: "Civil" },
-  { icon: ShieldCheck, label: "Criminal" },
-  { icon: Briefcase, label: "Corporate & Commercial" },
-  { icon: User, label: "Advisory" },
-  { icon: Scale, label: "Solutions" },
+  { icon: Landmark, label: "Litigation" },
+  { icon: Scale, label: "Arbitration" },
+  { icon: Briefcase, label: "Commercial Recoveries" },
+  { icon: Users, label: "Corporate Governance" },
+  { icon: ShieldCheck, label: "Advisory" },
 ]
 
 const stats = [
   { icon: Users, value: "15+", label: "YEARS OF EXPERIENCE" },
   { icon: Briefcase, value: "500+", label: "CASES HANDLED" },
-  { icon: Scale, value: "12", label: "PRACTICE AREAS" },
-  { icon: ShieldCheck, value: "Client Focused", label: "RESULT ORIENTED" },
+  { icon: Scale, value: "20+", label: "PRACTICE AREAS" },
+  { icon: ShieldCheck, value: "Partner-Led", label: "RESULT ORIENTED" },
 ]
 
 export function HomeHero() {
@@ -69,19 +69,21 @@ export function HomeHero() {
             {/* Category Tag */}
             <RevealBlock>
               <span className="font-serif text-xs sm:text-sm font-semibold tracking-[0.22em] text-[#a37b3e] uppercase">
-                Akros Legal Law Offices India
+                AKROS LEGAL • The Pinnacle of Legal Solutions
               </span>
             </RevealBlock>
 
             {/* Main Headline */}
             <RevealHeading
               as="h1"
-              className="mt-4 font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-bold text-[#1c1a17] leading-[1.12] tracking-tight"
+              className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-[#1c1a17] leading-[1.15] tracking-tight"
               delay={0.06}
             >
-              Where Clarity
+              Delivering Clarity.
               <br />
-              Leads to Confidence
+              Instilling Confidence.
+              <br />
+              <span className="text-[#a37b3e]">Governed by Integrity.</span>
             </RevealHeading>
 
             {/* Gold Line Accent */}
@@ -90,9 +92,8 @@ export function HomeHero() {
             </RevealBlock>
 
             {/* Subtitle Description */}
-            <RevealBlock className="font-serif text-base sm:text-lg leading-relaxed text-[#5c564d] font-normal" delay={0.16}>
-              We are a full-service law firm delivering strategic, practical and result-driven legal solutions for
-              businesses and individuals.
+            <RevealBlock className="font-serif text-base sm:text-lg leading-relaxed text-[#5c564d] font-normal text-justify" delay={0.16}>
+              In classical Greek, AKROS (Greek: ἄκρος) signifies the peak—the highest point of attainment. We deliver structured legal counsel, robust dispute strategy, and proactive compliance frameworks tailored to safeguard your business and personal interests.
             </RevealBlock>
 
             {/* Action Buttons */}

@@ -20,91 +20,125 @@ import { PageHero } from "@/components/page-hero"
 import { ScrollAnimation } from "@/components/scroll-animation"
 
 export const metadata: Metadata = {
-  title: "Practice Areas | Akros Legal - Expert Legal Services",
+  title: "Practice Areas | Akros Legal - The Pinnacle of Legal Solutions",
   description:
-    "Explore our 12 specialized practice areas. Akros Legal provides expert legal representation in civil litigation, criminal defense, corporate law, and more.",
+    "Explore our specialized practice areas. Akros Legal provides expert legal representation in civil litigation, criminal defense, corporate governance, arbitration, and statutory compliance.",
 }
 
 const practiceAreas = [
   {
+    icon: Landmark,
+    name: "Constitutional & Appellate Writs",
+    slug: "constitutional-appellate-writs",
+    description: "Special Leave Petitions (SLPs), constitutional references, writ petitions, and statutory appeals before Supreme Court & High Courts.",
+  },
+  {
     icon: Briefcase,
-    name: "Civil Litigation & Recovery",
+    name: "Civil Litigation & Property Disputes",
     slug: "civil-litigation-recovery",
-    description:
-      "Comprehensive representation in commercial and personal disputes, recovery proceedings, summary suits, and execution matters.",
+    description: "Civil Procedure Code (CPC) suits, property partition, specific performance, Order XXXVII summary suits, and decree enforcement.",
   },
   {
     icon: Shield,
-    name: "White-Collar Crime & Criminal Defense",
-    slug: "white-collar-crime-criminal-defense",
-    description:
-      "Strategic defense in complex financial crimes, from FIR stage through bail, trial, and appellate proceedings.",
+    name: "Criminal Law, Bails & Trial Strategy",
+    slug: "criminal-law-bails-trial-strategy",
+    description: "Anticipatory/regular bails, quashing FIRs/complaints (BNSS), trial court representation, and criminal appeals.",
   },
   {
-    icon: Building2,
-    name: "Agreements & Corporate Governance",
-    slug: "agreements-corporate-governance",
-    description:
-      "Expert drafting and negotiation of JV agreements, SHA, SLA, and comprehensive corporate governance advisory.",
+    icon: Shield,
+    name: "White-Collar Defense",
+    slug: "white-collar-defense",
+    description: "Defense in corporate fraud, money laundering (PMLA), breach of trust, and regulatory criminal proceedings by ED, EOW, and CBI.",
+  },
+  {
+    icon: Briefcase,
+    name: "Commercial Litigation",
+    slug: "commercial-litigation",
+    description: "Commercial money suits, Order XXXVII CPC summary proceedings, Sec 138 NI Act cheque bounce, and execution of decrees.",
   },
   {
     icon: Landmark,
-    name: "Bankruptcy & Insolvency",
-    slug: "bankruptcy-insolvency",
-    description: "Specialized representation before NCLT/NCLAT, corporate restructuring, and IBC proceedings.",
-  },
-  {
-    icon: Home,
-    name: "Real Estate & Property Law",
-    slug: "real-estate-property-law",
-    description:
-      "Complete property law services including title due diligence, RERA compliance, and land acquisition matters.",
+    name: "Banking, NBFCs & Asset Recovery (Empanelled Practice)",
+    slug: "banking-nbfcs-asset-recovery",
+    description: "Empanelled counsel for major financial institutions including Kotak Mahindra Bank, Bank of Baroda, and PNB handling SARFAESI and DRT litigation.",
   },
   {
     icon: Scale,
-    name: "Dispute Resolution - Litigation, Arbitration & ADR",
+    name: "Dispute Resolution & Arbitration",
     slug: "dispute-resolution",
-    description:
-      "Domestic and international arbitration, mediation, conciliation, and comprehensive dispute resolution services.",
+    description: "Domestic & international commercial arbitrations, court appointment of arbitrators, and Section 34/36 enforcement and challenge proceedings.",
   },
   {
-    icon: Lightbulb,
-    name: "Intellectual Property & Technology",
-    slug: "intellectual-property-technology",
-    description:
-      "Protection and enforcement of IP rights including trademark, copyright, and patent registration and litigation.",
+    icon: Landmark,
+    name: "Insolvency & Bankruptcy (IBC) - Corporate Restructuring",
+    slug: "bankruptcy-insolvency",
+    description: "NCLT and NCLAT representation for corporate debtors, financial & operational creditors under the Insolvency & Bankruptcy Code.",
+  },
+  {
+    icon: Users,
+    name: "Service Matters & Public Employment Litigation",
+    slug: "service-matters-public-employment",
+    description: "Central Administrative Tribunal (CAT) & High Court litigation in service disputes, promotion denials, suspensions, and pension claims.",
   },
   {
     icon: Users,
     name: "Employment, Labour & Industrial Relations",
     slug: "employment-labour-industrial-relations",
-    description: "Expert handling of termination disputes, statutory compliance, and industrial relations litigation.",
-  },
-  {
-    icon: Calculator,
-    name: "Tax & Regulatory Compliance",
-    slug: "tax-regulatory-compliance",
-    description:
-      "Strategic tax advisory, representation in tax litigation, and comprehensive regulatory compliance services.",
-  },
-  {
-    icon: FileShield,
-    name: "Insurance & Risk Management",
-    slug: "insurance-risk-management",
-    description: "Resolution of policy disputes, claim enforcement, and technical policy interpretation matters.",
+    description: "POSH framework compliance, workforce restructurings, employment contracts, and labor tribunal litigation.",
   },
   {
     icon: TreePine,
-    name: "Environmental & Infrastructure Law",
+    name: "Environmental Law & NGT Practice",
     slug: "environmental-infrastructure-law",
-    description: "Environmental clearances, land acquisition, infrastructure contracts, and regulatory compliance.",
+    description: "National Green Tribunal (NGT) & High Court representation in environmental clearances, pollution control, and forest compliance.",
   },
   {
     icon: Heart,
     name: "Matrimonial & Family Law",
     slug: "matrimonial-family-law",
-    description:
-      "Sensitive and discreet representation in divorce, maintenance, custody, and domestic violence matters.",
+    description: "Divorce suits, child custody, alimony, maintenance, and domestic violence litigation before Family Courts and High Courts.",
+  },
+  {
+    icon: FileShield,
+    name: "Consumer Protection & Product Liability",
+    slug: "consumer-protection-product-liability",
+    description: "District, State (SCDRC), and National (NCDRC) Consumer Commission representation in product defect and service deficiency claims.",
+  },
+  {
+    icon: Briefcase,
+    name: "MSME Litigation & Payment Recovery (MSEFC)",
+    slug: "msme-litigation-payment-recovery",
+    description: "Facilitation Council (MSEFC) representation for Micro, Small, and Medium Enterprises to secure mandatory interest under MSMED Act.",
+  },
+  {
+    icon: Building2,
+    name: "Regulatory Boards & Specialized Tribunals (RERA, DRT)",
+    slug: "regulatory-boards-specialized-tribunals",
+    description: "Debt Recovery Tribunals (DRT/DRAT), Real Estate Regulatory Authority (RERA/REAT), and specialized statutory boards.",
+  },
+  {
+    icon: Building2,
+    name: "Contract Architecture & Business Entity Structuring",
+    slug: "contract-architecture-business-structuring",
+    description: "Drafting, vetting, and negotiation of commercial contracts, joint ventures, shareholder agreements, and entity incorporation.",
+  },
+  {
+    icon: Lightbulb,
+    name: "Intellectual Property & Technology",
+    slug: "intellectual-property-technology",
+    description: "Registration, enforcement, and litigation of Trademarks, Copyrights, and Patents in digital and commercial ecosystems.",
+  },
+  {
+    icon: Calculator,
+    name: "Tax & Regulatory Compliance",
+    slug: "tax-regulatory-compliance",
+    description: "Direct & indirect tax advisory, dispute resolution, and appellate litigation before Tax Tribunals (ITAT/CESTAT) and High Courts.",
+  },
+  {
+    icon: FileShield,
+    name: "Insurance & Risk Management",
+    slug: "insurance-risk-management",
+    description: "Policy interpretation, coverage dispute litigation, D&O claims, and claim repudiation enforcement before Consumer Commissions & Arbitral Tribunals.",
   },
 ]
 

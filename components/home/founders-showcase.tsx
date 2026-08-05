@@ -10,10 +10,11 @@ import { cn } from "@/lib/utils"
 const foundersData = [
   {
     id: "achint-kumar",
-    name: "Adv. Achint Kumar",
-    title: "Founder",
-    expertise: "Civil • Constitutional • Matrimonial Expertise",
-    badge: "Supreme Court & High Court Advocate",
+    name: "ACHINT KUMAR",
+    title: "Advocate-on-Record, Supreme Court of India",
+    expertise: "Civil • Commercial • Criminal • White-Collar Crime • Matrimonial • Arbitration Law",
+    badge: "Advocate-on-Record, Supreme Court of India",
+    qualifications: "Graduation, Deshbandhu College, University of Delhi, LL.B., Campus Law Centre (CLC), University of Delhi",
     signatureSvg: (
       <svg className="h-16 w-48 text-gold" viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -36,20 +37,18 @@ const foundersData = [
       </svg>
     ),
     paragraphs: [
-      "The practice of law, in my view, is ultimately a responsibility—towards the institution of justice, towards the client, and towards the integrity of one’s own work. Akros Legal was established with this understanding at its core.",
-      "My professional experience across civil, criminal, and constitutional litigation—before the Supreme Court of India, High Courts, and statutory tribunals—has underscored the importance of preparation, strategic clarity, and respect for process. Matters involving complex commercial disputes, financial institutions, builder–buyer frameworks, criminal proceedings, and sensitive personal conflicts have consistently reinforced that effective legal representation is shaped as much by analysis and foresight as by advocacy.",
-      "Akros Legal was conceived to reflect these lessons in practice. The firm approaches legal issues through structured evaluation, careful risk assessment, and considered strategy, whether at the pre-litigation stage or in contested proceedings. Particular emphasis is placed on understanding the broader legal and regulatory context in which disputes arise, so that advice and representation remain both precise and practical.",
-      "As a first-generation practitioner, my professional journey has been shaped by close engagement with the law, the courts, and the practical realities faced by clients. This experience has reinforced the importance of attention to detail, consistency in approach, and respect for process. These values continue to inform the way the firm functions and the standards it seeks to uphold.",
-      "Akros Legal is envisioned as a firm that balances tradition with modernity—grounded in legal rigor, yet responsive to the evolving needs of clients and institutions. The emphasis remains on thoughtful counsel, well-prepared advocacy, and professional conduct that reflects credibility and trust.",
-      "I remain committed to nurturing a practice that grows steadily, operates responsibly, and contributes meaningfully to the legal profession.",
+      "An Advocate-on-Record of the Supreme Court of India and an alumnus of Campus Law Centre, University of Delhi, Mr. Kumar leads the firm's core litigation and dispute resolution practice. He specializes in handling complex disputes across Civil, Commercial, Criminal, White-Collar Crime, Matrimonial, and Arbitration law.",
+      "Renowned for his razor-sharp courtroom advocacy and compelling oral arguments, he regularly represents corporate clients and individuals before the Supreme Court of India, High Courts, and major Tribunals. His practice is anchored in strategic preparation, persuasive court presentation, and an unyielding commitment to client success.",
+      "“At Akros Legal, our courtroom advocacy is built on meticulous preparation, statutory mastery, and deep integrity. We approach every dispute not just to litigate, but to secure decisive, commercially viable outcomes for those we represent. Our commitment is simple: to advocate with absolute clarity, protect our clients' interests fiercely, and uphold the highest standards of the Bar.”",
     ],
   },
   {
     id: "lisha-sharma",
-    name: "Adv. Lisha Sharma",
-    title: "Co-Founder",
-    expertise: "Civil • Corporate • Commercial Expertise",
-    badge: "Corporate & Insolvency Specialist",
+    name: "LISHA SHARMA",
+    title: "Partner – Corporate Governance & Commercial Advisory",
+    expertise: "Corporate Governance • Commercial Litigation • Contractual Frameworks • IBC",
+    badge: "Corporate & Commercial Practice Head",
+    qualifications: "B.A. LL.B., Department of Law, University of Calcutta, Kolkata",
     signatureSvg: (
       <svg className="h-16 w-48 text-gold" viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -72,9 +71,43 @@ const foundersData = [
       </svg>
     ),
     paragraphs: [
-      "I have always believed that law is not merely about resolving disputes—it is about understanding value, direction, and timing. My journey through insolvency and bankruptcy matters, corporate arrangements, commercial recoveries, and high-stake negotiations has taught me that meaningful outcomes emerge when legal insight is combined with commercial clarity and the courage to choose the right path.",
-      "At Akros Legal, my vision is to help build a firm that does not react to problems, but anticipates them. I focus on identifying the core of every issue, mapping the possible routes forward, and guiding clients through decisions that protect value and create stability. For me, growth is not accidental—it is the result of discipline, preparation, and the ability to see beyond the immediate dispute.",
-      "As a co-founder, I am driven by the ambition to shape Akros Legal into a firm that stands for sharp thinking, practical wisdom, and fearless execution. The goal is not just to grow, but to build something enduring—an institution trusted for its judgment, resilience, and ability to navigate complexity with confidence.",
+      "An alumna of the prestigious Department of Law, University of Calcutta, Ms. Sharma heads the firm’s Corporate Advisory, Governance, and Commercial Practice. She brings extensive experience in advising corporate boards, listed entities, and leadership teams on intricate statutory mandates, board intelligence, and preemptive risk management.",
+      "Her practice spans Corporate Governance, Commercial Litigation, Contractual Frameworks, and Insolvency & Bankruptcy (IBC). Known for her analytical foresight and structured approach, she seamlessly bridges boardroom advisory with dispute strategy—ensuring that corporate structures, commercial contracts, and statutory filings are watertight, resilient, and fully aligned with business objectives.",
+      "“Sound corporate governance is not merely about compliance—it is the foundation of sustainable enterprise value. At Akros Legal, we design resilient contractual frameworks and governance strategies that mitigate risk before disputes arise. Our goal is to give business leaders the legal clarity and statutory confidence to navigate complex commercial landscapes.”",
+    ],
+  },
+  {
+    id: "deependra-singh",
+    name: "DEEPENDRA KUMAR SINGH",
+    title: "Senior Associate – Litigation & Public Law",
+    expertise: "Public Law • Civil-Criminal Litigation • Land Acquisition • Environmental & Service Disputes",
+    badge: "Senior Associate – Litigation & Public Law",
+    qualifications: "LL.B., Campus Law Centre (CLC), University of Delhi",
+    signatureSvg: (
+      <svg className="h-16 w-48 text-gold" viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M30 60 C 50 30, 75 25, 90 45 C 105 65, 130 35, 150 45 C 165 55, 180 30, 200 45 C 220 60, 250 35, 270 30"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M45 75 Q 140 85 245 68"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          opacity="0.85"
+        />
+        <text x="35" y="42" fontFamily="serif" fontSize="22" fontStyle="italic" fill="currentColor" opacity="0.9">
+          Deependra K. Singh
+        </text>
+      </svg>
+    ),
+    paragraphs: [
+      "Mr. Kumar specializes in public law, complex civil-criminal litigation, and trial court advocacy at Akros Legal. He brings deep trial expertise and constitutional insight to matters involving Land Acquisition, Service & Employment Law, Environmental Disputes, and High-Conflict Matrimonial Matters.",
+      "Well-versed in evidentiary procedures and courtroom strategy, representing Clients before Courts and Forums. From handling statutory land compensation claims and challenging administrative service orders to litigating environmental compliance and navigating sensitive matrimonial disputes, his practice is anchored in meticulous cross-examination, procedural accuracy, and constitutional safeguards.",
+      "“In public law and trial practice, outcome depends on procedural mastery and evidence. Whether defending public service tenure, challenging land acquisition compensation, or litigating before environmental tribunals, we fight for our clients' statutory and constitutional rights with unyielding focus. At Akros Legal, every brief is built on exhaustive preparation, strategic clarity, and trial-tested advocacy.”",
     ],
   },
 ]
@@ -171,8 +204,11 @@ export function FoundersShowcase() {
                       <h3 className="font-serif text-2xl sm:text-3xl font-bold text-foreground">
                         {currentFounder.name}
                       </h3>
-                      <p className="text-sm font-medium text-gold tracking-wide mt-0.5">
-                        {currentFounder.expertise}
+                      <p className="text-sm font-semibold text-gold tracking-wide mt-0.5">
+                        {currentFounder.title}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1 font-medium">
+                        <strong>Qualifications:</strong> {currentFounder.qualifications}
                       </p>
                     </div>
                   </div>

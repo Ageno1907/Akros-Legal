@@ -78,7 +78,7 @@ export function HomeAbout() {
             <ScrollAnimation>
               <span className="mb-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-gold">
                 <span className="h-0.5 w-8 rounded-full bg-gold" />
-                Apex Legal Advisory
+                ABOUT THE FIRM
               </span>
             </ScrollAnimation>
 
@@ -86,37 +86,37 @@ export function HomeAbout() {
               as="h2"
               className="font-serif text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl"
             >
-              AKROS: Apex Legal Strategists
+              Delivering Clarity. Instilling Confidence. Governed by Integrity.
             </RevealHeading>
 
             <ScrollAnimation delay={120}>
               <p className="mt-6 text-base sm:text-lg leading-relaxed text-foreground/90 font-medium text-justify">
-                AKROS, drawn from the Greek term for “summit,” embodies our legal practice rooted in thoroughness,
-                accuracy, and thoughtful advocacy. This guiding principle shapes our risk evaluation, strategy
-                formulation, and client representation in intricate legal challenges.
+                In classical Greek, <strong className="text-foreground">AKROS (Greek: ἄκρος)</strong> signifies the peak—the highest point of attainment. It defines our philosophy: striving for the highest standard of advocacy, clarity, and statutory excellence. Also, reflects our commitment to delivering uncompromising legal quality and analytical rigor in every mandate we handle.
               </p>
             </ScrollAnimation>
 
             <ScrollAnimation delay={220}>
               <p className="mt-5 leading-relaxed text-muted-foreground text-justify">
-                As legal landscapes shift, we deliver comprehensive services—from initial pre-litigation assessments to
-                advocacy in the Supreme Court of India, High Courts, and specialized Tribunals. Our unwavering commitment
-                centers on protecting client objectives via rigorous analysis, meticulous planning, and direct,
-                results-driven representation.
+                Akros Legal is an Indian legal practice committed to providing high-calibre advisory and advocacy. We assist corporations, institutions, and individuals across statutory compliance, corporate governance, and contentious legal matters with diligence and integrity.
               </p>
             </ScrollAnimation>
 
-            <ScrollAnimation delay={320}>
+            <ScrollAnimation delay={280}>
+              <p className="mt-4 leading-relaxed text-muted-foreground text-justify">
+                Founded by dynamic legal professionals, we bring modern agility, fresh perspectives, and deep adaptability to corporate advisory and dispute resolution. Our practice is built on versatility, bringing together seasoned advocates who combine tactical trial experience with proactive risk management. Above all, Akros Legal operates with total fidelity to professional ethics, upholding the highest standards of decorum, independence, and legal mastery across every forum we represent.
+              </p>
+            </ScrollAnimation>
+
+            <ScrollAnimation delay={340}>
               <div className="mt-8 p-6 rounded-2xl bg-gold/8 border border-gold/25 luxury-panel">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-gold/15 text-gold">
+                  <div className="p-2.5 rounded-xl bg-gold/15 text-gold shrink-0">
                     <Scale className="h-6 w-6" />
                   </div>
                   <div>
-                    <h4 className="font-serif font-bold text-foreground">Strategic Precision</h4>
+                    <h4 className="font-serif font-bold text-foreground">OUR VISION</h4>
                     <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed text-justify">
-                      We combine structured analysis with forward-looking strategy to navigate challenges and pursue
-                      outcomes aligned with our clients’ objectives.
+                      True to our name, our vision is to reach the pinnacle of legal service—delivering partner-led agility, airtight contractual strategy, and resolute courtroom advocacy. We strive to be the trusted legal architects behind our clients&apos; most critical commercial and personal legal mandates.
                     </p>
                   </div>
                 </div>

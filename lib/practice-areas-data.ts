@@ -1,302 +1,344 @@
 export const practiceAreasData = {
-  "civil-litigation-recovery": {
-    title: "Civil Litigation & Recovery",
-    tagline: "Resolving Commercial and Personal Disputes with Strategic Precision",
-    heroImage: "/elegant-modern-courthouse-interior-light-marble-co.jpg",
-    description: `Civil disputes, whether commercial or personal, require a precise blend of legal acumen, procedural expertise, and strategic thinking. At Akros Legal, we understand that every dispute carries significant stakes, financial, reputational, and emotional. Our civil litigation practice is designed to navigate these complexities, offering clients a clear path toward resolution.
-
-From pre-litigation negotiations to final execution of decrees, we handle the full spectrum of civil matters. Our approach combines thorough case analysis with aggressive advocacy, ensuring that our clients' interests are protected at every stage. We represent individuals, businesses, and institutions across trial courts, High Courts, and the Supreme Court of India.
-
-Our recovery practice is particularly robust, handling summary suits under Order XXXVII, execution proceedings, and enforcement of arbitral awards. We understand the urgency that recovery matters demand and structure our approach accordingly.`,
-    services: [
-      "Pre-litigation risk assessment and strategic advice",
-      "Commercial dispute resolution and breach of contract matters",
-      "Summary suits under Order XXXVII CPC",
-      "Execution proceedings and decree enforcement",
-      "Property and title disputes",
-      "Consumer disputes and NCDRC matters",
-      "Appeals before High Courts and Supreme Court",
-      "Enforcement of foreign judgments and arbitral awards",
-    ],
-    caseExamples: [
-      "Successfully recovered INR 50 Cr+ in commercial disputes for corporate clients",
-      "Represented multinational corporation in complex breach of contract litigation",
-      "Obtained favorable decree in high-value property dispute through strategic litigation",
-    ],
-  },
-  "white-collar-crime-criminal-defense": {
-    title: "White-Collar Crime & Criminal Defense",
-    tagline: "Strategic Defense When Business Transactions Gain Criminal Colour",
+  "constitutional-appellate-writs": {
+    title: "Constitutional & Appellate Writs",
+    tagline: "Appellate advocacy requires distilled constitutional logic, statutory mastery, and the highest standard of oral presentation.",
     heroImage: "/scales-of-justice-golden-elegant-marble-background.jpg",
-    description: `In today's complex regulatory environment, business transactions can quickly acquire criminal dimensions. Economic offences, regulatory violations, and corporate fraud allegations require specialized legal expertise that combines deep knowledge of criminal law with an understanding of business complexities.
-
-At Akros Legal, our white-collar crime practice is built on the understanding that these matters demand not just legal skill, but strategic thinking, discretion, and sensitivity. We represent corporate executives, business owners, and professionals facing investigations or prosecution under various economic offence legislation.
-
-Our team handles matters from the earliest stages, anticipatory bail and quashing of FIRs, through trial and appeals. We work to protect our clients' liberty, reputation, and business interests throughout the process.`,
+    description: `Handling Special Leave Petitions (SLPs), constitutional references, statutory appeals, and original jurisdiction matters before the Supreme Court of India. Our appellate practice is built on deep constitutional insight, distilled legal logic, and persuasive courtroom presentation.`,
     services: [
-      "Anticipatory and regular bail applications",
-      "Quashing of FIRs and criminal complaints",
-      "Representation in economic offence cases",
-      "Defense in matters under Prevention of Corruption Act",
-      "PMLA and money laundering defense",
-      "Securities fraud and market manipulation cases",
-      "Corporate fraud investigations",
-      "Appeals before High Courts and Supreme Court",
+      "Special Leave Petitions (SLP) before Supreme Court of India",
+      "Writ Petitions under Article 226 and Article 32 of Constitution of India",
+      "Constitutional references and interpretation matters",
+      "Statutory appeals across High Courts and Supreme Court",
+      "Stay applications and interim relief proceedings",
+      "Review and Recall Petitions",
     ],
     caseExamples: [
-      "Secured anticipatory bail for senior executive in high-profile economic offence case",
-      "Successfully quashed FIR in alleged corporate fraud matter before High Court",
-      "Obtained acquittal in complex PMLA prosecution after detailed trial",
+      "Represented clients in landmark constitutional writ petitions before High Courts and Supreme Court",
+      "Secured interim stay on arbitrary administrative orders in high-stakes public law litigation",
     ],
   },
-  "agreements-corporate-governance": {
-    title: "Agreements & Corporate Governance",
-    tagline: "Building Robust Legal Frameworks for Business Success",
+  "civil-litigation-recovery": {
+    title: "Civil Litigation & Property Disputes",
+    tagline: "Airtight civil advocacy rests on procedural mastery, evidentiary scrutiny, and decisive trial court execution.",
+    heroImage: "/elegant-modern-courthouse-interior-light-marble-co.jpg",
+    description: `Deeply versed in the Civil Procedure Code (CPC), Specific Relief Act, and property laws, representing individuals and corporate entities in suits for injunction, declaration, specific performance, and title disputes. From pre-litigation notice stage to execution of decrees, we ensure comprehensive protection of client assets and legal rights.`,
+    services: [
+      "Suits for Injunction, Declaration, and Specific Performance",
+      "Title disputes and property partition litigation",
+      "Commercial recovery suits under Order XXXVII CPC",
+      "Execution proceedings and decree enforcement",
+      "Appeals before District Courts, High Courts, and Supreme Court",
+      "Pre-litigation risk assessment and notice drafting",
+    ],
+    caseExamples: [
+      "Obtained decisive injunction orders in high-value commercial property disputes",
+      "Successfully executed commercial decrees securing full financial recovery for clients",
+    ],
+  },
+  "criminal-law-bails-trial-strategy": {
+    title: "Criminal Law, Bails & Trial Strategy",
+    tagline: "In criminal defense, protecting personal liberty hinges on rapid strategic intervention and unyielding constitutional safeguards.",
+    heroImage: "/scales-of-justice-golden-elegant-marble-background.jpg",
+    description: `Comprehensive criminal defense covering regular and anticipatory bails, quashing of FIRs/complaints (Section 482/428 BNSS), trial court representation, and criminal appeals across judicial forums. Our practice prioritizes immediate strategic defense to safeguard personal liberty and constitutional rights.`,
+    services: [
+      "Anticipatory and regular bail applications across all courts",
+      "Quashing of FIRs and criminal complaints under BNSS/CrPC",
+      "Trial court defense and evidence cross-examination",
+      "Criminal appeals and revision petitions before High Courts & Supreme Court",
+      "Defense in IPC/BNS offences and statutory criminal proceedings",
+      "Pre-arrest advisory and police investigation representation",
+    ],
+    caseExamples: [
+      "Secured anticipatory bail for clients facing high-risk criminal allegations",
+      "Successfully quashed non-meritorious FIRs before High Courts",
+    ],
+  },
+  "white-collar-defense": {
+    title: "White-Collar Defense",
+    tagline: "Safeguarding corporate reputation and liberty against financial prosecution demands rigorous evidence analysis and proactive constitutional defense.",
+    heroImage: "/scales-of-justice-golden-elegant-marble-background.jpg",
+    description: `Defense in corporate fraud, money laundering (PMLA), breach of trust, cheating, and regulatory criminal proceedings from investigation to trial. We represent corporate directors, executives, and institutions against aggressive enforcement actions by investigating agencies.`,
+    services: [
+      "PMLA (Prevention of Money Laundering Act) defense & bail",
+      "Corporate fraud and SFIO investigation defense",
+      "EOW, CBI, and ED enforcement proceeding defense",
+      "Anticipatory bail in financial and economic offences",
+      "Quashing of summons, notices, and attachment orders",
+      "Corporate internal compliance and forensic audits",
+    ],
+    caseExamples: [
+      "Protected corporate leadership in multi-jurisdictional PMLA investigations",
+      "Secured discharge for executives in complex economic offence proceedings",
+    ],
+  },
+  "commercial-litigation": {
+    title: "Commercial Litigation",
+    tagline: "Capital flow is the lifeblood of commerce—our recovery practice combines aggressive statutory enforcement with swift execution to convert outstanding claims into realized capital.",
     heroImage: "/professional-lawyers-team-meeting-modern-office-el.jpg",
-    description: `Well-drafted agreements and sound corporate governance form the foundation of successful business relationships and corporate structures. At Akros Legal, we provide comprehensive advisory services that help businesses establish clear legal frameworks, mitigate risks, and ensure compliance with regulatory requirements.
-
-Our corporate practice covers the full lifecycle of business relationships, from initial structuring and documentation to ongoing governance support and dispute resolution. We serve as outside general counsel to several organizations, providing them with strategic legal support across their operations.
-
-We take pride in our drafting expertise, creating documents that are not just legally sound but also commercially practical. Our agreements are designed to anticipate disputes and provide clear mechanisms for resolution.`,
+    description: `Recovery and commercial suits require prompt legal action to prevent asset dissipation and to ensure effective enforcement of legal rights. Specialized in recovery practice handling commercial money suits, Summary Suits under Order 37 of the Civil Procedure Code (CPC), Negotiable Instruments Act litigation (Section 138 Cheque Bounce), and execution of decrees across commercial courts and enforcement agencies.`,
     services: [
-      "Joint Venture (JV) agreement drafting and negotiation",
-      "Shareholders' Agreements (SHA) and investment documentation",
-      "Service Level Agreements (SLA) and commercial contracts",
-      "Outside General Counsel (GC) services",
-      "Board advisory and corporate governance compliance",
-      "Due diligence and M&A support",
-      "Risk mitigation and contract review",
-      "Regulatory compliance advisory",
+      "Summary Suits under Order 37 CPC",
+      "Section 138 NI Act (Cheque Bounce) proceedings",
+      "Commercial money recovery suits",
+      "Interim relief and asset preservation applications",
+      "Execution of domestic and foreign commercial decrees",
+      "Breach of contract and commercial damages litigation",
     ],
     caseExamples: [
-      "Structured complex JV arrangement for technology company involving multiple jurisdictions",
-      "Served as outside GC for mid-size company, managing all legal affairs",
-      "Drafted comprehensive SHA protecting minority shareholder interests",
+      "Recovered substantial commercial dues through Order 37 summary proceedings",
+      "Enforced commercial decrees swiftly across multi-state jurisdictions",
     ],
   },
-  "bankruptcy-insolvency": {
-    title: "Bankruptcy & Insolvency",
-    tagline: "Navigating Corporate Restructuring and IBC Proceedings",
+  "banking-nbfcs-asset-recovery": {
+    title: "Banking, NBFCs & Asset Recovery (Empanelled Practice)",
+    tagline: "Securing financial assets requires airtight statutory documentation, rapid credit enforcement, and unyielding recovery strategy.",
     heroImage: "/modern-glass-building-architecture-light-elegant-m.jpg",
-    description: `The Insolvency and Bankruptcy Code (IBC) has transformed the landscape of corporate distress resolution in India. Navigating this complex regime requires specialized expertise in both the legal framework and the commercial realities of corporate restructuring.
-
-At Akros Legal, our bankruptcy and insolvency practice offers comprehensive representation before the National Company Law Tribunal (NCLT) and National Company Law Appellate Tribunal (NCLAT). We represent operational creditors, financial creditors, corporate debtors, and resolution applicants across the spectrum of IBC proceedings.
-
-Our approach combines legal expertise with commercial acumen, ensuring that our clients' interests are protected while working toward viable resolution outcomes. We understand that insolvency matters require swift action and strategic thinking.`,
+    description: `Trusted legal advisors and empanelled counsel for major financial institutions and NBFCs—including Kotak Mahindra Bank, Bank of Baroda, and Punjab National Bank—handling debt recovery, SARFAESI proceedings, credit enforcement, and arbitration.`,
     services: [
-      "Corporate Insolvency Resolution Process (CIRP) representation",
-      "Liquidation proceedings advisory",
-      "Representation of operational and financial creditors",
-      "Corporate debtor advisory and defense",
-      "Resolution plan preparation and implementation",
-      "NCLT and NCLAT litigation",
-      "Pre-packaged insolvency resolution",
-      "Cross-border insolvency matters",
+      "SARFAESI Act enforcement and DRT proceedings",
+      "Empanelled legal representation for Banks & NBFCs",
+      "Debt Recovery Tribunal (DRT & DRAT) litigation",
+      "Credit enforcement and mortgage recovery suits",
+      "Arbitration for financial recovery mandates",
+      "Loan documentation audit and security creation",
     ],
     caseExamples: [
-      "Successfully represented operational creditor in CIRP resulting in full recovery",
-      "Advised resolution applicant in acquisition of distressed manufacturing company",
-      "Obtained stay on liquidation proceedings protecting significant asset base",
-    ],
-  },
-  "real-estate-property-law": {
-    title: "Real Estate & Property Law",
-    tagline: "Protecting Your Property Rights and Real Estate Investments",
-    heroImage: "/modern-glass-building-architecture-light-elegant-m.jpg",
-    description: `Real estate transactions and property matters involve significant investments and complex legal considerations. Whether you're a developer, investor, or individual property owner, navigating land laws, title issues, and regulatory requirements demands specialized legal expertise.
-
-At Akros Legal, our real estate practice covers the full spectrum of property law matters, from transactional advisory and due diligence to litigation and regulatory compliance. We understand the intricacies of Indian land laws, state-specific regulations, and the evolving RERA framework.
-
-Our team combines legal knowledge with practical experience in real estate markets, enabling us to provide advice that is both legally sound and commercially practical. We work to protect our clients' interests while facilitating successful transactions.`,
-    services: [
-      "Title due diligence and verification",
-      "Property acquisition and sale documentation",
-      "RERA compliance and advisory",
-      "Land acquisition matters and compensation disputes",
-      "Builder-buyer disputes and litigation",
-      "Lease and licensing agreements",
-      "Property development agreements",
-      "Title disputes and litigation",
-    ],
-    caseExamples: [
-      "Conducted title due diligence for major commercial property acquisition",
-      "Represented homebuyers in RERA proceedings against defaulting developer",
-      "Successfully resolved complex title dispute through strategic litigation",
+      "Empanelled counsel for premier financial institutions including Kotak Mahindra Bank, Bank of Baroda, and PNB",
+      "Secured high-value credit recoveries through SARFAESI and DRT proceedings",
     ],
   },
   "dispute-resolution": {
-    title: "Dispute Resolution - Litigation, Arbitration & ADR",
-    tagline: "Comprehensive Solutions for Complex Disputes",
+    title: "Dispute Resolution, Domestic & International Arbitration",
+    tagline: "Arbitration requires swift, specialized focus to transform high-stakes commercial conflict into final, enforceable resolution.",
     heroImage: "/greek-columns-marble-classical-architecture.jpg",
-    description: `Disputes are an inevitable part of business and personal affairs. The key lies in choosing the right resolution mechanism and executing it effectively. At Akros Legal, we offer comprehensive dispute resolution services spanning litigation, arbitration, mediation, and other ADR mechanisms.
-
-Our dispute resolution practice is built on the understanding that every dispute is unique and requires a tailored approach. We analyze each matter carefully, considering factors such as relationship preservation, time and cost efficiency, enforceability of outcomes, and our clients' ultimate objectives.
-
-We have extensive experience in both domestic and international arbitration, representing clients in institutional and ad-hoc proceedings. Our litigation team appears before courts at all levels, from trial courts to the Supreme Court of India.`,
+    description: `End-to-end representation in domestic and international commercial arbitrations, court appointment of arbitrators, and Section 34/36 enforcement and challenge proceedings. We handle ad-hoc and institutional arbitrations across diverse commercial sectors.`,
     services: [
-      "Domestic arbitration under Arbitration and Conciliation Act",
-      "International commercial arbitration",
-      "Institutional arbitration (ICC, SIAC, LCIA, etc.)",
-      "Ad-hoc arbitration proceedings",
-      "Mediation and conciliation",
-      "Enforcement of arbitral awards",
-      "Setting aside and challenge to arbitral awards",
-      "Commercial court litigation",
+      "Domestic commercial arbitration under Arbitration & Conciliation Act",
+      "International commercial arbitration representation",
+      "Section 11 court applications for arbitrator appointments",
+      "Section 9 interim measures applications",
+      "Section 34 challenge and Section 36 enforcement proceedings",
+      "Commercial mediation and conciliation",
     ],
     caseExamples: [
-      "Successfully arbitrated complex construction dispute with INR 100 Cr+ at stake",
-      "Enforced foreign arbitral award against reluctant judgment debtor",
-      "Mediated settlement in long-running commercial dispute saving years of litigation",
+      "Represented corporate entities in high-value commercial arbitrations",
+      "Successfully enforced arbitral awards against non-compliant respondents",
     ],
   },
-  "intellectual-property-technology": {
-    title: "Intellectual Property & Technology",
-    tagline: "Protecting Innovation and Creative Assets",
-    heroImage: "/elegant-law-library-books-warm-lighting-wooden-she.jpg",
-    description: `In the knowledge economy, intellectual property rights are often a company's most valuable assets. Protecting these rights, whether trademarks, copyrights, patents, or trade secrets, requires specialized legal expertise that combines technical understanding with legal acumen.
-
-At Akros Legal, our IP practice covers the full spectrum of intellectual property matters, from registration and prosecution to enforcement and litigation. We work with innovators, creators, and businesses to protect and monetize their intellectual assets.
-
-Our technology law practice addresses the legal challenges of the digital age, including data protection, e-commerce regulations, and technology contracts. We help clients navigate this rapidly evolving landscape while protecting their interests.`,
+  "bankruptcy-insolvency": {
+    title: "Insolvency & Bankruptcy (IBC) - Corporate Restructuring",
+    tagline: "Resolving commercial insolvency demands immediate tactical speed, asset protection, and resolute statutory enforcement.",
+    heroImage: "/modern-glass-building-architecture-light-elegant-m.jpg",
+    description: `Aggressive representation before NCLT, NCLAT, and High Courts for corporate debtors, operational creditors, and financial institutions under the Insolvency & Bankruptcy Code. We navigate CIRP, liquidation, and pre-packaged insolvency processes with strategic focus.`,
     services: [
-      "Trademark registration and prosecution",
-      "Copyright registration and protection",
-      "Patent filing and prosecution",
-      "IP due diligence and audits",
-      "Infringement litigation and enforcement",
-      "Licensing and technology transfer agreements",
-      "Domain name disputes",
-      "Trade secret protection and NDA drafting",
+      "Representation before NCLT & NCLAT",
+      "Section 7, 9 & 10 IBC applications",
+      "Corporate Insolvency Resolution Process (CIRP) management",
+      "Resolution Applicant advisory and plan drafting",
+      "Operational & Financial Creditor claims",
+      "Corporate debt restructuring and liquidation advisory",
     ],
     caseExamples: [
-      "Secured trademark protection for major brand across multiple classes",
-      "Successfully litigated copyright infringement matter in entertainment industry",
-      "Drafted comprehensive IP licensing framework for technology company",
+      "Successfully recovered operational dues via NCLT insolvency proceedings",
+      "Represented financial institutions in complex CIRP matters",
+    ],
+  },
+  "service-matters-public-employment": {
+    title: "Service Matters & Public Employment Litigation",
+    tagline: "Public service advocacy enforces administrative fairness, upholding constitutional guarantees in employment and tenure.",
+    heroImage: "/elegant-law-library-books-warm-lighting-wooden-she.jpg",
+    description: `Representing public servants, defense personnel, and employees before Central Administrative Tribunals (CAT) and High Courts in service disputes, promotion denials, suspensions, and pension claims. We protect constitutional rights in public employment.`,
+    services: [
+      "Central Administrative Tribunal (CAT) litigation",
+      "Service disputes, seniority, and promotion litigation",
+      "Suspension, disciplinary inquiry, and termination challenges",
+      "Pension, retiral benefits, and pay scale claims",
+      "Writ petitions challenging administrative orders",
+      "Defense personnel service matters",
+    ],
+    caseExamples: [
+      "Successfully set aside arbitrary suspension and demotion orders before CAT",
+      "Secured rightful seniority and pension benefits for public servants",
     ],
   },
   "employment-labour-industrial-relations": {
     title: "Employment, Labour & Industrial Relations",
-    tagline: "Managing Workforce Relationships and Compliance",
+    tagline: "Aligning statutory workplace mandates with commercial growth and operational flexibility.",
     heroImage: "/professional-lawyers-team-meeting-modern-office-el.jpg",
-    description: `Employment and labour law in India is governed by a complex web of central and state legislation, requiring careful navigation to ensure compliance while protecting business interests. At Akros Legal, we provide comprehensive employment law services to employers and employees alike.
-
-Our practice covers the full range of employment matters, from policy drafting and compliance audits to dispute resolution and litigation. We understand that employment relationships are sensitive and require careful handling, combining legal expertise with practical wisdom.
-
-We represent clients before Labour Courts, Industrial Tribunals, and appellate forums, handling matters ranging from individual termination disputes to complex industrial relations issues.`,
+    description: `Full-spectrum advisory and dispute representation across employment contracts, POSH frameworks, workforce restructurings, and labor tribunal litigation. We help employers and workers maintain compliant, fair workplace practices.`,
     services: [
-      "Employment contract drafting and review",
-      "HR policy development and compliance",
-      "Termination and severance advisory",
-      "Workplace investigations",
-      "Labour court and tribunal litigation",
-      "Industrial disputes and collective bargaining",
-      "Sexual harassment (POSH) compliance",
-      "Statutory compliance audits",
+      "POSH (Prevention of Sexual Harassment) compliance & inquiry advisory",
+      "Employment contract drafting and restrictive covenant enforcement",
+      "Workforce restructuring, lay-off, and retrenchment compliance",
+      "Industrial disputes & Labour Court/Tribunal representation",
+      "Statutory labor law compliance audits",
+      "Non-compete and non-disclosure agreement litigation",
     ],
     caseExamples: [
-      "Defended employer in complex wrongful termination litigation",
-      "Advised multinational on workforce restructuring with statutory compliance",
-      "Represented management in industrial dispute negotiation and settlement",
-    ],
-  },
-  "tax-regulatory-compliance": {
-    title: "Tax & Regulatory Compliance",
-    tagline: "Strategic Tax Planning and Regulatory Navigation",
-    heroImage: "/scales-of-justice-golden-elegant-marble-background.jpg",
-    description: `Tax law and regulatory compliance are critical aspects of business operations in India. The complex tax regime, frequent amendments, and evolving regulatory landscape require specialized expertise to navigate effectively while optimizing tax positions.
-
-At Akros Legal, our tax practice combines advisory services with strong litigation capabilities. We help clients with tax planning, compliance, and dispute resolution across direct and indirect taxes. Our regulatory practice ensures that businesses operate within the bounds of applicable regulations while minimizing compliance burden.
-
-We represent clients before tax authorities, Appellate Tribunals, High Courts, and the Supreme Court, handling matters across the tax spectrum.`,
-    services: [
-      "Direct tax advisory and planning",
-      "GST compliance and advisory",
-      "Tax litigation and dispute resolution",
-      "Transfer pricing matters",
-      "Tax due diligence for transactions",
-      "Regulatory compliance advisory",
-      "Show cause notice responses",
-      "Appellate proceedings before ITAT and CESTAT",
-    ],
-    caseExamples: [
-      "Successfully defended client in major transfer pricing dispute",
-      "Obtained favorable ruling in GST classification matter",
-      "Advised on tax-efficient restructuring saving substantial tax liability",
-    ],
-  },
-  "insurance-risk-management": {
-    title: "Insurance & Risk Management",
-    tagline: "Enforcing Rights and Resolving Insurance Disputes",
-    heroImage: "/elegant-modern-courthouse-interior-light-marble-co.jpg",
-    description: `Insurance law involves complex policy interpretation, technical coverage analysis, and often contentious claim disputes. At Akros Legal, we specialize in helping policyholders enforce their rights and navigate the often challenging process of claim resolution.
-
-Our insurance practice covers all types of insurance products, from standard commercial policies to complex specialty covers. We understand insurance from both sides, having worked with policyholders and insurers, giving us unique insight into dispute dynamics.
-
-We handle matters from initial claim support through litigation and arbitration, ensuring that our clients receive the coverage they are entitled to under their policies.`,
-    services: [
-      "Policy review and coverage analysis",
-      "Claim preparation and submission support",
-      "Claim dispute resolution and negotiation",
-      "Insurance litigation and arbitration",
-      "Reinsurance matters",
-      "D&O and professional liability claims",
-      "Marine and cargo insurance disputes",
-      "Health and life insurance claims",
-    ],
-    caseExamples: [
-      "Recovered full policy limits in disputed property damage claim",
-      "Successfully argued coverage under D&O policy in complex matter",
-      "Negotiated favorable settlement in marine cargo dispute",
+      "Advised multinational corporations on statutory POSH & labor compliance",
+      "Represented management in labor tribunal dispute resolution",
     ],
   },
   "environmental-infrastructure-law": {
-    title: "Environmental & Infrastructure Law",
-    tagline: "Navigating Environmental Regulations and Infrastructure Development",
+    title: "Environmental Law & Regulatory Compliance (NGT Practice)",
+    tagline: "Balancing industrial growth with environmental regulations demands sharp statutory defense before specialized green forums.",
     heroImage: "/modern-glass-building-architecture-light-elegant-m.jpg",
-    description: `Environmental law and infrastructure development are increasingly intertwined, with projects requiring careful navigation of environmental regulations, land acquisition procedures, and multiple regulatory approvals. At Akros Legal, we provide comprehensive legal support for infrastructure projects while ensuring environmental compliance.
-
-Our practice covers the full lifecycle of infrastructure projects, from initial approvals and environmental clearances through construction contracts and dispute resolution. We work with project developers, contractors, government agencies, and affected parties.
-
-Environmental law matters require understanding of both legal frameworks and scientific or technical aspects. We work with technical consultants to provide holistic advisory and representation services.`,
+    description: `Representing industries, state authorities, and citizens before the National Green Tribunal (NGT) and High Courts in environmental clearances, pollution control mandates, and forest compliance. We balance regulatory adherence with development imperatives.`,
     services: [
-      "Environmental clearance applications and advisory",
-      "Green Tribunal (NGT) litigation",
-      "EIA compliance and advisory",
-      "Land acquisition matters and compensation disputes",
-      "Infrastructure contract drafting and negotiation",
-      "PPP project advisory",
-      "Construction and EPC contract disputes",
-      "Regulatory approvals and compliance",
+      "National Green Tribunal (NGT) litigation",
+      "Environmental Impact Assessment (EIA) & Clearance advisory",
+      "Pollution Control Board (CPCB/SPCB) notice defense",
+      "Forest Conservation Act & Coastal Regulation Zone (CRZ) compliance",
+      "Waste management & industrial discharge regulatory defense",
+      "Appeals against environmental penalty orders",
     ],
     caseExamples: [
-      "Obtained environmental clearance for major infrastructure project",
-      "Successfully represented landowners in land acquisition compensation matter",
-      "Advised on EPC contract for significant infrastructure development",
+      "Obtained environmental clearances and stayed penalty notices before NGT",
+      "Represented industrial clients in statutory pollution compliance matters",
     ],
   },
   "matrimonial-family-law": {
     title: "Matrimonial & Family Law",
-    tagline: "Sensitive and Discreet Family Law Representation",
+    tagline: "Family legal challenges demand a balance of human empathy, firm negotiation, and unyielding protection of personal rights.",
     heroImage: "/professional-female-lawyer-portrait-indian-formal.jpg",
-    description: `Family law matters are among the most personal and emotionally challenging legal issues a person can face. At Akros Legal, we approach every family law matter with the sensitivity, discretion, and care it deserves while providing strong legal representation.
-
-Our matrimonial practice covers the full spectrum of family law matters, from divorce and separation to maintenance, custody, and domestic violence cases. We understand that these matters affect not just our clients but entire families, and we work to achieve resolutions that protect our clients' interests while minimizing acrimony.
-
-We handle matters across all forums, including Family Courts, High Courts, and the Supreme Court, providing comprehensive representation throughout.`,
+    description: `Compassionate yet firm representation in high-conflict divorce suits, child custody, maintenance, alimony, and domestic violence litigation before Family Courts and High Courts. We handle sensitive family proceedings with utmost discretion.`,
     services: [
-      "Divorce and judicial separation proceedings",
-      "Maintenance and alimony matters",
-      "Child custody and visitation disputes",
-      "Domestic violence (DV Act) proceedings",
-      "Pre-nuptial and post-nuptial agreements",
-      "Division of matrimonial assets",
-      "Protection orders and interim relief",
-      "Appellate proceedings in matrimonial matters",
+      "Mutual and contested divorce proceedings",
+      "Child custody, guardianship, and visitation rights",
+      "Maintenance, interim alimony, and permanent settlement",
+      "Protection under Domestic Violence (DV) Act",
+      "Section 498A IPC/BNS defense and mediation",
+      "Partition of family estates and ancestral property disputes",
     ],
     caseExamples: [
-      "Secured favorable custody arrangement protecting children's welfare",
-      "Obtained comprehensive maintenance order for spouse and children",
-      "Successfully represented victim in domestic violence proceedings",
+      "Secured favorable custody and maintenance settlements in complex matrimonial cases",
+      "Mediated amicable settlements preserving family wealth and peace",
+    ],
+  },
+  "consumer-protection-product-liability": {
+    title: "Consumer Protection & Product Liability",
+    tagline: "Fair consumer adjudication balances strict statutory compliance with equitable accountability and consumer dignity.",
+    heroImage: "/scales-of-justice-golden-elegant-marble-background.jpg",
+    description: `Representing consumers, manufacturers, and service providers before District, State, and National Consumer Disputes Redressal Commissions (NCDRC) in complex deficiency and defect claims.`,
+    services: [
+      "District, State (SCDRC), and National (NCDRC) litigation",
+      "Product liability and manufacturing defect defense",
+      "Service deficiency claims in real estate, banking, & medical sectors",
+      "Class action consumer complaints",
+      "Appellate proceedings before NCDRC and Supreme Court",
+      "Consumer dispute mediation and settlement",
+    ],
+    caseExamples: [
+      "Represented corporate manufacturers in high-stakes NCDRC product liability cases",
+      "Secured full compensation for consumer groups in service deficiency matters",
+    ],
+  },
+  "msme-litigation-payment-recovery": {
+    title: "MSME Litigation & Payment Recovery (MSEFC)",
+    tagline: "Protecting MSME cash flow is vital to enterprise survival—demanding swift statutory recovery and rigorous arbitration enforcement.",
+    heroImage: "/professional-lawyers-team-meeting-modern-office-el.jpg",
+    description: `Specialized representation for Micro, Small, and Medium Enterprises before the Facilitation Councils (MSEFC) and courts to secure mandatory interest on delayed payments under the MSMED Act.`,
+    services: [
+      "MSEFC reference applications for delayed payment recovery",
+      "Statutory compounding interest claims under MSMED Act",
+      "Arbitration award enforcement under MSME framework",
+      "Defense against non-meritorious MSME claims",
+      "Writ petitions challenging MSEFC jurisdiction orders",
+      "Commercial recovery strategy for MSME units",
+    ],
+    caseExamples: [
+      "Recovered delayed principal and mandatory statutory interest for MSME enterprises",
+      "Enforced MSEFC arbitral awards swiftly across state borders",
+    ],
+  },
+  "regulatory-boards-specialized-tribunals": {
+    title: "Regulatory Boards & Specialized Tribunals (RERA, DRT)",
+    tagline: "Navigating specialized boards requires deep domain expertise, swift procedural compliance, and decisive administrative advocacy.",
+    heroImage: "/modern-glass-building-architecture-light-elegant-m.jpg",
+    description: `Extensive practice before specialized regulatory forums including Debt Recovery Tribunals (DRT/DRAT), Real Estate Regulatory Authority (RERA/REAT), and statutory boards.`,
+    services: [
+      "Real Estate Regulatory Authority (RERA & REAT) litigation",
+      "Debt Recovery Tribunal (DRT & DRAT) proceedings",
+      "Builder-buyer dispute resolution under RERA",
+      "Appeals before Appellate Tribunals",
+      "Statutory board compliance representation",
+      "Execution of RERA and DRT recovery orders",
+    ],
+    caseExamples: [
+      "Secured refund and interest orders for homebuyers before RERA",
+      "Represented clients effectively in complex DRT/DRAT proceedings",
+    ],
+  },
+  "contract-architecture-business-structuring": {
+    title: "Contract Architecture & Business Entity Structuring",
+    tagline: "A well-structured contract allocates risk precisely—protecting enterprise equity and stopping disputes before they start.",
+    heroImage: "/professional-lawyers-team-meeting-modern-office-el.jpg",
+    description: `End-to-end drafting, vetting, and negotiation of commercial contracts, joint ventures, shareholder agreements, and entity incorporation across business lifecycles. We craft clear, resilient legal frameworks.`,
+    services: [
+      "Joint Venture (JV) and Shareholders' Agreements (SHA)",
+      "Bespoke commercial contract drafting and vetting",
+      "Business entity incorporation and corporate structuring",
+      "Master Service Agreements (MSA) and Vendor Contracts",
+      "Non-Disclosure Agreements (NDA) and IP Assignment",
+      "Pre-dispute contract risk evaluation",
+    ],
+    caseExamples: [
+      "Architected complex commercial agreements for growing corporate entities",
+      "Drafted comprehensive shareholder agreements protecting enterprise equity",
+    ],
+  },
+  "intellectual-property-technology": {
+    title: "Intellectual Property & Technology",
+    tagline: "At the intersection of code, commerce, and compliance, we ensure your technological edge remains unassailable.",
+    heroImage: "/elegant-law-library-books-warm-lighting-wooden-she.jpg",
+    description: `In the digital economy, IP is the primary currency. We handle the registration, enforcement, and litigation of Trademarks, Copyrights, and Patents, ensuring your innovations remain your competitive advantage.`,
+    services: [
+      "Trademark registration, prosecution, and opposition",
+      "Copyright protection and enforcement",
+      "Patent filing, prosecution, and advisory",
+      "IP infringement litigation and passing-off suits",
+      "Technology licensing and transfer agreements",
+      "Domain dispute resolution and online IP protection",
+    ],
+    caseExamples: [
+      "Secured trademark protection and defended brand identities against infringement",
+      "Drafted technology transfer frameworks for digital businesses",
+    ],
+  },
+  "tax-regulatory-compliance": {
+    title: "Tax & Regulatory Compliance",
+    tagline: "Effective tax strategy balances strict statutory compliance with assertive appellate defense—protecting financial health against ungrounded demands.",
+    heroImage: "/scales-of-justice-golden-elegant-marble-background.jpg",
+    description: `In a dynamic regulatory landscape with heightened statutory scrutiny, tax litigation demands precise technical interpretation and strict procedural adherence. We assist corporate entities and individuals with direct and indirect tax advisory, dispute resolution, and appellate litigation before Tax Tribunals (ITAT/CESTAT) and High Courts.`,
+    services: [
+      "Direct tax advisory and Income Tax Appellate Tribunal (ITAT) litigation",
+      "Indirect tax (GST, Customs) advisory & CESTAT representation",
+      "Response to tax show cause notices and reassessment proceedings",
+      "Writ petitions challenging arbitrary tax demands",
+      "Regulatory compliance audits",
+      "Appellate litigation before High Courts & Supreme Court",
+    ],
+    caseExamples: [
+      "Obtained stays and favorable rulings in complex tax tribunal appeals",
+      "Advised corporations on tax-compliant commercial structuring",
+    ],
+  },
+  "insurance-risk-management": {
+    title: "Insurance & Risk Management",
+    tagline: "An insurance policy is only as valuable as its enforcement—we ensure contractual indemnity promises are honored when risk materializes.",
+    heroImage: "/elegant-modern-courthouse-interior-light-marble-co.jpg",
+    description: `Insurance disputes are increasingly complex, involving intricate policy interpretation, indemnity exclusions, and high-value claim repudiations. We represent policyholders, corporate insureds, and financial institutions in negotiating claim settlements and litigating coverage disputes, repudiations, and bad-faith claims before Consumer Commissions, Arbitral Tribunals, and Civil Courts.`,
+    services: [
+      "Policy interpretation and coverage analysis",
+      "Repudiated claim litigation and arbitration",
+      "D&O and professional indemnity claim enforcement",
+      "Commercial fire, marine, and cargo claim disputes",
+      "Negotiation of complex insurance settlements",
+      "Consumer court proceedings against insurance repudiations",
+    ],
+    caseExamples: [
+      "Enforced high-value commercial insurance claims following wrongful repudiations",
+      "Secured favorable settlements in disputed industrial insurance claims",
     ],
   },
 }

@@ -9,29 +9,29 @@ const openings = [
   {
     title: "Legal Associates",
     type: "Full-time",
-    location: "Noida, India",
+    location: "Noida / Delhi NCR",
     description:
-      "We are seeking talented legal associates with strong academic credentials, excellent research and drafting skills, and a deep commitment to client service.",
+      "For those ready to handle complex briefs, structured drafting, and independent court appearances. We seek legal associates with strong academic credentials, sharp research skills, and a deep commitment to legal advocacy.",
     requirements: [
       "LLB or LLM from a recognized university",
-      "0 to 5 years of relevant experience",
+      "Ready to handle complex briefs & court appearances",
       "Strong research and analytical skills",
-      "Excellent written and oral communication",
-      "Proficiency in legal drafting",
+      "Excellent written and oral courtroom advocacy",
+      "Proficiency in legal drafting & statutory analysis",
     ],
   },
   {
     title: "Internship Program",
     type: "Internship",
-    location: "Noida, India",
+    location: "Noida / Delhi NCR",
     description:
-      "Our internship program offers law students practical exposure to live matters, close collaboration with senior lawyers, and a structured view of professional practice.",
+      "For law students seeking rigorous mentorship in litigation, research, and drafting. Offers practical exposure to live matters, close collaboration with senior lawyers, and structured professional development.",
     requirements: [
-      "Currently pursuing LLB or LLM",
-      "Strong academic record",
-      "Excellent research abilities",
-      "Good communication skills",
-      "Minimum 4-week commitment",
+      "Currently pursuing LLB or LLM from a recognized law school",
+      "Seeking rigorous mentorship in litigation and drafting",
+      "Strong research abilities & analytical thinking",
+      "Good written and verbal communication skills",
+      "Minimum 4-week commitment for active court term",
     ],
   },
 ]

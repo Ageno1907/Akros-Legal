@@ -99,18 +99,20 @@ export function Footer() {
             </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 group">
-                <div className="p-2 rounded-lg bg-gold/10 group-hover:bg-gold/20 transition-colors">
+                <div className="p-2 rounded-lg bg-gold/10 group-hover:bg-gold/20 transition-colors shrink-0 mt-0.5">
                   <MapPin className="h-4 w-4 text-gold" />
                 </div>
-                <span className="text-muted-foreground text-sm leading-relaxed">
-                  A-23, Fourth Floor, Sector 16, Gautam Buddha Nagar, Noida
-                </span>
+                <div className="text-muted-foreground text-xs leading-relaxed space-y-1">
+                  <p><strong>DELHI:</strong> A-23, 4th Floor, Sec-16, Noida</p>
+                  <p><strong>RANCHI:</strong> Flat 302, Plam View Apt, Hinoo</p>
+                  <p><strong>PATNA:</strong> Kailash Plaza, Govind Mitra Rd</p>
+                </div>
               </li>
               <li className="flex items-center gap-3 group">
                 <div className="p-2 rounded-lg bg-gold/10 group-hover:bg-gold/20 transition-colors">
                   <Phone className="h-4 w-4 text-gold" />
                 </div>
-                <div className="text-muted-foreground text-sm">
+                <div className="text-muted-foreground text-xs">
                   <a href="tel:8588061334" className="hover:text-gold transition-colors">
                     8588061334
                   </a>
@@ -126,7 +128,7 @@ export function Footer() {
                 </div>
                 <a
                   href="mailto:akroslegal@gmail.com"
-                  className="text-muted-foreground text-sm hover:text-gold transition-colors"
+                  className="text-muted-foreground text-xs hover:text-gold transition-colors"
                 >
                   akroslegal@gmail.com
                 </a>

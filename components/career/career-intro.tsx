@@ -34,27 +34,23 @@ export function CareerIntro() {
         <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <RevealBlock>
-              <span className="text-primary text-sm font-semibold tracking-[0.28em] uppercase">Join Our Team</span>
+              <span className="text-primary text-sm font-semibold tracking-[0.28em] uppercase">AKROS LEGAL CAREERS</span>
             </RevealBlock>
             <RevealHeading
               as="h2"
               className="mt-4 max-w-2xl font-serif text-3xl font-bold text-foreground md:text-4xl"
             >
-              Build Your Legal Career with Akros Legal
+              Welcome to AKROS LEGAL Career Page
             </RevealHeading>
             <RevealBlock className="mt-6 max-w-2xl space-y-4 leading-relaxed text-muted-foreground" delay={0.12}>
-              <p>
-                We are always looking for thoughtful legal professionals who combine sharp analysis with care for the
-                human weight of every matter. At Akros Legal, talent is developed through responsibility, mentorship,
-                and exposure to work that truly matters.
+              <p className="text-base sm:text-lg font-medium text-foreground">
+                We are always looking for the next generation of legal minds. AKROS LEGAL offers a high-performance environment built on high-impact courtroom exposure, a culture of meritocracy, and the opportunity to work on landmark cases.
               </p>
               <p>
-                Our teams work across litigation, advisory, and documentation-heavy mandates, giving associates and
-                interns a grounded understanding of how strategy, research, and execution come together in practice.
+                Our teams work across litigation, corporate advisory, and documentation-heavy mandates, giving legal associates and interns a grounded understanding of how strategy, research, and execution come together in courtroom advocacy.
               </p>
               <p>
-                If you value intellectual rigor, polished communication, and a high-trust professional environment, we
-                would be glad to hear from you.
+                If you value intellectual rigor, polished drafting, and a high-trust professional environment, we look forward to reviewing your application and potentially welcoming you to the Akros Legal family.
               </p>
             </RevealBlock>
           </div>

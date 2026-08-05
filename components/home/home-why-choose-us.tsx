@@ -8,19 +8,22 @@ import { RevealHeading } from "@/components/animations/reveal-heading"
 import { ScrollAnimation } from "@/components/scroll-animation"
 
 const reasons = [
-  "Expert representation before Supreme Court, High Courts, and specialized Tribunals",
-  "Comprehensive pre-litigation risk assessment and strategic planning",
-  "Cross-functional expertise spanning civil, criminal, and corporate matters",
-  "Transparent communication and regular case status updates",
-  "Result-oriented approach with proven track record",
-  "Personalized attention to every client and case",
+  { title: "Formidable & Assertive", desc: "Commanding courtrooms and arbitrations with sharp legal strategy and resolute advocacy." },
+  { title: "Pragmatic & Action-driven", desc: "Delivering direct, execution-ready legal solutions that resolve complex problems without delay." },
+  { title: "Clean & Contemporary", desc: "Combining modern tech-driven research with streamlined, transparent, and agile client workflows." },
+  { title: "Formal & Established", desc: "Upholding the highest standards of professional ethics, dignity, and statutory rigor." },
+  { title: "Enterprise & Risk-focused", desc: "Proactively safeguarding corporate continuity and assets by neutralizing statutory and operational risks." },
+  { title: "Commercial Realism", desc: "Aligning every legal recommendation directly with your practical business and financial goals." },
+  { title: "Preemptive Risk Mitigation", desc: "Identifying statutory exposure and contractual vulnerabilities early to protect client interests." },
+  { title: "Conflict & Cost Efficiency", desc: "Structuring legal processes to minimize unnecessary litigation expenses and shorten turnaround times." },
+  { title: "Uncompromising Diligence", desc: "Every matter receives partner-led focus, exhaustive research, and precise drafting on every matter." },
 ]
 
 const stats = [
   { value: "15+", label: "Years Combined Experience" },
   { value: "500+", label: "Cases Handled" },
-  { value: "12", label: "Practice Areas" },
-  { value: "98%", label: "Client Satisfaction" },
+  { value: "20+", label: "Practice Areas" },
+  { value: "100%", label: "Partner-Led Focus" },
 ]
 
 export function HomeWhyChooseUs() {
@@ -66,7 +69,7 @@ export function HomeWhyChooseUs() {
             <ScrollAnimation>
               <span className="mb-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gold">
                 <span className="h-0.5 w-8 rounded-full bg-gold" />
-                Why Choose Us
+                OUR PRACTICE APPROACH
               </span>
             </ScrollAnimation>
 
@@ -75,25 +78,27 @@ export function HomeWhyChooseUs() {
                 as="h2"
                 className="font-serif text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl"
               >
-                Your Trusted Legal Partners
+                Our Practice Approach
               </RevealHeading>
             </ScrollAnimation>
 
             <ScrollAnimation delay={200}>
               <p className="mb-8 text-lg leading-relaxed text-muted-foreground text-justify">
-                At Akros Legal, we combine legal expertise with strategic thinking to deliver exceptional results. Our
-                team of experienced advocates brings together deep knowledge across multiple practice areas.
+                At Akros Legal, our approach is anchored in strategic preparation, statutory mastery, and uncompromising legal quality across every mandate we handle.
               </p>
             </ScrollAnimation>
 
             <ul className="space-y-4">
               {reasons.map((reason, index) => (
-                <ScrollAnimation key={reason} delay={300 + index * 50}>
+                <ScrollAnimation key={reason.title} delay={250 + index * 40}>
                   <li className="group flex items-start gap-3">
-                    <div className="mt-0.5 rounded-full bg-gold/10 p-1 transition-colors group-hover:bg-gold/20">
+                    <div className="mt-1 rounded-full bg-gold/10 p-1 transition-colors group-hover:bg-gold/20 shrink-0">
                       <CheckCircle2 className="h-4 w-4 text-gold" />
                     </div>
-                    <span className="leading-relaxed text-foreground/90">{reason}</span>
+                    <div>
+                      <strong className="text-foreground font-semibold font-serif">{reason.title}: </strong>
+                      <span className="leading-relaxed text-muted-foreground text-sm">{reason.desc}</span>
+                    </div>
                   </li>
                 </ScrollAnimation>
               ))}
