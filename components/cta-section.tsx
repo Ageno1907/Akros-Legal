@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ShieldCheck } from "lucide-react"
 import { Magnetic } from "@/components/animations/magnetic"
 import { RevealHeading } from "@/components/animations/reveal-heading"
 import { ScrollAnimation } from "@/components/scroll-animation"
@@ -20,67 +20,70 @@ interface CTASectionProps {
 export function CTASection({
   tagline = "Get Started",
   title = "Ready to Discuss Your Legal Needs?",
-  description = "Our team of experienced legal professionals is ready to provide strategic counsel and vigorous representation for your legal matters.",
+  description = "Our team of seasoned legal professionals is prepared to provide partner-led counsel, airtight dispute strategy, and vigorous courtroom advocacy.",
   primaryButtonText = "Request a Consultation",
   primaryButtonHref = "/contact",
-  secondaryButtonText = "Explore Our Services",
+  secondaryButtonText = "Explore Practice Areas",
   secondaryButtonHref = "/expertise",
 }: CTASectionProps) {
   return (
-    <section className="section-shell relative overflow-hidden py-28">
-      <div className="absolute inset-0 -z-20">
+    <section className="section-shell relative overflow-hidden py-28 lg:py-36 bg-[#181614] text-white">
+      <div className="absolute inset-0 z-0 opacity-20">
         <Image
           src="/modern-glass-building-architecture-light-elegant-m.jpg"
           alt="Akros Legal office background"
           fill
-          className="object-cover"
+          className="object-cover filter contrast-[1.1] grayscale"
         />
       </div>
 
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/95 to-background/80" />
-      <div className="absolute top-0 right-0 h-96 w-96 translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-3xl" />
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(198,161,91,0.18)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute top-0 right-0 h-96 w-96 translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/15 blur-3xl pointer-events-none" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <ScrollAnimation>
-            <span className="mb-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gold">
-              <span className="h-0.5 w-8 rounded-full bg-gold" />
-              {tagline}
-              <span className="h-0.5 w-8 rounded-full bg-gold" />
-            </span>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5 backdrop-blur-md">
+              <ShieldCheck className="h-4 w-4 text-gold" />
+              <span className="font-serif text-xs uppercase tracking-[0.22em] text-gold font-semibold">
+                {tagline}
+              </span>
+            </div>
           </ScrollAnimation>
 
-          <ScrollAnimation delay={100}>
-            <RevealHeading
-              as="h2"
-              className="font-serif text-3xl font-bold text-foreground md:text-4xl lg:text-5xl"
-            >
-              {title}
-            </RevealHeading>
-          </ScrollAnimation>
+          <RevealHeading
+            as="h2"
+            className="font-serif text-3xl font-bold text-white md:text-4xl lg:text-5xl leading-tight"
+          >
+            {title}
+          </RevealHeading>
 
-          <ScrollAnimation delay={200}>
-            <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <ScrollAnimation delay={150}>
+            <p className="mx-auto mb-10 mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80 font-serif">
               {description}
             </p>
           </ScrollAnimation>
 
-          <ScrollAnimation delay={300}>
+          <ScrollAnimation delay={250}>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row font-serif">
-              <Magnetic>
+              <Magnetic strength={12}>
                 <Link
                   href={primaryButtonHref}
-                  className="inline-flex items-center justify-center gap-2 h-14 rounded-xl bg-[#a37b3e] hover:bg-[#8e682e] px-8 text-base font-medium text-white shadow-md transition-all hover:shadow-lg"
+                  className="group relative inline-flex items-center justify-center gap-2.5 h-14 rounded-xl bg-gradient-to-r from-[#a37b3e] to-[#c6a15b] hover:from-[#8e682e] hover:to-[#a37b3e] px-8 text-base font-medium text-white shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden"
                 >
-                  {primaryButtonText}
-                  <ArrowRight className="h-5 w-5" />
+                  <span className="relative z-10 flex items-center gap-2">
+                    {primaryButtonText}
+                    <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-shimmer" />
                 </Link>
               </Magnetic>
+
               {secondaryButtonText && (
-                <Magnetic>
+                <Magnetic strength={10}>
                   <Link
                     href={secondaryButtonHref}
-                    className="inline-flex items-center justify-center gap-2 h-14 rounded-xl border-2 border-[#a37b3e]/60 bg-white/90 hover:bg-[#a37b3e] text-[#1c1a17] hover:text-white px-8 text-base font-medium transition-all shadow-sm"
+                    className="inline-flex items-center justify-center gap-2 h-14 rounded-xl border border-white/30 bg-white/5 hover:bg-white/15 text-white px-8 text-base font-medium backdrop-blur-md transition-all duration-300 shadow-sm"
                   >
                     {secondaryButtonText}
                   </Link>

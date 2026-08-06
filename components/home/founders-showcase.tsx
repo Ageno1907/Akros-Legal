@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Quote, Scale, Award, ChevronRight, CheckCircle2 } from "lucide-react"
+import { Quote, Scale, Award, CheckCircle2 } from "lucide-react"
 import { RevealHeading } from "@/components/animations/reveal-heading"
 import { ScrollAnimation } from "@/components/scroll-animation"
 import { cn } from "@/lib/utils"
@@ -117,15 +117,15 @@ export function FoundersShowcase() {
   const currentFounder = foundersData[activeTab]
 
   return (
-    <section className="section-shell relative overflow-hidden bg-gradient-to-b from-background via-ivory/40 to-background py-28">
-      <div className="absolute top-0 right-0 h-[500px] w-[500px] translate-x-1/3 -translate-y-1/4 rounded-full bg-gold/5 blur-[120px]" />
-      <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/3 translate-y-1/4 rounded-full bg-gold/5 blur-[120px]" />
+    <section className="section-shell relative overflow-hidden bg-gradient-to-b from-background via-ivory/40 to-background py-28 lg:py-36">
+      <div className="absolute top-0 right-0 h-[500px] w-[500px] translate-x-1/3 -translate-y-1/4 rounded-full bg-gold/5 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/3 translate-y-1/4 rounded-full bg-gold/5 blur-[120px] pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <ScrollAnimation>
-            <span className="mb-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+            <span className="mb-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-gold font-serif">
               <span className="h-0.5 w-8 rounded-full bg-gold" />
               Leadership Testimony
               <span className="h-0.5 w-8 rounded-full bg-gold" />
@@ -140,7 +140,7 @@ export function FoundersShowcase() {
           </RevealHeading>
 
           <ScrollAnimation delay={150}>
-            <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed font-serif">
               Read the vision, experience, and commitment of our founding partners as they shape the future of
               contemporary legal advocacy in India.
             </p>
@@ -155,7 +155,7 @@ export function FoundersShowcase() {
                 key={founder.id}
                 onClick={() => setActiveTab(idx)}
                 className={cn(
-                  "relative px-6 py-3.5 rounded-xl font-medium text-sm sm:text-base transition-all duration-300 flex items-center gap-2.5",
+                  "relative px-6 py-3.5 rounded-xl font-medium text-sm sm:text-base transition-all duration-300 flex items-center gap-2.5 font-serif",
                   activeTab === idx
                     ? "text-white shadow-lg"
                     : "text-muted-foreground hover:text-foreground hover:bg-ivory/50",
@@ -165,13 +165,13 @@ export function FoundersShowcase() {
                   <motion.div
                     layoutId="activeFounderBg"
                     className="absolute inset-0 rounded-xl bg-gradient-to-r from-gold to-gold-dark"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">
                   <Scale className="h-4 w-4" />
                   {founder.name}
-                  <span className="text-xs opacity-80 font-serif font-normal">({founder.title})</span>
+                  <span className="text-xs opacity-80 font-serif font-normal hidden sm:inline">({founder.title.split("–")[0]})</span>
                 </span>
               </button>
             ))}
@@ -183,13 +183,13 @@ export function FoundersShowcase() {
           <AnimatePresence mode="wait">
             <motion.div
               key={currentFounder.id}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="luxury-panel rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-gold/25 shadow-2xl relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 p-8 opacity-5 text-gold pointer-events-none">
+              <div className="absolute top-0 right-0 p-8 opacity-5 text-gold pointer-events-none select-none">
                 <Quote className="h-48 w-48 stroke-[1]" />
               </div>
 
@@ -197,14 +197,14 @@ export function FoundersShowcase() {
                 {/* Main Content */}
                 <div className="space-y-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-2xl bg-gold/10 border border-gold/25 text-gold">
+                    <div className="p-3 rounded-2xl bg-gold/10 border border-gold/25 text-gold shrink-0">
                       <Quote className="h-6 w-6" />
                     </div>
                     <div>
                       <h3 className="font-serif text-2xl sm:text-3xl font-bold text-foreground">
                         {currentFounder.name}
                       </h3>
-                      <p className="text-sm font-semibold text-gold tracking-wide mt-0.5">
+                      <p className="text-sm font-semibold text-gold tracking-wide mt-0.5 font-serif">
                         {currentFounder.title}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1 font-medium">
@@ -213,7 +213,7 @@ export function FoundersShowcase() {
                     </div>
                   </div>
 
-                  <div className="space-y-5 text-foreground/90 text-base sm:text-lg leading-relaxed pt-4 border-t border-border/60">
+                  <div className="space-y-5 text-foreground/90 text-base sm:text-lg leading-relaxed pt-4 border-t border-border/60 font-serif">
                     {currentFounder.paragraphs.map((p, i) => (
                       <p key={i} className="text-justify first-letter:text-2xl first-letter:font-serif first-letter:text-gold">
                         {p}
@@ -224,7 +224,7 @@ export function FoundersShowcase() {
                   {/* Signature Section */}
                   <div className="pt-8 border-t border-border/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium mb-1">
+                      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium mb-1 font-serif">
                         Official Testimony Signature
                       </p>
                       <div className="flex items-center gap-4">
@@ -232,12 +232,12 @@ export function FoundersShowcase() {
                         <div className="h-10 w-px bg-gold/20" />
                         <div>
                           <p className="font-serif font-bold text-foreground text-sm">{currentFounder.name}</p>
-                          <p className="text-xs text-gold font-medium">{currentFounder.title}, Akros Legal</p>
+                          <p className="text-xs text-gold font-medium font-serif">{currentFounder.title}, Akros Legal</p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-2 rounded-xl bg-gold/10 px-4 py-2.5 border border-gold/20 text-xs font-semibold text-gold">
+                    <div className="inline-flex items-center gap-2 rounded-xl bg-gold/10 px-4 py-2.5 border border-gold/20 text-xs font-semibold text-gold font-serif">
                       <Award className="h-4 w-4" />
                       {currentFounder.badge}
                     </div>
@@ -247,11 +247,11 @@ export function FoundersShowcase() {
                 {/* Sidebar Card */}
                 <div className="luxury-panel rounded-2xl p-6 bg-card/80 border border-border/80 space-y-6">
                   <div className="space-y-2">
-                    <span className="text-xs uppercase tracking-widest text-gold font-semibold">Leadership Core</span>
+                    <span className="text-xs uppercase tracking-widest text-gold font-semibold font-serif">Leadership Core</span>
                     <h4 className="font-serif text-xl font-bold text-foreground">Akros Legal Principles</h4>
                   </div>
 
-                  <ul className="space-y-3.5 text-sm">
+                  <ul className="space-y-3.5 text-sm font-serif">
                     {[
                       "Structured evaluation & thorough preparation",
                       "Pre-litigation risk mitigation",
@@ -266,7 +266,7 @@ export function FoundersShowcase() {
                     ))}
                   </ul>
 
-                  <div className="pt-4 border-t border-border/60">
+                  <div className="pt-4 border-t border-border/60 font-serif">
                     <p className="text-xs text-muted-foreground leading-relaxed">
                       Representing clients across civil, corporate, insolvency, and constitutional disputes with precision.
                     </p>

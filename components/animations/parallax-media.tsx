@@ -35,13 +35,18 @@ export function ParallaxMedia({
     [0, 1],
     shouldReduceMotion ? [0, 0] : [-travel, travel],
   )
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1.06, 1, 0.98],
+  )
 
   return (
     <RevealBlock
       className={cn(mask === "editorial" && "editorial-mask", className)}
       delay={delay}
     >
-      <motion.div ref={ref} className={cn("will-change-transform", innerClassName)} style={{ y }}>
+      <motion.div ref={ref} className={cn("will-change-transform", innerClassName)} style={{ y, scale }}>
         {children}
       </motion.div>
     </RevealBlock>

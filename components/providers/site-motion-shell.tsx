@@ -116,11 +116,12 @@ export function SiteMotionShell({ children }: SiteMotionShellProps) {
         <motion.div
           key={pathname}
           className="min-h-screen page-route-shell"
-          initial={transitionEnabled ? { opacity: 0 } : false}
-          animate={{ opacity: 1 }}
+          initial={transitionEnabled ? { opacity: 0, y: 6 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          exit={transitionEnabled ? { opacity: 0, y: -6 } : undefined}
           transition={{
-            duration: 0.25,
-            ease: "easeOut",
+            duration: 0.35,
+            ease: [0.16, 1, 0.3, 1],
           }}
         >
           {children}

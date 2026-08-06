@@ -18,11 +18,11 @@ export default function SmoothScroll({
 
     const lenis = new Lenis({
       autoRaf: true,
-      duration: 1.15,
+      duration: 1.25,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
-      touchMultiplier: 0.9,
-      easing: (value) => 1 - Math.pow(1 - value, 3),
+      wheelMultiplier: 0.95,
+      touchMultiplier: 0.95,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     })
 
     if (typeof window !== "undefined") {

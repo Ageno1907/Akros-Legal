@@ -88,7 +88,14 @@ export function Header() {
   }, [pathname])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-[#f7f5f0]/95 backdrop-blur-md border-b border-[#e5dfd3]/80">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        isScrolled
+          ? "bg-[#f7f5f0]/95 backdrop-blur-xl shadow-[0_12px_36px_-16px_rgba(37,31,20,0.18)] border-b border-[#e5dfd3]"
+          : "bg-[#f7f5f0]/85 backdrop-blur-md border-b border-[#e5dfd3]/80",
+      )}
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between gap-4">
           <Magnetic className="flex-shrink-0">

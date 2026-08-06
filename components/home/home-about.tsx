@@ -54,12 +54,12 @@ export function HomeAbout() {
   const [activeTab, setActiveTab] = useState<"sectors" | "corporate">("sectors")
 
   return (
-    <section className="section-shell relative overflow-hidden bg-[#f6f4ed] py-24">
+    <section id="about-section" className="section-shell relative overflow-hidden bg-[#f6f4ed] py-28 lg:py-36">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Main Intro Grid */}
         <div className="grid items-center gap-16 lg:grid-cols-2">
-          <ScrollAnimation direction="left" className="relative">
-            <div className="relative overflow-hidden rounded-[2.5rem] shadow-[0_20px_50px_-25px_rgba(37,31,20,0.25)] border border-[#e2dcd0]">
+          <ParallaxMedia mask="editorial" className="relative">
+            <div className="relative overflow-hidden rounded-[2.5rem] shadow-[0_24px_60px_-25px_rgba(37,31,20,0.25)] border border-[#e2dcd0]">
               <Image
                 src="/elegant-law-library-books-warm-lighting-wooden-she.jpg"
                 alt="Akros Legal law library"
@@ -72,7 +72,9 @@ export function HomeAbout() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#f6f4ed]/60 via-transparent to-transparent pointer-events-none" />
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,#f6f4ed/40_100%)] pointer-events-none" />
             </div>
-          </ScrollAnimation>
+            <div className="absolute -bottom-4 -right-4 h-32 w-32 rounded-[2rem] border-2 border-gold/20 -z-10 hidden sm:block" />
+            <div className="absolute -top-4 -left-4 h-24 w-24 rounded-[2rem] bg-gold/10 -z-10 hidden sm:block" />
+          </ParallaxMedia>
 
           <div>
             <ScrollAnimation>
@@ -108,7 +110,7 @@ export function HomeAbout() {
             </ScrollAnimation>
 
             <ScrollAnimation delay={340}>
-              <div className="mt-8 p-6 rounded-2xl bg-gold/8 border border-gold/25 luxury-panel">
+              <div className="mt-8 p-6 rounded-2xl bg-gold/8 border border-gold/25 luxury-panel shadow-md">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-gold/15 text-gold shrink-0">
                     <Scale className="h-6 w-6" />
@@ -127,7 +129,7 @@ export function HomeAbout() {
               <Magnetic className="mt-8">
                 <Button
                   asChild
-                  className="group h-13 rounded-xl bg-gradient-to-r from-gold to-gold-dark px-7 text-white shadow-lg transition-all duration-300 hover:shadow-xl"
+                  className="group h-13 rounded-xl bg-gradient-to-r from-gold to-gold-dark px-7 text-white shadow-lg transition-all duration-300 hover:shadow-xl font-serif"
                 >
                   <Link href="/about">
                     Learn More About Us
@@ -163,7 +165,7 @@ export function HomeAbout() {
                 <button
                   onClick={() => setActiveTab("sectors")}
                   className={cn(
-                    "px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-medium text-xs sm:text-base transition-all duration-300 flex items-center gap-2",
+                    "px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-medium text-xs sm:text-base transition-all duration-300 flex items-center gap-2 font-serif",
                     activeTab === "sectors"
                       ? "bg-gradient-to-r from-gold to-gold-dark text-white shadow-lg"
                       : "text-muted-foreground hover:text-foreground",
@@ -176,7 +178,7 @@ export function HomeAbout() {
                 <button
                   onClick={() => setActiveTab("corporate")}
                   className={cn(
-                    "px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-medium text-xs sm:text-base transition-all duration-300 flex items-center gap-2",
+                    "px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-medium text-xs sm:text-base transition-all duration-300 flex items-center gap-2 font-serif",
                     activeTab === "corporate"
                       ? "bg-gradient-to-r from-gold to-gold-dark text-white shadow-lg"
                       : "text-muted-foreground hover:text-foreground",
@@ -192,15 +194,18 @@ export function HomeAbout() {
           {/* Bento Grid */}
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-h-[520px]"
           >
             {activeTab === "sectors"
-              ? sectors.map((item) => (
-                  <div
+              ? sectors.map((item, idx) => (
+                  <motion.div
                     key={item.title}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
                     className="luxury-panel card-hover group h-full min-h-[240px] rounded-[1.8rem] p-6 border border-border/70 hover:border-gold/50 transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
@@ -210,15 +215,18 @@ export function HomeAbout() {
                       <h4 className="mb-2 text-lg font-bold text-foreground font-serif">{item.title}</h4>
                       <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
                     </div>
-                    <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold">
+                    <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold font-serif">
                       <span>Sector Practice</span>
                       <CheckCircle2 className="ml-auto h-4 w-4 text-gold/60" />
                     </div>
-                  </div>
+                  </motion.div>
                 ))
-              : corporateOutlookItems.map((item) => (
-                  <div
+              : corporateOutlookItems.map((item, idx) => (
+                  <motion.div
                     key={item.title}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
                     className="luxury-panel card-hover group h-full min-h-[240px] rounded-[1.8rem] p-6 border border-border/70 hover:border-gold/50 transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
@@ -228,11 +236,11 @@ export function HomeAbout() {
                       <h4 className="mb-2 text-lg font-bold text-foreground font-serif">{item.title}</h4>
                       <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
                     </div>
-                    <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold">
+                    <div className="mt-6 pt-4 border-t border-border/40 flex items-center text-xs font-semibold text-gold font-serif">
                       <span>Commercial Advisory</span>
                       <CheckCircle2 className="ml-auto h-4 w-4 text-gold/60" />
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
           </motion.div>
         </div>
