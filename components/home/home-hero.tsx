@@ -94,7 +94,7 @@ export function HomeHero() {
 
             {/* Subtitle Description */}
             <RevealBlock className="font-serif text-base sm:text-lg leading-relaxed text-[#5c564d] font-normal text-justify max-w-xl" delay={0.18}>
-              In classical Greek, <strong className="text-[#1c1a17]">AKROS (Greek: ἄκρος)</strong> signifies the peak—the highest point of attainment. We deliver structured legal counsel, robust dispute strategy, and proactive compliance frameworks tailored to safeguard your business and personal interests.
+              We deliver structured legal counsel, robust dispute strategy, and proactive compliance frameworks tailored to safeguard your business and personal interests. Led by an Advocate-on-Record of the Supreme Court of India alongside seasoned litigators and corporate advisors, we combine analytical precision, data-driven foresight, and time-honored ethics to navigate complex legal landscapes across India.
             </RevealBlock>
 
             {/* Action Buttons */}
