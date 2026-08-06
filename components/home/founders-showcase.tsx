@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Quote, Scale, Award, CheckCircle2 } from "lucide-react"
+import { Quote, Scale, Award, CheckCircle2, GraduationCap } from "lucide-react"
 import { RevealHeading } from "@/components/animations/reveal-heading"
 import { ScrollAnimation } from "@/components/scroll-animation"
 import { cn } from "@/lib/utils"
@@ -14,28 +14,9 @@ const foundersData = [
     title: "Advocate-on-Record, Supreme Court of India",
     expertise: "Civil • Commercial • Criminal • White-Collar Crime • Matrimonial • Arbitration Law",
     badge: "Advocate-on-Record, Supreme Court of India",
-    qualifications: "Graduation, Deshbandhu College, University of Delhi, LL.B., Campus Law Centre (CLC), University of Delhi",
-    signatureSvg: (
-      <svg className="h-16 w-48 text-gold" viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-          d="M25 65 C 45 20, 65 15, 80 50 C 95 85, 110 35, 130 40 C 145 45, 135 75, 160 65 C 185 55, 195 25, 220 45 C 240 60, 260 50, 280 40"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M40 75 Q 120 85 240 68"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          opacity="0.85"
-        />
-        <text x="35" y="42" fontFamily="serif" fontSize="24" fontStyle="italic" fill="currentColor" opacity="0.9">
-          Achint Kumar
-        </text>
-      </svg>
-    ),
+    qualifications: "Graduation: Deshbandhu College, DU | LL.B.: Campus Law Centre (CLC), DU",
+    statutoryTag: "AOR • SUPREME COURT OF INDIA",
+    signaturePath: "M25 65 C 45 20, 65 15, 80 50 C 95 85, 110 35, 130 40 C 145 45, 135 75, 160 65 C 185 55, 195 25, 220 45 C 240 60, 260 50, 280 40",
     paragraphs: [
       "An Advocate-on-Record of the Supreme Court of India and an alumnus of Campus Law Centre, University of Delhi, Mr. Kumar leads the firm's core litigation and dispute resolution practice. He specializes in handling complex disputes across Civil, Commercial, Criminal, White-Collar Crime, Matrimonial, and Arbitration law.",
       "Renowned for his razor-sharp courtroom advocacy and compelling oral arguments, he regularly represents corporate clients and individuals before the Supreme Court of India, High Courts, and major Tribunals. His practice is anchored in strategic preparation, persuasive court presentation, and an unyielding commitment to client success.",
@@ -48,28 +29,9 @@ const foundersData = [
     title: "Partner – Corporate Governance & Commercial Advisory",
     expertise: "Corporate Governance • Commercial Litigation • Contractual Frameworks • IBC",
     badge: "Corporate & Commercial Practice Head",
-    qualifications: "B.A. LL.B., Department of Law, University of Calcutta, Kolkata",
-    signatureSvg: (
-      <svg className="h-16 w-48 text-gold" viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-          d="M20 70 C 40 25, 70 20, 85 45 C 100 70, 125 30, 145 45 C 160 55, 175 35, 195 50 C 215 65, 245 40, 275 35"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M50 80 Q 150 90 250 72"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          opacity="0.85"
-        />
-        <text x="40" y="44" fontFamily="serif" fontSize="24" fontStyle="italic" fill="currentColor" opacity="0.9">
-          Lisha Sharma
-        </text>
-      </svg>
-    ),
+    qualifications: "B.A. LL.B.: Department of Law, University of Calcutta, Kolkata",
+    statutoryTag: "HEAD • CORPORATE & COMMERCIAL PRACTICE",
+    signaturePath: "M20 70 C 40 25, 70 20, 85 45 C 100 70, 125 30, 145 45 C 160 55, 175 35, 195 50 C 215 65, 245 40, 275 35",
     paragraphs: [
       "An alumna of the prestigious Department of Law, University of Calcutta, Ms. Sharma heads the firm’s Corporate Advisory, Governance, and Commercial Practice. She brings extensive experience in advising corporate boards, listed entities, and leadership teams on intricate statutory mandates, board intelligence, and preemptive risk management.",
       "Her practice spans Corporate Governance, Commercial Litigation, Contractual Frameworks, and Insolvency & Bankruptcy (IBC). Known for her analytical foresight and structured approach, she seamlessly bridges boardroom advisory with dispute strategy—ensuring that corporate structures, commercial contracts, and statutory filings are watertight, resilient, and fully aligned with business objectives.",
@@ -82,28 +44,9 @@ const foundersData = [
     title: "Senior Associate – Litigation & Public Law",
     expertise: "Public Law • Civil-Criminal Litigation • Land Acquisition • Environmental & Service Disputes",
     badge: "Senior Associate – Litigation & Public Law",
-    qualifications: "LL.B., Campus Law Centre (CLC), University of Delhi",
-    signatureSvg: (
-      <svg className="h-16 w-48 text-gold" viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-          d="M30 60 C 50 30, 75 25, 90 45 C 105 65, 130 35, 150 45 C 165 55, 180 30, 200 45 C 220 60, 250 35, 270 30"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M45 75 Q 140 85 245 68"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          opacity="0.85"
-        />
-        <text x="35" y="42" fontFamily="serif" fontSize="22" fontStyle="italic" fill="currentColor" opacity="0.9">
-          Deependra K. Singh
-        </text>
-      </svg>
-    ),
+    qualifications: "LL.B.: Campus Law Centre (CLC), University of Delhi",
+    statutoryTag: "SENIOR ASSOCIATE • LITIGATION & PUBLIC LAW",
+    signaturePath: "M30 60 C 50 30, 75 25, 90 45 C 105 65, 130 35, 150 45 C 165 55, 180 30, 200 45 C 220 60, 250 35, 270 30",
     paragraphs: [
       "Mr. Kumar specializes in public law, complex civil-criminal litigation, and trial court advocacy at Akros Legal. He brings deep trial expertise and constitutional insight to matters involving Land Acquisition, Service & Employment Law, Environmental Disputes, and High-Conflict Matrimonial Matters.",
       "Well-versed in evidentiary procedures and courtroom strategy, representing Clients before Courts and Forums. From handling statutory land compensation claims and challenging administrative service orders to litigating environmental compliance and navigating sensitive matrimonial disputes, his practice is anchored in meticulous cross-examination, procedural accuracy, and constitutional safeguards.",
@@ -112,23 +55,62 @@ const foundersData = [
   },
 ]
 
+function AnimatedSignature({ name, pathData }: { name: string; pathData: string }) {
+  return (
+    <svg className="h-16 w-48 text-[#a37b3e]" viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <motion.path
+        d={pathData}
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+      />
+      <motion.path
+        d="M40 75 Q 120 85 240 68"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.85 }}
+        transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+      />
+      <motion.text
+        x="35"
+        y="42"
+        fontFamily="serif"
+        fontSize="22"
+        fontStyle="italic"
+        fill="currentColor"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.9 }}
+        transition={{ duration: 0.5, delay: 0.7 }}
+      >
+        {name}
+      </motion.text>
+    </svg>
+  )
+}
+
 export function FoundersShowcase() {
   const [activeTab, setActiveTab] = useState(0)
   const currentFounder = foundersData[activeTab]
 
   return (
     <section className="section-shell relative overflow-hidden bg-gradient-to-b from-background via-ivory/40 to-background py-28 lg:py-36">
-      <div className="absolute top-0 right-0 h-[500px] w-[500px] translate-x-1/3 -translate-y-1/4 rounded-full bg-gold/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/3 translate-y-1/4 rounded-full bg-gold/5 blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-0 h-[500px] w-[500px] translate-x-1/3 -translate-y-1/4 rounded-full bg-[#a37b3e]/5 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/3 translate-y-1/4 rounded-full bg-[#a37b3e]/5 blur-[120px] pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <ScrollAnimation>
-            <span className="mb-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-gold font-serif">
-              <span className="h-0.5 w-8 rounded-full bg-gold" />
-              Leadership Testimony
-              <span className="h-0.5 w-8 rounded-full bg-gold" />
+            <span className="mb-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#a37b3e] font-serif">
+              <span className="h-0.5 w-8 rounded-full bg-[#a37b3e]" />
+              LEADERSHIP TESTIMONY
+              <span className="h-0.5 w-8 rounded-full bg-[#a37b3e]" />
             </span>
           </ScrollAnimation>
 
@@ -164,14 +146,13 @@ export function FoundersShowcase() {
                 {activeTab === idx && (
                   <motion.div
                     layoutId="activeFounderBg"
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-gold to-gold-dark"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#a37b3e] to-[#8e682e]"
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">
                   <Scale className="h-4 w-4" />
                   {founder.name}
-                  <span className="text-xs opacity-80 font-serif font-normal hidden sm:inline">({founder.title.split("–")[0]})</span>
                 </span>
               </button>
             ))}
@@ -187,57 +168,67 @@ export function FoundersShowcase() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="luxury-panel rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-gold/25 shadow-2xl relative overflow-hidden"
+              className="luxury-panel rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-[#a37b3e]/25 shadow-2xl relative overflow-hidden bg-white"
             >
-              <div className="absolute top-0 right-0 p-8 opacity-5 text-gold pointer-events-none select-none">
+              <div className="absolute top-0 right-0 p-8 opacity-5 text-[#a37b3e] pointer-events-none select-none">
                 <Quote className="h-48 w-48 stroke-[1]" />
               </div>
 
               <div className="grid lg:grid-cols-[1fr_320px] gap-12 lg:gap-16 items-start">
-                {/* Main Content */}
+                {/* Main Content Column */}
                 <div className="space-y-6">
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-2xl bg-gold/10 border border-gold/25 text-gold shrink-0">
-                      <Quote className="h-6 w-6" />
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/50">
+                    <div className="flex items-center gap-3.5">
+                      <div className="p-3 rounded-2xl bg-[#a37b3e]/10 border border-[#a37b3e]/25 text-[#a37b3e] shrink-0">
+                        <Quote className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-foreground">
+                          {currentFounder.name}
+                        </h3>
+                        <p className="text-sm font-semibold text-[#a37b3e] tracking-wide mt-0.5 font-serif">
+                          {currentFounder.title}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-foreground">
-                        {currentFounder.name}
-                      </h3>
-                      <p className="text-sm font-semibold text-gold tracking-wide mt-0.5 font-serif">
-                        {currentFounder.title}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1 font-medium">
-                        <strong>Qualifications:</strong> {currentFounder.qualifications}
-                      </p>
+
+                    <div className="inline-flex items-center gap-1.5 statutory-tag px-3 py-1.5 rounded-lg bg-[#a37b3e]/8 border border-[#a37b3e]/20 w-fit">
+                      {currentFounder.statutoryTag}
                     </div>
                   </div>
 
-                  <div className="space-y-5 text-foreground/90 text-base sm:text-lg leading-relaxed pt-4 border-t border-border/60 font-serif">
+                  {/* Qualifications Tag */}
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground font-serif bg-ivory/60 p-3 rounded-xl border border-border/50">
+                    <GraduationCap className="h-4 w-4 text-[#a37b3e] shrink-0" />
+                    <span><strong>Academic Background:</strong> {currentFounder.qualifications}</span>
+                  </div>
+
+                  {/* Editorial Body Paragraphs */}
+                  <div className="space-y-5 text-foreground/90 text-base sm:text-lg leading-relaxed pt-2 font-serif">
                     {currentFounder.paragraphs.map((p, i) => (
-                      <p key={i} className="text-justify first-letter:text-2xl first-letter:font-serif first-letter:text-gold">
+                      <p key={i} className={cn("text-justify", i === 0 && "editorial-dropcap")}>
                         {p}
                       </p>
                     ))}
                   </div>
 
-                  {/* Signature Section */}
+                  {/* Animated Signature Section */}
                   <div className="pt-8 border-t border-border/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium mb-1 font-serif">
-                        Official Testimony Signature
+                      <p className="statutory-tag mb-1">
+                        OFFICIAL TESTIMONY SIGNATURE
                       </p>
                       <div className="flex items-center gap-4">
-                        {currentFounder.signatureSvg}
-                        <div className="h-10 w-px bg-gold/20" />
+                        <AnimatedSignature key={currentFounder.id} name={currentFounder.name} pathData={currentFounder.signaturePath} />
+                        <div className="h-10 w-px bg-[#a37b3e]/20" />
                         <div>
                           <p className="font-serif font-bold text-foreground text-sm">{currentFounder.name}</p>
-                          <p className="text-xs text-gold font-medium font-serif">{currentFounder.title}, Akros Legal</p>
+                          <p className="text-xs text-[#a37b3e] font-medium font-serif">{currentFounder.title}, Akros Legal</p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-2 rounded-xl bg-gold/10 px-4 py-2.5 border border-gold/20 text-xs font-semibold text-gold font-serif">
+                    <div className="inline-flex items-center gap-2 rounded-xl bg-[#a37b3e]/10 px-4 py-2.5 border border-[#a37b3e]/20 text-xs font-semibold text-[#a37b3e] font-serif">
                       <Award className="h-4 w-4" />
                       {currentFounder.badge}
                     </div>
@@ -247,7 +238,7 @@ export function FoundersShowcase() {
                 {/* Sidebar Card */}
                 <div className="luxury-panel rounded-2xl p-6 bg-card/80 border border-border/80 space-y-6">
                   <div className="space-y-2">
-                    <span className="text-xs uppercase tracking-widest text-gold font-semibold font-serif">Leadership Core</span>
+                    <span className="statutory-tag">LEADERSHIP CORE</span>
                     <h4 className="font-serif text-xl font-bold text-foreground">Akros Legal Principles</h4>
                   </div>
 
@@ -260,7 +251,7 @@ export function FoundersShowcase() {
                       "Unwavering professional ethics",
                     ].map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2.5 text-muted-foreground">
-                        <CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-[#a37b3e] shrink-0 mt-0.5" />
                         <span className="text-foreground/90">{item}</span>
                       </li>
                     ))}

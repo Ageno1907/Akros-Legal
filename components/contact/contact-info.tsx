@@ -1,42 +1,42 @@
 "use client"
 
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react"
+import { ArrowUpRight, Clock, Mail, MapPin, Phone, Globe } from "lucide-react"
 import { Magnetic } from "@/components/animations/magnetic"
 import { RevealBlock } from "@/components/animations/reveal-block"
 import { RevealHeading } from "@/components/animations/reveal-heading"
 
 const contactCards = [
   {
-    title: "Office Addresses",
+    title: "Regional Offices Directory",
     icon: MapPin,
-    description: "Client meetings are hosted by appointment across our office locations.",
+    description: "Client consultations are hosted by appointment across our office locations in Delhi NCR, Ranchi, and Patna.",
     lines: [
-      { label: "DELHI: A-23, Fourth Floor, Sector 16, Gautam Buddha Nagar, Noida", href: null },
+      { label: "DELHI NCR (NOIDA): A-23, Fourth Floor, Sector 16, Gautam Buddha Nagar, Noida, Uttar Pradesh", href: null },
       { label: "RANCHI: Flat No 302, Plam View Apartment, Shukla Colony, Hinoo, Ranchi - 834002", href: null },
       { label: "PATNA: Kailash Plaza, Govind Mitra Road, Patna - 800004", href: null },
     ],
   },
   {
-    title: "Pan-India Capability",
-    icon: MapPin,
-    description: "Structured resources for multi-jurisdictional matters with alliances across Kolkata, Lucknow, Allahabad, Bangalore, Chandigarh, Chennai, Mumbai, Patna, Ranchi and Jharkhand.",
+    title: "Pan-India Jurisdictional Alliances",
+    icon: Globe,
+    description: "Structured legal resources and associate alliances across major litigation hubs including Kolkata, Lucknow, Allahabad, Bangalore, Chandigarh, Chennai, Mumbai, Patna, and Ranchi.",
     lines: [
-      { label: "Associates & Alliances in major Indian legal centers", href: null },
+      { label: "Active associate counsel network across major High Courts and Tribunals in India", href: null },
     ],
   },
   {
-    title: "Phone Numbers",
+    title: "Direct Scheduling Hotlines",
     icon: Phone,
-    description: "Speak directly with our team for urgent scheduling or new matters.",
+    description: "Speak directly with our senior advocacy team for urgent scheduling or new legal matters.",
     lines: [
       { label: "8588061334", href: "tel:8588061334" },
       { label: "9875596089", href: "tel:9875596089" },
     ],
   },
   {
-    title: "Email & Hours",
+    title: "Email & Consultation Hours",
     icon: Mail,
-    description: "Share your inquiry securely. Office Hours: Monday – Saturday | 10:00 AM – 7:00 PM",
+    description: "Share your case brief securely. Office Hours: Monday – Saturday | 10:00 AM – 7:00 PM",
     lines: [
       { label: "akroslegal@gmail.com", href: "mailto:akroslegal@gmail.com" },
       { label: "Monday – Saturday | 10:00 AM – 7:00 PM", href: null },
@@ -46,44 +46,45 @@ const contactCards = [
 
 export function ContactInfo() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 font-serif">
       <RevealBlock>
-        <span className="text-primary text-sm font-semibold tracking-[0.28em] uppercase">Contact Information</span>
+        <span className="text-[#a37b3e] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase font-serif">
+          CONTACT INFORMATION
+        </span>
         <RevealHeading
           as="h2"
-          className="mt-4 font-serif text-3xl font-bold text-foreground md:text-4xl"
+          className="mt-3 font-serif text-3xl font-bold text-foreground md:text-4xl"
         >
           Let&apos;s Discuss Your Legal Needs
         </RevealHeading>
-        <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-          Whether you are seeking strategic legal counsel, evaluating a dispute, or planning a confidential
-          consultation, our team is ready to guide the next step with clarity and discretion.
+        <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground text-base">
+          Whether you are seeking strategic legal counsel, evaluating a corporate dispute, or planning a confidential consultation, our team is prepared to guide the next step with clarity and discretion.
         </p>
       </RevealBlock>
 
       <div className="space-y-4">
         {contactCards.map((card, index) => (
           <RevealBlock key={card.title} delay={0.08 + index * 0.06}>
-            <div className="luxury-panel card-hover rounded-[1.5rem] p-5 sm:p-6">
+            <div className="luxury-panel card-hover rounded-[1.6rem] p-6 bg-white border border-[#e2dcd0] shadow-xs">
               <div className="flex items-start gap-4">
-                <div className="gold-ring flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-white/90">
-                  <card.icon className="h-5 w-5 text-gold" />
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-[#a37b3e]/10 text-[#a37b3e] border border-[#a37b3e]/20">
+                  <card.icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-serif text-xl font-semibold text-foreground">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{card.description}</p>
-                  <div className="mt-4 space-y-1.5">
+                  <h3 className="font-serif text-xl font-bold text-[#1c1a17]">{card.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{card.description}</p>
+                  <div className="mt-4 space-y-2">
                     {card.lines.map((line) =>
                       line.href ? (
                         <a
                           key={line.label}
                           href={line.href}
-                          className="premium-link block w-fit text-foreground transition-colors hover:text-gold"
+                          className="block w-fit text-sm font-semibold text-[#1c1a17] hover:text-[#a37b3e] transition-colors"
                         >
                           {line.label}
                         </a>
                       ) : (
-                        <p key={line.label} className="text-foreground/88">
+                        <p key={line.label} className="text-xs text-[#1c1a17]/90 leading-relaxed font-medium">
                           {line.label}
                         </p>
                       ),
@@ -97,7 +98,7 @@ export function ContactInfo() {
       </div>
 
       <RevealBlock delay={0.32}>
-        <div className="luxury-panel overflow-hidden rounded-[1.75rem] border border-[#e5dfd3] bg-[#f7f5ed] shadow-md">
+        <div className="luxury-panel overflow-hidden rounded-[1.8rem] border border-[#e2dcd0] bg-white shadow-md">
           <div className="relative h-[260px] sm:h-[300px] w-full overflow-hidden">
             <iframe
               title="Akros Legal Noida Office Location"
@@ -112,19 +113,19 @@ export function ContactInfo() {
             />
           </div>
 
-          <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between bg-[#f7f5ed]">
+          <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between bg-white">
             <div>
-              <p className="font-serif text-lg font-semibold text-[#1c1a17]">Noida Office</p>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="font-serif text-lg font-bold text-[#1c1a17]">Delhi NCR (Noida Office)</p>
+              <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
                 A-23, Fourth Floor, Sector 16, Gautam Buddha Nagar, Noida
               </p>
             </div>
-            <Magnetic className="w-full sm:w-auto">
+            <Magnetic className="w-full sm:w-auto" strength={10}>
               <a
-                href="https://maps.google.com/?q=A-23%20Fourth%20Floor%20Sector%2016%20Gautam%20Buddha%20Nagar%20Noida"
+                href="https://maps.google/?q=A-23%20Fourth%20Floor%20Sector%2016%20Gautam%20Buddha%20Nagar%20Noida"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#a37b3e]/40 bg-[#a37b3e] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#8e682e] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#a37b3e]/40 bg-[#a37b3e] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#8e682e] sm:w-auto shadow-sm"
               >
                 View Directions
                 <ArrowUpRight className="h-4 w-4" />

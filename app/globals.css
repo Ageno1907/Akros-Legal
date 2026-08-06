@@ -414,18 +414,31 @@ main section {
   background-clip: text;
 }
 
-/* Elegant card hover effects */
-.card-hover {
-  transition:
-    transform var(--motion-duration-base) var(--motion-ease-editorial),
-    box-shadow var(--motion-duration-base) var(--motion-ease-editorial),
-    border-color var(--motion-duration-base) var(--motion-ease-editorial),
-    background-color var(--motion-duration-base) var(--motion-ease-editorial);
+/* Editorial Dropcap for Lead Paragraphs */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.75rem;
+  margin-top: 0.2rem;
+  color: var(--gold);
+  font-weight: 700;
 }
 
-.card-hover:hover {
-  transform: translateY(var(--motion-lift-card));
-  box-shadow: 0 26px 54px -26px rgba(37, 31, 20, 0.22), 0 18px 24px -18px rgba(37, 31, 20, 0.12);
+/* Technical Statutory Tag */
+.statutory-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Heading Text Wrap Balancing */
+.text-balance {
+  text-wrap: balance;
 }
 
 /* Section divider */
